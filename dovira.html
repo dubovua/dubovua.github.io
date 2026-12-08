@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Збірка «Довіра» (1998) — Михайло Дубов</title>
+  <meta name="description" content="Посмертна збірка поезій Михайла Дубова «Довіра» (Рівне: Азалія, 1998). Передмова Євгена Шморгуна, 51 поезія з ілюстраціями, епіграфами та пошуком.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    :root {
+      --bg-main: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --accent: #9E8256;
+      --accent-dark: #7D643E;
+      --accent-soft: #F0E9DC;
+      --text-main: #2F2E2A;
+      --text-muted: #6E6A5F;
+      --border: #E2D9C8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .book-page-wrap {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       1. ШАПКА ЗБІРКИ
+       ========================================= */
+    .book-hero {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+    }
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: var(--accent-dark);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+    .nav-siblings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hero-main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .covers-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cover-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+    .cover-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--accent-soft);
+    }
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover-cap {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+    .book-badge {
+      display: inline-block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .book-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .book-biblio {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .book-summary {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-download:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+    .btn-read-online {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-read-online:hover {
+      background: var(--accent-soft);
+    }
+
+    /* =========================================
+       2. ЧИТАЧ ЗБІРКИ
+       ========================================= */
+    .reader-wrap {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+
+    /* Передмова Євгена Шморгуна */
+    .foreword-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F5EFE2 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .foreword-text p {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      text-indent: 1.6em;
+      margin-bottom: 0.75em;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    .foreword-author {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      margin-top: 12px;
+      text-align: right;
+      font-weight: bold;
+      font-size: 15.5px;
+      color: var(--accent-dark);
+    }
+
+    /* Панель керування */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-card);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--accent-soft);
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Список віршів */
+    .poem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .poem-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .poem-item.open {
+      border-color: var(--accent);
+    }
+
+    .poem-header {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 16.5px;
+      color: var(--text-main);
+      transition: background 0.15s;
+    }
+
+    .poem-header:hover {
+      background: #FDFBF7;
+    }
+
+    .poem-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .poem-num {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 24px;
+    }
+
+    .badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .arrow {
+      font-size: 12px;
+      color: var(--accent);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .poem-item.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .poem-body {
+      display: none;
+      padding: 20px 22px;
+      border-top: 1px solid var(--border);
+      background: #FFFDF9;
+    }
+
+    .poem-item.open .poem-body {
+      display: block;
+    }
+
+    .poem-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .poem-grid.no-art,
+    .text-only .poem-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .text-only .poem-art {
+      display: none;
+    }
+
+    .poem-art img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .poem-inner-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+
+    .poem-epigraph {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent-soft);
+      white-space: pre-line;
+    }
+
+    .poem-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      white-space: pre-wrap;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .poem-footnote {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--accent-soft);
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .poem-actions {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Видавнича примітка про інші розділи */
+    .cross-note {
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cross-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cross-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--bg-card);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .cross-link-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: none;
+    }
+
+    @media (max-width: 780px) {
+      .book-page-wrap { gap: 14px; padding: 0 12px; margin-top: 16px; }
+      .book-hero { padding: 16px 14px; }
+      .hero-main { grid-template-columns: 1fr; gap: 16px; }
+      .covers-pair { max-width: 340px; margin: 0 auto; width: 100%; }
+      .book-heading { font-size: 24px; }
+      .book-summary { font-size: 14px; }
+      .btn-download, .btn-read-online { width: 100%; justify-content: center; }
+      .nav-siblings { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .reader-wrap { padding: 14px; }
+      .poem-grid { grid-template-columns: 1fr; }
+      .poem-art { max-width: 320px; }
+      .poem-body { padding: 16px; }
+      .foreword-text p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="book-page-wrap">
+
+      <!-- 1. ШАПКА ЗБІРКИ -->
+      <section class="book-hero">
+        <div class="hero-nav">
+          <a class="nav-pill" href="index.html">← На головну</a>
+          <div class="nav-siblings">
+            <a class="nav-pill" href="verbytsya.html">Вербниця</a>
+            <a class="nav-pill" href="sonyachnyy-hodynnyk.html">Сонячний годинник</a>
+            <span class="nav-pill active">Довіра</span>
+            <a class="nav-pill" href="svitankove-suholossya.html">Світанкове суголосся</a>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <div class="covers-pair">
+            <div class="cover-item">
+              <div class="cover-frame">
+                <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/dovira-orig.jpg" alt="Оригінальна обкладинка збірки Довіра (1998)">
+              </div>
+              <div class="cover-cap">Оригінальне видання (1998)</div>
+            </div>
+            <div class="cover-item">
+              <div class="cover-frame">
+                <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/dovira.jpg" alt="Художня обкладинка збірки Довіра">
+              </div>
+              <div class="cover-cap">Ілюстрація порталу</div>
+            </div>
+          </div>
+
+          <div>
+            <span class="book-badge">1998 • Посмертне видання</span>
+            <h1 class="book-heading">«Довіра»</h1>
+            <div class="book-biblio">
+              <strong>Бібліографічний опис:</strong> Довіра: Поезії. — Рівне: Азалія, 1998. (Упорядниця — Галина Дубова).
+            </div>
+            <p class="book-summary">
+              Найповніша збірка філософської, пейзажної та інтимної лірики Михайла Дубова, дбайливо зібрана й упорядкована після його відходу вдовою поета Галиною Дубовою.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-download" href="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%20%D0%94%D1%83%D0%B1%D0%BE%D0%B2%20-%20%D0%94%D0%BE%D0%B2%D1%96%D1%80%D0%B0.pdf" target="_blank" rel="noopener noreferrer">📥 Завантажити збірку (PDF)</a>
+              <a class="btn-read-online" href="lyryka.html">📖 Усі збірки читальної зали</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ЧИТАЧ ЗБІРКИ -->
+      <section class="reader-wrap" id="readerApp">
+
+        <!-- Передмова Євгена Шморгуна -->
+        <div class="foreword-card">
+          <div class="foreword-text">
+            <p>Випало так, що вся творчість поета Михайла Дубова проходила на моїх очах — від перших віршів, які я рекомендував до друку в місцевій газеті, до останніх (на жаль, уже останніх!) творів. Людина йшла в Літературу чесно і талановито. Був вимогливим, дуже вимогливим до слова, ставився до нього зі священним трепетом, мав чітку громадянську позицію, не терпів фальші, кон’юнктури. І був тихим, скромним, абсолютно «непробивним». Оті добірки, що з’являлися в республіканській періодиці, — це все турбота друзів, які любили Михайла і поважали його талант.</p>
+            <p>Михайло Андрійович Дубов народився в селі Красносілля Володимирецького району на Рівненщині 23 листопада 1958 року. Навчався в школі, працював у колгоспі, згодом закінчив Рівненський педінститут, викладав українську мову та літературу в Біленській середній, а ще згодом — у Зеленівській восьмирічній школах на Поліссі. Помер 27 січня 1991 року.</p>
+            <p>Збірка поезій «Вербниця» у видавництві «Молодь», дитяча книжечка «Сонячний годинник», незавершений рукопис удома — такий його ужинок. Більше не встиг — чорнобильська коса підкосила його якраз на злеті.</p>
+            <p>Він був палким пропагандистом рідного слова, Вчителем з великої літери. І жадібно навчався сам — не пропускав жодного засідання обласного літературного об’єднання, зі свого далекого поліського села дістаючись до Рівного з кількома пересадками, нерідко й літаком «кукурудзяником». Недовгий час сам очолював обласне літоб’єднання, перейшовши в Рівне на журналістську роботу.</p>
+            <p>Рівненська письменницька організація вже посмертно прийняла Михайла Дубова до Спілки письменників.</p>
+          </div>
+          <div class="foreword-author">Євген ШМОРГУН</div>
+        </div>
+
+        <!-- Панель пошуку та перемикання режиму -->
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Пошук за назвою або рядком із вірша...">
+          </div>
+          <div class="toolbar-right">
+            <span class="counter" id="poemCounter"></span>
+            <div class="mode-switch">
+              <button class="mode-btn active" id="btnWithArt" onclick="setMode('art')">🖼 З ілюстраціями</button>
+              <button class="mode-btn" id="btnTextOnly" onclick="setMode('text')">📄 Тільки текст</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="poem-list" id="poemList"></div>
+        <div class="empty-msg" id="emptyMsg">За вашим запитом віршів не знайдено.</div>
+
+        <!-- Видавнича примітка про склад книги -->
+        <div class="cross-note">
+          <div>
+            <strong>Примітка про склад видання:</strong> Паперова збірка «Довіра» (1998) охоплює всю поетичну спадщину Михайла Дубова. Щоб уникнути повторів, на цій сторінці подано поезії, написані для рукопису «Довіра», а твори з інших двох розділів книги доступні на їхніх власних сторінках (повний текст видання також є у PDF-файлі вище):
+          </div>
+          <div class="cross-links">
+            <a class="cross-link-btn" href="verbytsya.html">🌿 Перейти до збірки «Вербниця»</a>
+            <a class="cross-link-btn" href="sonyachnyy-hodynnyk.html">☀️ Перейти до збірки «Сонячний годинник»</a>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    const IMG_BASE_URL = "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/dovira";
+    const IMG_START_NUM = 2; // файли з 2.jpg по 52.jpg
+
+    const poemsData = [
+      {
+        title: "ДОВІРА",
+        section: "Довіра",
+        untitled: false,
+        text: `З'явилась на світ,
+неначе повік
+по ньому іти.
+Щасливих годин
+в безумстві такім
+втрачаємо лік...
+Подумаймо все ж:
+ну як від димів
+давких вберегти
+Довіру весни, довіру небес, довіру землі?
+
+Витаємо ми
+в лихій крутизні
+змагнічених бур,
+Здається, ось-ось
+покличуть і нас
+зірок голоси...
+На дотик впізнай,
+на смак не забудь,
+І ну хто б ти не був,
+Довіру води, довіру сльози, довіру роси.
+
+Хай щедриться хліб
+хай вищає ліс,
+хай глибша ріка,
+Щоб їх таїну
+підступний лейкоз
+живцем не підтяв...
+Пребуде лише
+в відкритих серцях,
+очах і руках
+Довіра стебла, довіра крила, довіра життя.`
+      },
+      {
+        title: "Літа мої – наче перекидний календар...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Літа мої –
+наче перекидний календар...
+Літа мої –
+шелестливі листочки,
+помережані двоколірно
+звичайною життєвою грамотою...
+Стрепенувся листок –
+і полинув ще один день
+за незворотню межу,
+упавши ницьма
+у густі травостої
+минувшини.
+По-різному
+відлітають вони за обрій:
+то загубленою пір'їною
+мимолітного птаха,
+то дочасною сніжинкою
+на завмираючому піднебессі,
+то сльозиною-пелюсткою
+обцілованої вітром жоржини,
+а то крихким попілцем,
+згорівши дотла
+на запівнічній ватрі...
+Але проминаючи зір,
+встигають відбитися
+у відкритих зіницях
+частіше чорною пір'їною
+і лише подекуди
+спалахують
+червоною пелюсткою,
+так нерівномірно
+поділивши моє життя
+між двома
+непорочними барвами...`
+      },
+      {
+        title: "ЗОЗУЛЯ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Спиняю поспішливо кроки,
+Дивуючись дивині:
+Крізь вицвілий цвинтарний спокій
+Зозуля кує на сосні.
+
+Незвичне тремтливе гадання
+Пронизує тишину...
+Хрестам – чорним знакам питання –
+Іронію цю не збагнуть.
+
+А птиця, примруживши вічі,
+(Справжнісінький херувим!)
+Уже дораховує вічність
+Живим.`
+      },
+      {
+        title: "СТАРА ХАТА",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        epigraph: "...кожна кроквочка, кожна лата не жаліла для нас тепла. В. Симоненко",
+        text: `Хато моя, хатино, 
+            садова наречена,
+Який ще донині весною
+            стеле вишневу фату...
+Як же тобі жилося,
+            прихистку мій свячений?..
+Я повернувся, тільки б
+            пломінь твій не потух.
+Очі твої прозорі –
+            непередивлені вікна –
+Сонце щорань стрічають
+            наперекір літам...
+Мабуть, тому приймати
+            всякі обнови звикла
+Мила душа селянська,
+            зболена і проста.
+Пам'яттю не спеклося
+            роду одвічне лоно,
+Хатній вогонь не вичах,
+            світить і гріє нас.
+Мудро життя поділилось:
+            солодко і солоно...
+Той лише жив, хто зрівна
+            випив узвар до дна.
+Хата, немов людина,
+            має свій вдих і видих,
+А ще коли ці котеджі
+            здавлюють із боків...
+Вийди – і посміхнися
+            віконницями в овиди,
+Щоби твій голос пізнали
+            нащадки усіх віків.`
+      },
+      {
+        title: "БЕЗІМЕННІ МОГИЛИ 1947-ГО",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Могили, могили довкола,
+їх вірна сторожа – хрести...
+О, як вони землю скололи
+Тієї зими і весни.
+
+Могили, могили, могили –
+Барвінкова гавань села,
+Де стільки човнів чорнокрилих
+Стрімка круговерть узяла.
+
+Скипілося горе на камінь,
+Лягло рушником на хрести.
+Живим не руками – серцями
+Довічно покуту нести.
+
+Безсмертників огнище біле
+Не гасне в холодній імлі...
+Горбочки, могилки, могили –
+Криваві нариви землі.`
+      },
+      {
+        title: "Чужа хатина. Є вікно до саду...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Чужа хатина. Є вікно до саду,
+Там травки латка. Здичавілий без.
+Але чомусь мою гірку досаду
+Не розжену, мов хмару із небес.
+
+Мала оселя. Тиха і затишна.
+Здавалося, живи – й радій душа...
+Та тільки, наче чорний камінь, тисне:
+Нелюба, бо усе-таки – чужа.`
+      },
+      {
+        title: "9 БЕРЕЗНЯ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Очима сумними і чесними,
+Якими живу і люблю,
+Звертаюся ранніми веснами,
+Тарасе, до твого жалю.
+Мені не дає він розслабитись
+Чи впасти на стежці слизькій,
+Листком неприкаяним плавати
+У плесі криниці, ріки.
+А як забуватиму зопалу,
+Що світ – не суцілля весіль,
+Заб'ється тривогою-попелом
+Тарасів невистиглий біль.
+Його я на спокій не виміняв,
+Не з кожним його розділю...
+Тому високосним цим іменем
+Живу і люблю.`
+      },
+      {
+        title: "СТЕЖКА",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Стежечка, стежина, стеженя
+Бігла манівцями безтурботно,
+Доганяла обрій, наче котик,
+Бавилася з сонечком щодня.
+Полоскалась весело в ставу,
+Навперейми з хвилями гасала,
+За весь день, натомлена, згасала,
+Падаючи навзнак у траву.
+Засвітився людям новий день...
+Стежка до землиці пригорнулась,
+Коли якось раптом озирнулась,
+А по ній Шевченко сам іде!`
+      },
+      {
+        title: "ШЕВЧЕНКОВЕ. МОГИЛА МАТЕРІ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Так тужно зітха в узголов'ї калина
+І ягоди ронить на мармур лапатий,
+Де вицвілим болем, що "... тут Катерина
+Якимівна... сина... великого ... мати..."
+І більше нічого нема і не треба,
+Хіба що суттєвіше можна додати?..
+Тут просто довічно зорітимуть в небо
+Сумними крилами застиглі дві дати.
+Земля оживатиме знов журавлями,
+І осінь спахне неповтореним дивом...
+Дорога до матері, стежка до мами
+Полишиться завше неісходима.
+Ніколи не згасне осонцений геній
+Кріпацької долі, кріпацького сина.
+Лиш мати в святій простоті незбагненній
+Єдина.`
+      },
+      {
+        title: "БАЛАДА ПРО СЛОВО",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Як це Слово бринить на вітрі,
+Мов росиночка на травині!..
+Наміряюсь його зігріти,
+А воно залоскоче пальці
+І повисне намистом березі,
+Що якраз оце на виданні.
+У кого таке удалося?..
+І не сіяли, а вродилось.
+Може, впало з пашницею в землю,
+Бо чого ж то вусатому житу
+Щось нашіптувать привселюдно
+Ще й бджолину до гурту гукать?..
+Що за трясця? Уже на сонях
+Примостилось підстрибом-верхи,
+А звідтіль солов'я передражнить...
+То діставши щокату грушу,
+Довго хрумає, висмаковує
+І раз по раз зорить в небеса.
+Де я тільки його не бачу?
+То сльозою бринить на віях,
+То з розгону шубовсьне у серце,
+То дитя вередливе бавить...
+Стрепенувшись од прохолоди,
+Ось і сонце виходить рум'яне...
+А мені розвидняється Слово!..`
+      },
+      {
+        title: "МОВА",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        epigraph: "За даними останнього перепису майже п’ять мільйонів українців відреклися від рідної мови...",
+        text: `Зганьблена, промерзла, нездорова, –
+Серце незагоєне щемить...
+Вустонька кусаючи до крові,
+Мова наша схлипує щомить.
+
+Стоячи самотньо на обніжку,
+Краєм хустки сльози утира.
+Як же, браття, ви живете низько,
+Коли мова роду помира!..
+
+Гнана, мов жебрачка, із оселей,-
+Сива, а така ще молода! –
+Де болонка рявкала з постелі,
+Де бісивсь на ґанку вовкодав...
+
+Ні до кого прихилитись в стужу,
+Словом ластівочитись в устах, –
+Гляньте один одному у душу:
+Чи, бува, вона в вас не пуста.
+
+Чи лихі зальотні вітровії
+Не зсушили зовсім джерельця,
+Що отак гидливо, як повію,
+Пхаєте у плечі без кінця.
+
+Мово, мово, страднице-покоро,
+Випростайся і прошкуй на шлях…
+Не зогріли тебе степ і море,
+Йди – ще ж рідна є в тебе земля.
+
+…Стала біля крайньої хатини,
+Вся прозоро-чиста, мов із скла.
+Хоч би старець стрів, а чи дитина –
+Тільки засув скреготнув противно.
+Ні! – Пішла, ридаючи. Пішла…`
+      },
+      {
+        title: "УЧИТЕЛЯМ 30-Х (І 90-х)",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        epigraph: "На словесників-україністів найперше серед освітянської інтелігенції накинулися сталінські шуліки у чорні 30-ті…",
+        text: `Вся Україна цвинтарями повна!..
+Комусь дійшло ще з хижих держиморд,
+Як у народу не струїти мови,
+Не омертвити голодом народ.
+
+Коли в народу слова не струїти
+І думу не впускати на поріг…
+Шугали вітром чорні єзуїти
+По тих, хто слово ріднеє беріг
+
+У юних душах, хай і кволих-кволих,
+Та слава Богу: цвіт ще не зачах…
+А дітлахи тулилися до школи,
+Де сивий вчитель ( молодий в літах!)
+
+Добриднем зустрічав їх на обніжку,
+Худющих чорнобривчиків своїх,
+А потім разом відкривали книжку,
+Викрешуючи іскри букви ї.
+
+Прийшли… Коли світанок срібнолиций
+Будили від безсоння солов’ї,
+І у вікні гасили ниці гицлі
+І каганець, і скіпку букви і.
+
+І в тім вікні, і в іншому, і в другім, –
+І думала: віднині вже – пітьма,
+Що аж тепер півкраю, півокруги –
+Родина наша, тільки що «німа»…
+
+Подумаймо: для чого ми і хто ми!..
+Очистьмось перед Словом на віки,
+Тоді світімо вогники, братове,
+Що не загасли в хвищі Соловків.`
+      },
+      {
+        title: "СИНОВІ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Переступи, мій сину, цю межу,
+Напруживши всю міць свойого кроку.
+Не жди благально, що допоможу
+Пройти жаливу й колючву високу.
+
+Переступи… Тепер вважай, що зміг
+В собі хитку непевність побороти.
+Віднині крок цей, начебто розбіг
+До першого в твоїм житті польоту.`
+      },
+      {
+        title: "ВТРУЧАННЯ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        epigraph: "…ставай на коліна, шибенику! (покара дитині)",
+        text: `Блищать перед татом
+            сполохані вічка,
+У горлі клубочок давкий…
+За що ж тебе, милий
+            малий чоловічку,
+Очікує вирок такий?..
+
+Мабуть, було добре
+            під хмари витати,
+Це майже навсправжки у грі…
+Та тільки на цей раз
+            не слухайся тата,
+Який би не скоїв ти гріх.
+
+Сльозою чи словом
+            спокутуй провину
+Покірно, без фальші й погорд…
+Навчишся стояти
+            тепер на колінах,
+То станеш, як будеш народ!..`
+      },
+      {
+        title: "ТІНІ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Все тіні, і тіні, і тіні,
+Вертляві, безликі, потворні…
+Бо кожне найменше створіння
+Зринає то світлим, то чорним.
+
+Ще жодне слівце не зронилось
+Без цеї облудної масті.
+Вона, тут як тут, уродилась –
+Чи в горі людина, чи в щасті.
+
+Як зорі голуболиці
+В останнім доземнім падінні,
+Світітеся, люди. Світіться,
+Щоби – без єдиної тіні.`
+      },
+      {
+        title: "Зовіть мене, гуси...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Зовіть мене, гуси…
+           Зовіть мене, гуси,
+Мовчанням, ячанням квилінням.
+Я вийду до поля,
+            за вами здіймуся
+З одним вожаковим велінням.
+
+Заждіть мене, гуси…
+            Заждіть мене, гуси…
+Та лише спиною судома…
+Вертайтесь. Вернітесь.
+            Я тут зостаюся,–
+Хто ж вас дочекається вдома?..`
+      },
+      {
+        title: "Така коротка ніч...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Така коротка ніч,
+немов огризок олівчика,
+яким уже
+нічого не намалювати…
+Але ще можна
+роздмухати
+згасаючий присок зір
+і запалити
+тоненький
+бенгальський вогник,
+що спалахне,
+обпікаючи пальці,
+проте
+залишить над світом
+хоч декілька іскринок
+у фіолетовім мороці…`
+      },
+      {
+        title: "Два годинники – суперники одвічні...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Два годинники –
+суперники одвічні –
+примостившись поважно
+в порожній кімнаті,
+лунко вицокують
+дрібними коліщатками,
+наче пересварюються,
+котрий з них
+правильніше намотує
+клубочок часу
+і зовсім не підозрюють,
+що вони лише
+спотворені гібриди
+єдино правдивого
+і непідкупного часоміра –
+Сонця…`
+      },
+      {
+        title: "Солона кров, сльоза така ж, солоний піт...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Солона кров,
+            сльоза така ж,
+                        солоний піт.
+Солодкий чар, вуста…
+            Вуста!.. Солодкі ночі…
+Чому ж це ми
+            усе життя
+                        закляті пить
+Ковтки ропи, навперемін –
+            медку ковточки?`
+      },
+      {
+        title: "Не сполохати б раннє плесо...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Не сполохати б раннє плесо
+Яворовим дзвінким веслом…
+Вже туманів туге перевесло
+Розвивається за селом.
+
+Вже останнім тужливим соло
+Подавився сердега-сич,
+На вершечку сосни росою
+Птахи змочують голоси.
+
+Тиша повна, неначе диня,
+Що аж капа мені до ніг…
+Я уперше побачив нині
+Тишу в небі, а небо – в ній.`
+      },
+      {
+        title: "Стояв біля колодязя сільського...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Стояв
+біля колодязя сільського
+малим ще…
+Заглядав через цямрину
+на вічечко небес
+у глибочині,
+зі скрипом «журавлевим»
+сам журився: 
+– Надовго людям
+вистачить води?
+
+Стою
+біля криниці дзвонкової –
+живої мови
+рідного народу –
+(в яку чийсь чобіт
+каламуть ізсунув!)
+і п’ю – й не можу
+втамувати спрагу:
+– Чи будуть внуки
+Джерелянку пить?`
+      },
+      {
+        title: "– Любиш весну? Дочекаєшся, прийде...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `– Любиш весну?
+Дочекаєшся, прийде
+Щедрим сонцем, солов’ями,
+морем квітів
+Якщо серце, наче сонях, до людей, –
+Жди, оселя твоя друзями засвітить.
+
+Ось і син, неначе пагін, вироста,
+І душі лише сміятися й радіти.
+Напишу в своє дитинство я листа,
+Хай йому і не судилось долетіти…`
+      },
+      {
+        title: "ПАМ’ЯТЬ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Передзим’я… Блакить попрощалася вже
+з журавлями, –
+То пам’ять.
+В підмурівок оселі вмостився останній
+ось камінь,–
+То пам’ять.
+Тягне син рученята благально і певно
+до мами,–
+То пам’ять.
+Зацвітають сади, що плекались твоїми
+руками,–
+То пам’ять.
+На граніті голосить вогонь за вдову,
+за сестру і за маму,–
+Споконвічна-довічна то пам’ять.`
+      },
+      {
+        title: "ВІРШ ІЗ ПРЕФІКСАМИ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Перегріте серце моє, перебите,
+Перемите спрагою і дощем…
+Перевтома сочиться…
+Перебігти б
+Бродом, перелазами, через щем.
+
+Перельотом стомлений, переходом
+Через літо, осінь – на зиму…
+Як же тобі твориться, природо,
+В перемоногамному диму?..
+
+Перемовлюсь словом з перехожим,
+Перевтілюсь в ластівку чи день.
+Ми такі з тобою, друже, схожі
+В тьмі перефразованих ідей.
+
+Нам переобридло…
+Перестань-бо,
+Часе, хоч на мить перепочинь,
+Кинь співати лживі дифірамби
+Тим, кого лякає власна тінь.
+
+Перемогам нашим не зотліти,
+Переправим в радощі біду.
+Тільки не писалися б каліками
+Батьківські світлиці наших душ.`
+      },
+      {
+        title: "ДОЛЯ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        epigraph: "Арсенові Левковичу",
+        text: `Запливаю в холодний сум
+Тихоплинним німим прибоєм.
+Я не вірю в порожню красу,
+Я не вірю в порожню долю.
+
+Хай зав’язну в пустельну журбу,
+Заметуть мене сніг і бурі.
+Я не відаю слова «був»,
+Як мене ще нема, то буду.
+
+Хай надія – сліпий каганець –
+Мене з мороку ледве кличе, -
+Не заскиглю, що це кінець,
+Ні, вогонь мій іще не вичах.
+
+Я у свого життя не раб,
+Не ходжу я навшпиньки світом,
+А якщо і згорю, мов зоря,
+Хай вам буде на пам’ять світло!...`
+      },
+      {
+        title: "Так мені запраглося тепла...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Так мені запраглося тепла,
+Жду його в простудженій оселі.
+Кров крижинна жилами втекла,
+Холод, сум, як у монашій келії.
+
+Тіло лихоманить до кісток,
+Судорож із серцем заграває.
+У живій руці живий листок
+Спогадом недавнім обвіває.
+
+Темно, я погладжую рядки
+Рівно позасіяні, мов квіти.
+Де ви, незабутні друзяки,
+Як мені без вас та й відігрітись.
+
+Не спиняю часу течію,
+В сиву далеч заглядаю просто.
+Сумно, та дверей не причиню,
+Будь, журбо, моїм нежданим гостем.`
+      },
+      {
+        title: "Як це буває на світі...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Як це буває на світі:
+і хата – як хата,
+і люди – як люди!..
+Самотня
+сивочола пара
+стоїть
+під полуденним сонцем
+свойого віку.
+Вже третє
+лелече подружжя
+справляє весілля
+у старому гнізді
+на вершечку осокора,
+що на обійсті.
+А дядькові Якиму
+і тітці Василині
+так і не йнялося
+рихтувати колисочку
+під сосновим сволоком
+у прихистку оселі.
+А кажуть:
+лелеки
+щастя приносять…`
+      },
+      {
+        title: "БАНЯК",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Зчорнів, немов сухотний чоловік,
+Полущився, поменшав, продимився.
+У кіптяві і сажі цілий вік
+На черені розпеченому звівся.
+
+Тепер поміж модерної братви –
+Полив’яних, уквітчаних, вухатих –
+Неловко і підняти голови,
+Не те, щоб господині в руки пхатись.
+
+Та все ж не часто, тільки в празники,
+Чи то як мамі хворощі відступлять,
+Закашля під димовищем давким
+І рогачі по-дружньому підстукнуть,
+
+Підхоплять попід боки «чугуна»,
+А той здригнеться, вдарившись об камінь,
+Тоді вже сміливіше, аж до дна,
+Забулькає борщем чи галушками…
+
+Вечеряєм… Просмажений наліт
+Не набивав ніколи нам оскоми.
+Лише не вигоряє стільки літ
+Фабричний шрам на ньому: 47-й…`
+      },
+      {
+        title: "ЯСИР* (диптих)",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        footnote: "*Ясир – бранці, захоплені татарами-работорговцями на продаж.",
+        text: `І
+Вже липневе надвечір’я 
+Роси сіяло під ноги;
+Викресавши зорі, в небі
+Блідолиций вирина…
+Раптом тучею лихою
+Із татарської дороги
+Пала жахко на оселі
+Вузькоока сарана.
+
+Ой, зміючились аркани,
+А не шаблі криволезі
+(З перестояних косовищ
+Не вернулася ще рать!),
+Тяжко впали і не встали
+Матері й діди старезні
+Лиш ридання полонянок,
+Наче дзвони по дворах.
+
+Що воно, оте ридання
+Білих чайок непорочних
+Для проклятих бусурменів –
+Гнилозубих кістяків?..
+А вони, як найнялися,
+Реготали поторочі,
+Аж за північ очманіли
+Димовищем кізяків.
+
+На світанку спохватились,
+Мовби хлюпнув хто окропу…
+Бранок гнали до потічка,
+Рвали сукні на шматки,
+Щоб слов’янське чисте тіло
+Розпашілося до крові,
+Щоб окремо розпродати
+Губи, перса, і литки…
+
+Що ти думала в той ранок,
+Моя посестро далека?..
+Як на торзі тебе вип’ють
+Хижі погляди-сичі?..
+Де твоя зів’яне доля?..
+По яких чужинських Мекках?..
+Нас ще й нині крізь століття,
+Рвуть на друзки ті плачі…
+
+ІІ
+Була історія… Мов птиця, 
+Не поверта в свій райський ліс…
+Дівчат показують в столицях,
+Щоб вибрати сьогодні «міс».
+
+Простіше кажучи – красуню,
+Щоб і поставою, й лицем…
+Уже дівчатонька позують:
+І що в них – те, і що – оце.
+
+То віддаляючись, то зблизька,
+Щоб вигін тіл – в музичний такт,
+Щоб осліпила хтивим блиском
+Всіх шоколадна нагота.
+
+Грайливі грації на сцені
+(Ні, це не торг із давнини!)
+Легкі усмішки манекенні
+Розпродують за півціни.
+
+Цивілізацією гнані
+Рабині власної краси…
+Їх не тягнули на аркані,
+Але вони чомусь – в ясир.`
+      },
+      {
+        title: "Ой летіла пташина...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Ой летіла пташина
+У далекі краї.
+Під крилом – Україна
+І журба на крилі.
+
+Дні і ночі минули,
+І з’явилась земля,
+Звідки в очі війнули
+Чужина і зима.`
+      },
+      {
+        title: "Ще так мій сад не цвів ніколи...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Ще так мій сад
+не цвів ніколи,
+Ще так ніколи не тяжів!...
+Близькі й далекі виднокола
+П’янка наповнила свіжінь.
+
+Вже кожна бджілка наносила
+Медів цілющих до осель.
+Вдихнеш – і дихати не сила:
+Заплющиш очі – плине все.
+
+Мовляв, живи – і не печалься…
+Прилігши в трави за вікном,
+Спивай терпке оте причастя,
+Поки не стало полином.`
+      },
+      {
+        title: "ОСІНЬ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Дими над полями,
+густі важкокрилі дими
+Влягаються плавно,
+немов у тривалій облозі…
+І тільки безхмар’я
+і ще голубінь вишини
+Підкреслюють чітко:
+це не лихоліття, а осінь.
+Дими над полями,
+густі важкокрилі дими
+Міражно будують
+химерні якісь візерунки…
+Вдивляйся в цей спокій,
+але і почути зумій,
+Як трепетно дзвонять
+легкі павутиночки-струнки,
+Дими над полями,
+густі важкокрилі дими,
+І сонце застигло,
+неначе на вічній іконі.
+Це так недалеко
+торкнутися знову зими,
+Лиш літа отого,
+лиш літа такого – ніколи.
+Дими над полями,
+густі важкокрилі дими,
+Якими пропахла
+остання жива бадилина…
+У синім сплетінні
+ніяк не збагнути, де ми?..
+І де вони – хата,
+земля, небеса, Україна?..
+Дими над полями,
+останні осінні дими…`
+      },
+      {
+        title: "Моя чуприна зоряними ночами...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Моя чуприна зоряними ночами
+Ще ллється в русло милої коси…
+Ні павутинки сивої порочності
+Мої літа мені не принесли.`
+      },
+      {
+        title: "КИСЛОТНИЙ ДОЩ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        epigraph: "Дощику, дощику, припусти… (Дитяча приповідка)",
+        text: `Не припускай, лихий перевертню,
+Не припускай, не припускай…
+В твоїм оманливому леготі
+І нива корчиться, й ріка.
+
+Не капай, виродку, навприсядки,
+Не гомони, не гомони,
+Хоч жайворят одних-однісіньких
+Ти обмини, ти обмини.
+
+Не лізь нахабно цілуватися
+Ні до трави, ні до бджоли,
+Тобі довіку б родичатися,–
+Хто сотворив тебе з золи.
+
+…Осліп учора юний соняшник,
+Сьогодні ластівка злягла…
+Упав малий хлоп’як навколішки
+Й прикрив люстерко джерела…`
+      },
+      {
+        title: "Лютий лащився теплінно...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Лютий лащився теплінно,
+Квітень пальці приморозив,
+Полетіли всі закони
+У природі шкереберть…
+Клекотали сиві бусли,
+Заклинали в неба грози,
+Бо голодними очима
+Загляда у гнізда смерть.
+Що то за лихая трясця
+Землю кволу обліпила?
+Упадімо, люди, ницьма,
+Хоч розхукаймо мороз,
+Порятуймо, чим зумієм,
+Бо дивитися не сила:
+Плаче чорними сльозами
+Первоцвіток-абрикос`
+      },
+      {
+        title: "Як мій ліс древньочолий порідшав...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Як мій ліс древньочолий порідшав,
+Переживши віки і віки!..
+Так поетами співаний в віршах,
+На чернетки їм зріс і книжки.
+
+Мо’, погонний метраж не гонили б
+Сліпоглухонімої краси,
+Лиш відчули б, що аркушик білий
+Десь з-під серця беріз чи осик.`
+      },
+      {
+        title: "ЖИВИЦЯ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Це все, що залишилось від сосни –
+Останній запах, спалах чи осколок…
+Це все…Більш не повториться ніколи
+Живична терпкість злитком осяйним.
+
+Це все… А ви казали, що дарма,
+Переживе це дерево ще роки…
+Такі ми з вами, бачите, пророки,
+Коли сосни раптово так нема.
+
+Ну, звісно, що є інші, є живі,
+Не менше неповторністю примітні.
+Та в тім і річ, що березні чи квітні
+Не в силі воскресить оцю повік.
+
+Живиця, мов запечена сльоза,
+Хто знає, мо’, на присмак засолона…
+Така духмяність бризнула озонна,
+Коли вогонь цю грудочку лизав.
+
+Сентиментальність зболених очей?
+Мабуть… Напевно…Начебто…Можливо…
+Хай догорить цей згусток-сльозовилив,
+Бо він востаннє світить. І пече…`
+      },
+      {
+        title: "ЦВІТ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Цвіте картопля, висвячена червнем,
+Цвіте, зайнявшись тихо, як від свічки.
+І пригасають всі сусіди чемно
+У відблиску непоказної квітки.
+
+Цвіте картопля. Цей молочний накип
+Аж піниться у вареві зеленім…
+Я певен, що світлішої ознаки
+Не знайдеш в цім живому гобелені.
+
+Цвіте картопля. Цвіту – на півсвіту,
+Який не спопеліє, не прочахне.
+А на межі – ячмінь, пшениця, жито…
+І не збагнеш, що більше хлібом пахне.`
+      },
+      {
+        title: "КОСОВИЦЯ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Росина торкнулась росини
+Й погасла в набряклій траві…
+І вже загоряється синьо,
+Малинно, оранжево світ.
+
+А ці ось дзвіночками стали
+І будять усіх, що є сил…
+В тих – повні зіниці кришталю,
+Який дожидає коси.
+
+Роса до роси – росяниця,
+Пройдешся – і губиться слід…
+А луг, наче біла світлиця,
+Де тільки збирається люд.`
+      },
+      {
+        title: "ЗУБР",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Самотній зубр, мов дядько овдовілий,
+Як кров зубрихи витекла до дня,
+Схиливши буйну голову на тіло,
+Ще довго слухав в чреві зубреня.
+
+Коли й воно, таке уже велике,
+Застигло у простреленім боку,
+Здригнувся ліс од здавленого рику –
+І вийшов зубр з густого лозняку.
+
+Постояв ще із хвильку на дорозі:
+Куди іти, щоби забути зло?..
+І рушив, не довірившись тривозі,
+Не в пущу, не світ за очі – в село.
+
+Він вулицями дико не метався,
+Хоч і під серцем нила печія,
+Туманним зором у людей питався: 
+– Чого вона, нехай би краще я?..
+
+Відводили всі погляди угору,
+Розділювали порівну вину
+І думали, що звір забуде горе,
+Побродить – і заверне в глушину.
+
+А зубр не йде, блука між перехожих:
+Чогось шукає у людей, хтозна.
+Вони й собі той гріх простить не можуть,
+І тицяють у зуби рафінад…`
+      },
+      {
+        title: "ВАЛЬС",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Закутана стежка
+            у теплу хустину зими,
+Якою вертаю
+            у затишок сонного саду…
+Втрачаю надію,
+            що зможу зустріти в цю мить
+Загубленим мріям
+            терпку чи солодку розраду.
+О де ви, маестро?..
+            Я хочу побачити вас, -
+Та простір холодний
+            хапаю сліпими руками…
+Назустріч, як лебідь,
+            неквапом з’являється вальс,
+Тріпочеться серце
+            найвищою нотою гами.
+Жахається музика,
+            наче побитим крилом…
+Навіщо ви, люди,
+            це диво у зали замкнули?..
+Я жду тебе, вальсе,
+            як тихо без тебе було б,
+Самотньо і страшно
+            на дні реактивного гулу.
+…Стою і мовчу,
+            не сполохаю марева дим.
+Я вірю в музику,
+            в зло аніскільки не вірю…
+Я тут залишуся,
+            не хочу нікуди іти,
+І ждатиму довго
+            ласкавого ніжного звіра.`
+      },
+      {
+        title: "Чорничний солод повниться селом...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Чорничний солод повниться селом,
+Чорничний дух в кожнісінькій світлиці…
+Поліський ліс, окутаний теплом,
+святкує день народження чорниці.
+
+Вона – ця найпростіша простота –
+Так само, як малина чи ожина,
+Прийшла давно ще у моєї літа
+І сам не знаю, чим приворожила.`
+      },
+      {
+        title: "Вже подалися журавлі...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Вже подалися журавлі,
+Поголосивши журно в небі.
+А я все марю, сню про тебе,
+Забувши болі і жалі.
+Вже й подалися журавлі.
+
+І тільки тоскне те «курли»
+Наполовину серце крає.
+Я пам’ятаю, як розмаєм
+Твої уста в ті дні цвіли,
+А серце щемно так «курли».
+
+Між нами вже зимові сни,
+Зимові спогади останні…
+Ти зовсім просто без вагання
+Передзвони мені з весни,
+Ну й що, коли зимові сни…`
+      },
+      {
+        title: "КОТИКИ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Не вірте, котики, не вірте, –
+Це спровокований обман…
+Який це березень чи квітень?..
+Це – лютий, холодно, зима.
+
+Принишкли котики, поблідли
+В цій білокровній білизні,
+Мов сироти нещасні, бідні,
+Горнулися до рук мені.
+
+А я не знав, як їх зігріти
+У наготі дерев, кущів…
+Нам так хотілося зустріти
+Пришестя весняних дощів!.`
+      },
+      {
+        title: "На синьому склі поснувалося прядиво крапель...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `На синьому склі
+            поснувалося прядиво крапель,
+На синьому тлі
+            павутинно звиса серпантин,
+Щоб я в цю оселю
+            ніколи уже не потрапив,
+Щоб в цьому вікні
+            твоє не здригнулось «прости»…`
+      },
+      {
+        title: "Ти, неначе острів, невідкрита...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Ти , неначе острів, невідкрита,
+(Ну, хіба озеречка очей),
+Глянеш якось – виростають крила,
+Доторкнешся – забирає щем.
+
+Що це я собі таке навіяв?...
+Хоч душею зовсім не кривлю.
+Я тебе таку не розумію,
+Я тебе таку лише люблю…`
+      },
+      {
+        title: "Задивлюся – і очей не відведу...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Задивлюся – і очей не відведу,
+Голос чую, бо не слухати не в силі.
+Як ітимеш по весняному саду, –
+Упаду тобі під ноги цвітом білим.
+
+Цілуватиму пелюсточками слід,
+Білі пальці лоскотатиму і п’яти…
+Ти подумаєш: то був вишневий цвіт,
+А не я, коханням розіп’ятий…`
+      },
+      {
+        title: "ПІЗНЄ ЯБЛУКО",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Нахабно обціловане морозом
+(Ну спробуй в порожнечі цій сховатись!),
+Пашіло переповнене рум’янцем,
+Неначе в цьому був його рятунок.
+
+Я зовсім не втручався б необачно
+В це видиво, спокійно-елегійне.
+Та яблуко, немов дівча, щокою
+Довірливо тулилося до рук.`
+      },
+      {
+        title: "Гірчить печаль прив’ялим полином...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `Гірчить печаль прив’ялим полином,
+Горить в ночах заплаканим вікном
+Тремкий вогонь – напнута тятива –
+Твоїх долонь пелюсточка жива.
+Об те вікно свій погляд поколов
+І все одно не розгубив тепло…
+Хай полини отрутливо гірчать,
+Не гасни, ні, це полум’я в ночах.
+Палай, світи у мороці хиткім,
+Щоб не застиг у крутизні років.
+Мою любов не вистудить і час,
+Гори обом це полум’я в ночах…`
+      },
+      {
+        title: "ДОЩ",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: false,
+        text: `Оселя промокла давно
+          до найменшого рубчика,
+Судомить їй кості,
+          простуджені від холодів. 
+Під стріхою вітер
+          натомлено хукає в рученьки, –
+На біса було наганяти
+          шалених дощів?! 
+На хаті в гнізді
+          перемоклі лелеки комизяться 
+І дзьобають хмару
+          за буйну чуприну і хвіст… 
+А сонячний зайчик –
+          як зуб у дитини – прорізався,
+І цмокнув хатину
+          у повні віконниці сліз.`
+      },
+      {
+        title: "О мить, не зупиняйся, поганяй...",
+        section: "Хай вам буде на пам’ять світло!..",
+        untitled: true,
+        text: `О мить, не зупиняйся, поганяй
+Своїх нестримних коників рожевих,
+Не спокушай на любощі веселі,
+Я жду не просто коника – коня…
+
+О мить, не зупиняйся, поспішай,
+Тебе чекають не одні ще очі.
+Хай обминає хижу поторочу
+Твоя незаплямована душа.
+
+О мить, не зупиняйся прощавай, –
+Не думай, що життя таке коротке…
+Мене зігрів твій невагомий дотик,
+Що впав, неначе скошена трава.
+
+О мить, не зупиняйся і лети!..
+Я не верну, упавши на коліна,
+Прекрасна ти тому, що швидкоплинна,–
+Спасибі тобі. Радуйся. Прости …`
+      }
+    ];
+
+    const listEl = document.getElementById('poemList');
+    const searchInput = document.getElementById('searchInput');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const counterEl = document.getElementById('poemCounter');
+    const appEl = document.getElementById('readerApp');
+
+    function renderPoems(filter = '') {
+      const query = filter.toLowerCase().trim();
+      listEl.innerHTML = '';
+      let count = 0;
+
+      poemsData.forEach((poem, index) => {
+        const searchable = `${poem.title} ${poem.section} ${poem.epigraph || ''} ${poem.text}`.toLowerCase();
+        if (query && !searchable.includes(query)) {
+          return;
+        }
+        count++;
+
+        const item = document.createElement('div');
+        item.className = 'poem-item';
+        const imgUrl = `${IMG_BASE_URL}/${IMG_START_NUM + index}.jpg`;
+
+        item.innerHTML = `
+          <button class="poem-header" onclick="togglePoem(this)">
+            <span class="poem-title-row">
+              <span class="poem-num">${index + 1}.</span>
+              <span>${poem.title}</span>
+              <span class="badge">${poem.section}</span>
+            </span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="poem-body">
+            <div class="poem-grid">
+              <div class="poem-art"><img src="${imgUrl}" alt="${poem.title}" loading="lazy"></div>
+              <div>
+                ${!poem.untitled ? `<div class="poem-inner-title">${poem.title}</div>` : ''}
+                ${poem.epigraph ? `<div class="poem-epigraph">${poem.epigraph}</div>` : ''}
+                <div class="poem-text">${poem.text}</div>
+                ${poem.footnote ? `<div class="poem-footnote">${poem.footnote}</div>` : ''}
+                <div class="poem-actions">
+                  <button class="action-btn" onclick="copyPoem(${index}, this)">📋 Копіювати вірш</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      counterEl.innerText = `Віршів: ${count} із ${poemsData.length}`;
+      emptyMsg.style.display = count === 0 ? 'block' : 'none';
+    }
+
+    function togglePoem(btn) {
+      const currentItem = btn.parentElement;
+      const wasOpen = currentItem.classList.contains('open');
+      document.querySelectorAll('.poem-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) currentItem.classList.add('open');
+    }
+
+    function setMode(mode) {
+      if (mode === 'text') {
+        appEl.classList.add('text-only');
+        document.getElementById('btnTextOnly').classList.add('active');
+        document.getElementById('btnWithArt').classList.remove('active');
+      } else {
+        appEl.classList.remove('text-only');
+        document.getElementById('btnWithArt').classList.add('active');
+        document.getElementById('btnTextOnly').classList.remove('active');
+      }
+    }
+
+    function copyPoem(idx, btn) {
+      const poem = poemsData[idx];
+      const header = poem.untitled ? '***' : poem.title;
+      const fullText = `${header}\n\n${poem.text}\n\n— Михайло Дубов (зі збірки «Довіра», 1998)`;
+      const oldText = btn.innerText;
+
+      function showSuccess() {
+        btn.innerText = '✅ Скопійовано!';
+        setTimeout(() => { btn.innerText = oldText; }, 1800);
+      }
+
+      function fallbackCopy() {
+        const textarea = document.createElement('textarea');
+        textarea.value = fullText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showSuccess();
+        } catch (e) {
+          btn.innerText = '❌ Не вдалося';
+          setTimeout(() => { btn.innerText = oldText; }, 1800);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullText).then(showSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    searchInput.addEventListener('input', (e) => renderPoems(e.target.value));
+    renderPoems();
+  </script>
+</body>
+</html>
