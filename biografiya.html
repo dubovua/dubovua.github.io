@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Біографія Михайла Дубова (1958–1991)</title>
+  <meta name="description" content="Життєвий і творчий шлях українського поета, педагога та журналіста Михайла Андрійовича Дубова (23 листопада 1958 — 27 січня 1991).">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    .bio-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 28px 30px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .section-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .bio-header {
+      margin-bottom: 22px;
+    }
+    .bio-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+    .bio-dates {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      color: #6E6A5F;
+    }
+    .bio-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .bio-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .portrait-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.04);
+    }
+    .portrait-frame {
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #F0E9DC;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .portrait-cap {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-style: italic;
+      color: #6E6A5F;
+      margin-top: 8px;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .epigraph-box {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 3px solid #9E8256;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+    .epigraph-poem {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #2F2E2A;
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+    .epigraph-source {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #6E6A5F;
+    }
+    .bio-section {
+      padding: 0;
+      margin-bottom: 22px;
+    }
+    .bio-section:last-child {
+      margin-bottom: 0;
+    }
+    .bio-section h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #E2D9C8;
+    }
+    .bio-section p {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: #2F2E2A;
+      text-align: justify;
+    }
+    .books-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .books-list li {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      position: relative;
+      padding-left: 26px;
+    }
+    .books-list li::before {
+      content: "•";
+      color: #9E8256;
+      font-weight: bold;
+      font-size: 18px;
+      position: absolute;
+      left: 11px;
+      top: 7px;
+    }
+    .books-list a {
+      color: #7D643E;
+      font-weight: bold;
+      text-decoration: none;
+      border-bottom: 1px solid #D5C5A9;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .books-list a:hover {
+      color: #5C4728;
+      border-bottom-color: #7D643E;
+    }
+
+    /* Нижній перехід до фотоархіву */
+    .bio-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #E2D9C8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .bio-footer-note {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #6E6A5F;
+    }
+    .btn-archive {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      background: #FFFFFF;
+      border: 1px solid #9E8256;
+      color: #7D643E;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      transition: all 0.2s;
+    }
+    .btn-archive:hover {
+      background: #F0E9DC;
+    }
+
+    @media (max-width: 780px) {
+      .bio-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
+      .bio-layout { grid-template-columns: 1fr; gap: 20px; }
+      .bio-aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .bio-title { font-size: 26px; }
+      .bio-section p { text-align: left; font-size: 15px; }
+    }
+    @media (max-width: 480px) {
+      .bio-aside { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="bio-wrapper">
+      <div class="hero-top">
+        <a class="nav-pill" href="index.html">← На головну</a>
+        <span class="section-badge">Життєвий і творчий шлях • 1958–1991</span>
+      </div>
+
+      <div class="bio-header">
+        <h1 class="bio-title">Михайло Андрійович Дубов</h1>
+        <div class="bio-dates">23 листопада 1958, с. Красносілля — 27 січня 1991 • Поет, педагог, журналіст</div>
+      </div>
+
+      <div class="bio-layout">
+        <aside class="bio-aside">
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/bio/dubov-portrait.jpg" alt="Портрет Михайла Дубова">
+            </div>
+            <div class="portrait-cap">Портрет Михайла Дубова (із архівних матеріалів)</div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img data-base="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/photos/family/01" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/photos/family/01.jpg" alt="Батьківська хата Михайла Дубова в селі Красносілля">
+            </div>
+            <div class="portrait-cap">Хата Михайла Дубова в селі Красносілля</div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img data-base="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/photos/family/06" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/photos/family/06.jpg" alt="Робочі та творчі зустрічі">
+            </div>
+            <div class="portrait-cap">Робочі та творчі зустрічі</div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/bio/dubov-sketch.jpg" alt="Михайло Дубов 1958–1991">
+            </div>
+            <div class="portrait-cap">Михайло Дубов (1958–1991 рр.)</div>
+          </div>
+        </aside>
+
+        <div class="bio-content">
+          <div class="epigraph-box">
+            <div class="epigraph-poem">
+              Я у свого життя не раб,<br>
+              Не ходжу я навшпиньки світом,<br>
+              А якщо і згорю, мов зоря,<br>
+              Хай вам буде на пам'ять світло!..
+            </div>
+            <div class="epigraph-source">Дубов М. Доля // Дубов М. Довіра : поезії. — Рівне, 1998. — С. 24.</div>
+          </div>
+
+          <section class="bio-section">
+            <h2>Витоки та шлях до слова</h2>
+            <p>Михайло Андрійович Дубов народився 23 листопада 1958 року в селі Красносілля Володимирецького району в селянській родині. Після закінчення школи працював різноробочим у колгоспі та мулярем на будовах Рівного. Перші вірші ще школярем приніс до районної газети. Згодом його твори почали з'являтися в обласній періодиці та всеукраїнських часописах — «Сільські обрії», «Дзвін», «Українська мова і література в школі», «Барвінок», «Перець», «Малятко».</p>
+          </section>
+
+          <section class="bio-section">
+            <h2>Учителювання та шкільний гурток</h2>
+            <p>У 1983 році закінчив українське відділення філологічного факультету Рівненського педагогічного інституту. Працював учителем української мови та літератури в Біленській середній і Зеленівській восьмирічній школах. Вдумливо й до дрібниць облаштував кабінет рідного слова, очолював шкільний літературний гурток «Джерело», де відбувалися літературні вечори та зустрічі з письменниками. Твори гуртківців із передмовою Михайла Дубова виходили й на сторінках обласної молодіжної газети «Зміна».</p>
+          </section>
+
+          <section class="bio-section">
+            <h2>Журналістика й вимогливість до слова</h2>
+            <p>У 1990 році перейшов до редакції газети «Рівне», де проявив себе вдумливим журналістом і літературним критиком, доброзичливо підтримуючи молодих авторів, а також очолював обласну молодіжну літературну студію «Червоні сурми». Його поезія ніколи не була пригладженою чи декларативною — він ставився до слова з трепетом, не терпів фальші, перекладав білоруських авторів, а його власні вірші звучали в перекладах тувинською мовою.</p>
+          </section>
+
+          <section class="bio-section">
+            <h2>Останні рядки, посмертні книги та присвяти</h2>
+            <p>За життя поет не встиг побачити жодної своєї книжки — уже прикутий хворобою до ліжка, вичитав лише у гранках добірку віршів у журналі «Дзвін». Свій останній вірш «Видіння» (16 грудня 1990 року) він присвятив Україні. Михайло Дубов пішов із життя 27 січня 1991 року у віці 32 років. Посмертно був прийнятий до Спілки письменників України, а його книги та пам’ятне видання-присвята побачили світ уже після смерті автора:</p>
+            <ul class="books-list">
+              <li><a href="sonyachnyy-hodynnyk.html">«Сонячний годинник» (1992, Дубно)</a> — книжка віршів, скоромовок і загадок для дітей;</li>
+              <li><a href="verbytsya.html">«Вербниця» (1991, київське видавництво «Молодь»)</a> — збірка поезій, видана в серії «Перша книжка поета»;</li>
+              <li><a href="dovira.html">«Довіра» (1998, рівненське видавництво «Азалія»)</a> — найповніша посмертна збірка лірики, впорядкована вдовою поета Галиною Дубовою;</li>
+              <li><a href="svitankove-suholossya.html">«Світанкове суголосся» (2013)</a> — пам’ятне колективне видання дитячої прози та ліричної поезії юних авторів із різних шкіл, підготовлене на пошанування 55-річчя від дня народження Михайла Дубова.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="bio-footer">
+        <span class="bio-footer-note">Більше світлин із родинного альбому та літературних подій зібрано у розділі фотоархіву.</span>
+        <a class="btn-archive" href="foto.html">🖼 Переглянути фотоархів →</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.querySelectorAll('img[data-base]').forEach(img => {
+      const base = img.getAttribute('data-base');
+      const exts = ['png', 'jpeg', 'webp'];
+      let idx = 0;
+      img.onerror = () => {
+        if (idx < exts.length) {
+          img.src = `${base}.${exts[idx++]}`;
+        }
+      };
+    });
+  </script>
+</body>
+</html>
