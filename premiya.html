@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Літературна премія імені Михайла Дубова</title>
+  <meta name="description" content="Літературна премія імені Михайла Дубова, заснована Рівненською обласною організацією НСПУ у 2011 році: умови, номінації, лауреати 2011–2025 років, відзнаки та відеорепортажі.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    .award-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 28px 30px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .section-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* Банер премії */
+    .award-banner {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #D5C5A9;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(60, 48, 28, 0.08);
+      background: #2C2217;
+    }
+    .award-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Вступний опис */
+    .intro-box {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      font-size: 15.5px;
+      color: #2F2E2A;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+    }
+
+    /* Заголовки секцій */
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #D5C5A9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Сітка умов та номінацій */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .term-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 9px;
+      padding: 15px 18px;
+      box-shadow: 0 2px 6px rgba(60, 48, 28, 0.02);
+    }
+    .term-title {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7D643E;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .term-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      color: #2F2E2A;
+      line-height: 1.55;
+    }
+
+    /* Список лауреатів */
+    .laureates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+    .laureate-row {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+    .laureate-row:hover {
+      border-color: #9E8256;
+    }
+    .year-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #9E8256;
+      padding: 3px 10px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+    .laureate-names {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      color: #2F2E2A;
+      line-height: 1.5;
+    }
+
+    /* Галерея відзнак (2 фото) */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .photo-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #F0E9DC;
+    }
+    .media-caption {
+      padding: 10px 14px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #5C5549;
+      line-height: 1.45;
+      border-top: 1px solid #F0E9DC;
+    }
+    .media-caption strong {
+      color: #7D643E;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Відеорепортажі (2 відео) */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .video-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+    }
+    .video-embed {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #1E1B16;
+    }
+    .video-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 780px) {
+      .award-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
+      .terms-grid,
+      .media-grid,
+      .video-grid { grid-template-columns: 1fr; gap: 12px; }
+      .laureate-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 11px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="award-wrapper">
+      <div class="hero-top">
+        <a class="nav-pill" href="index.html">← На головну</a>
+        <span class="section-badge">Рівненська обласна організація НСПУ</span>
+      </div>
+
+      <div class="award-banner">
+        <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/premiya-banner.jpg" alt="Літературна премія імені Михайла Дубова — Заснована у 2011 році • Рівненщина">
+      </div>
+
+      <div class="intro-box">
+        Літературна премія імені Михайла Дубова заснована у 2011 році (до 20-х роковин смерті поета) Рівненською обласною організацією Національної спілки письменників України з метою підтримки творчої молоді та увічнення пам’яті митця (1958–1991). Ініціатором заснування нагороди виступив письменник Анатолій Криловець.
+      </div>
+
+      <!-- Умови та номінації -->
+      <h2 class="section-heading">📜 Умови та номінації</h2>
+      <div class="terms-grid">
+        <div class="term-card">
+          <div class="term-title">Номінації</div>
+          <div class="term-text">«Поезія», «Проза», «Літературна критика і літературознавство».</div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-title">Твори на здобуття</div>
+          <div class="term-text">Найкращий літературний дебют — книжка минулого чи поточного року або перші три книжки українською мовою (за умови, що сумарний інтервал їх виходу не перевищує 5 років).</div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-title">Учасники</div>
+          <div class="term-text">Автори віком до 33 років, які народилися, проживають, працюють або навчаються на території Рівненської області. Віковий ценз є глибоко символічним: саме у 33 роки обірвалося життя Михайла Дубова, який так і не встиг дочекатися визнання за життя. Премія може присуджуватися й посмертно, якщо кандидат висувався на здобуття за життя.</div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-title">Дата вручення</div>
+          <div class="term-text">Щорічно 21 листопада (напередодні дня народження поета).</div>
+        </div>
+      </div>
+
+      <!-- Лауреати -->
+      <h2 class="section-heading">🏆 Лауреати премії (2011–2025)</h2>
+      <div class="laureates-list">
+        <div class="laureate-row">
+          <span class="year-badge">2025</span>
+          <div class="laureate-names">Оксана Ягла (Сана Дутка), Надія Гусарова</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2024</span>
+          <div class="laureate-names">Світлана Сащук, Андрій Чобіт, Валентина Слуквіна</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2023</span>
+          <div class="laureate-names">Мирослава Кирильчук, Марія Колеснік</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2022</span>
+          <div class="laureate-names">Іванна Дячук, Юлія Новак-Голубєва; особиста відзнака голови оргкомітету — Максим Парфіненко</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2021</span>
+          <div class="laureate-names">Альона Ус (Губеня), Альона Радецька</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2019</span>
+          <div class="laureate-names">Ірина Рачковська, Оксана Бадаліс, Каріна Садоха</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2018</span>
+          <div class="laureate-names">Іванна Голуб</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2017</span>
+          <div class="laureate-names">Ксенія Циганчук, Юрій Матвійчук, Наталія Криловець</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2016</span>
+          <div class="laureate-names">Світлана Луцкова, Тетяна Сладковська, Олександра Комісарова, Ірина Дем’янова</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2015</span>
+          <div class="laureate-names">Олена Медведєва, Галина Гнатюк, Петро Катеринич</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2014</span>
+          <div class="laureate-names">Володимир Савчук, Ольга Прохорчук, Володя Криловець</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2013</span>
+          <div class="laureate-names">Анна Шпилевська (Рівне), Микола Трубілко (Рокитне)</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2012</span>
+          <div class="laureate-names">Марія Лавренюк, Ірина Одерако, Ірина Баковецька, Наталія Демедюк</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2011</span>
+          <div class="laureate-names">Валентина Люліч, Ігор Кир’янчук</div>
+        </div>
+      </div>
+
+      <!-- Відзнаки та дипломи -->
+      <h2 class="section-heading">🎖️ Нагрудні знаки та дипломи</h2>
+      <div class="media-grid">
+        <div class="photo-card">
+          <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/premia/premia-medals.jpg" alt="Медалі лауреатів літературної премії імені Михайла Дубова">
+          <div class="media-caption">
+            <strong>Нагрудні знаки лауреатів</strong>
+            Пам’ятні медалі із зображенням портрета Михайла Дубова.
+          </div>
+        </div>
+        <div class="photo-card">
+          <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/premia/premia-diplomas.png" alt="Дипломи лауреатів літературної премії імені Михайла Дубова 2013 року">
+          <div class="media-caption">
+            <strong>Дипломи лауреатів премії</strong>
+            Дипломи за 2013 рік (Миколи Трубілка та Анни Шпилевської).
+          </div>
+        </div>
+      </div>
+
+      <!-- Відеорепортажі -->
+      <h2 class="section-heading">🎬 Відеорепортажі про вручення</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/IqF0vAMlFYI" title="У Рівному вручили премію імені Михайла Дубова — ITV media group" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="media-caption">
+            <strong>У Рівному вручили премію імені Михайла Дубова</strong>
+            Сюжет телеканалу ITV media group
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/Njrsy_zOxb4" title="Премія Дубова — Суспільне Рівне" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="media-caption">
+            <strong>Премія Дубова</strong>
+            Сюжет телеканалу Суспільне Рівне
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

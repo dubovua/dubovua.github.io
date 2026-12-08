@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Події та літопис — Михайло Дубов</title>
+  <meta name="description" content="Події та літопис пам’яті Михайла Дубова (1991–2026): видання посмертних книг, літературні читання у Красносіллі та вручення обласної літературної премії.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    .events-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 28px 30px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .section-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .page-header {
+      margin-bottom: 24px;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .page-subtitle {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: #4A473F;
+    }
+
+    /* Картки подій з фото зліва */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .event-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      transition: border-color 0.2s;
+    }
+    .event-card:hover {
+      border-color: #9E8256;
+    }
+    .event-photo {
+      flex: 0 0 230px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #E2D9C8;
+      background: #F0E9DC;
+    }
+    .event-photo img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .event-content {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .event-date {
+      display: inline-block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #7D643E;
+      background: #F0E9DC;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+    .event-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #2F2E2A;
+      margin-bottom: 9px;
+      line-height: 1.3;
+    }
+    .event-body p {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      color: #3A3832;
+      margin-bottom: 9px;
+    }
+    .event-body p:last-child {
+      margin-bottom: 0;
+    }
+    .event-body a {
+      color: #7D643E;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .event-body a:hover {
+      color: #5C4728;
+    }
+    .event-list {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      margin: 7px 0 9px 20px;
+      font-size: 14.8px;
+      color: #2F2E2A;
+    }
+    .event-list li {
+      margin-bottom: 4px;
+      line-height: 1.55;
+    }
+    .event-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Нижній блок соцмереж */
+    .socials-box {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .socials-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      color: #2F2E2A;
+      flex: 1 1 420px;
+    }
+    .socials-text strong {
+      color: #7D643E;
+    }
+    .socials-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: #FAF7F0;
+      border: 1px solid #9E8256;
+      color: #7D643E;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      transition: all 0.2s;
+    }
+    .btn-social:hover {
+      background: #F0E9DC;
+    }
+
+    @media (max-width: 780px) {
+      .events-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
+      .event-card {
+        flex-direction: column;
+        padding: 15px 16px;
+        gap: 12px;
+      }
+      .event-photo {
+        flex: none;
+        width: 100%;
+      }
+      .page-title { font-size: 24px; }
+      .event-title { font-size: 19px; }
+      .socials-buttons { width: 100%; }
+      .btn-social { flex: 1 1 auto; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="events-wrapper">
+      <div class="hero-top">
+        <a class="nav-pill" href="index.html">← На головну</a>
+        <span class="section-badge">Хроніка пам’яті • 1991–2026</span>
+      </div>
+
+      <div class="page-header">
+        <h1 class="page-title">Події та літопис</h1>
+        <p class="page-subtitle">Ключові віхи видання книг, літературних читань, вшанування пам’яті Михайла Дубова та вручення обласної літературної премії його імені.</p>
+      </div>
+
+      <div class="events-list">
+
+        <!-- Листопад 2026 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2026-11.jpg" alt="Оновлення меморіального сайту Михайла Дубова" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Листопад 2026</span>
+            <h2 class="event-title">Оновлення меморіального сайту та ілюстрований архів поезій</h2>
+            <div class="event-body">
+              <p>У 2026 році меморіальний проєкт Михайла Дубова отримав нове оформлення та структуру. На сайті впорядковано поетичні збірки митця, архівні світлини та літопис подій, а у відкритому Telegram-каналі триває поступова публікація поезій із художніми ілюстраціями та аудіодемо пісень на вірші поета.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Щорічна традиція у Красносільському ліцеї -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/photos/lyceum/01.jpg" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/photos/lyceum/01.png';" alt="Вечір пам’яті Михайла Дубова у Красносільському ліцеї" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Щорічно у листопаді (до 23 листопада)</span>
+            <h2 class="event-title">Традиційні вечори пам’яті та Дубівські читання у Красносільському ліцеї</h2>
+            <div class="event-body">
+              <p>У рідному селі поета вшанування його спадщини є неперервною живою традицією. Щороку напередодні дня народження Михайла Дубова у Красносільському ліцеї проводяться літературно-мистецькі години, конкурси читців його лірики, інсценізації та виконання пісень на слова митця.</p>
+              <p>У шкільній бібліотеці та біля тематичного музейного стенду для учнів організовують книжкові виставки й краєзнавчі екскурсії, знайомлячи нові покоління зі словом і долею поета-земляка. Світлини та записи ліцейних виступів зібрані у розділах <a href="photo.html">«Фото»</a> та <a href="video.html">«Відео»</a>.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Жовтень 2026 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/premia/premia-medals.jpg" alt="Медалі літературної премії імені Михайла Дубова" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Жовтень 2026</span>
+            <h2 class="event-title">Оголошено прийом творів на літературну премію імені Михайла Дубова</h2>
+            <div class="event-body">
+              <p>Рівненська обласна організація Національної спілки письменників України провела щорічний прийом дебютних книг на здобуття обласної літературної премії імені Михайла Дубова у номінаціях «Поезія», «Проза», «Літературна критика і літературознавство», а також за твори для дітей та молоді. Окрему відзнаку комітет передбачив для митців, які популяризують творчість поета у співаній поезії та образотворчому мистецтві.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Грудень 2025 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2025-12.png" alt="Нагородження лауреатів літературної премії імені Михайла Дубова 2025" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Грудень 2025</span>
+            <h2 class="event-title">Оголошено та нагороджено лауреатів літературної премії імені Михайла Дубова</h2>
+            <div class="event-body">
+              <p>Рівненська обласна організація НСПУ підбила підсумки щорічної премії за найкращий літературний дебют. У 2025 році головні нагороди здобули:</p>
+              <ul class="event-list">
+                <li><strong>Номінація «Поезія»:</strong> Надія Гусарова (м. Нетішин) — за збірку «То хоч вклонюсь талантам…».</li>
+                <li><strong>Номінація «Проза»:</strong> Оксана Ягла (Сана Дутка, м. Тернопіль) — за книгу «Така, як є».</li>
+              </ul>
+              <p>Окремі відзнаки голови оргкомітету Світлани Луцкової отримали посмертна збірка воїна ЗСУ Владислава Кондратюка «Долина богів» та книга Тетяни Онищук (Тані Квітень) «Квітень», а подяку від журі — Руслан Назаришин за авторську пісню «Вже подалися журавлі…» на вірші Михайла Дубова.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 січня 2025 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2025-01.png" alt="Вечір пам’яті Михайла Дубова у музеї Уласа Самчука" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">6 січня 2025</span>
+            <h2 class="event-title">Вечір пам’яті «Хай вам буде на пам’ять світло…» та вручення премії за 2024 рік</h2>
+            <div class="event-body">
+              <p>У Літературному музеї Уласа Самчука в Рівному відбувся вечір пам’яті Михайла Дубова за участі вдови поета Галини Дубової, голови комісії премії Галини Гнатюк, завідувача музею Миколи Федоришина, письменника Юрія Берези та культурної спільноти. Під час заходу нагородили лауреатів премії за 2024 рік:</p>
+              <ul class="event-list">
+                <li><strong>Номінація «Поезія»:</strong> Світлана Сащук.</li>
+                <li><strong>Номінація «Проза»:</strong> Андрій Чобіт — за автобіографічний роман «Сержант В’юн».</li>
+                <li><strong>Номінація «Співана поезія»:</strong> Валентина Слуквіна — за виконання пісні на вірші поета.</li>
+              </ul>
+              <p>Усі грошові премії лауреатів та кошти від продажу книги Андрія Чобота учасники заходу передали на протезування українських військових.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Осінь 2024 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2024-09.jpg" alt="Запровадження номінації Співана поезія" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Осінь 2024</span>
+            <h2 class="event-title">Запровадження номінації «Співана поезія» на премії імені Михайла Дубова</h2>
+            <div class="event-body">
+              <p>Під час оголошення прийому робіт на здобуття обласної літературної премії імені Михайла Дубова 2024 року оргкомітет уперше розширив перелік номінацій: окрім поезії, прози та літературної критики, до розгляду почали приймати пісенні твори на вірші Михайла Дубова у категорії «Співана поезія».</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Листопад 2023 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2023-11.jpg" alt="Відзначення 65-річчя Михайла Дубова" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Листопад 2023</span>
+            <h2 class="event-title">Відзначення 65-річчя від дня народження Михайла Дубова</h2>
+            <div class="event-body">
+              <p>До 65-ї річниці від дня народження поета в закладах культури та бібліотеках Рівненщини відбулися пам’ятні заходи, книжкові виставки та літературні читання. У Рівненській обласній універсальній науковій бібліотеці підготували тематичні бібліографічні матеріали, присвячені життєвому і творчому шляху митця, а лауреатками обласної літературної премії імені Михайла Дубова 2023 року стали Мирослава Кирильчук та Марія Колеснік.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Листопад 2020 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2020-11.jpg" alt="Вечір у межах проєкту Свіча пам’яті" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Листопад 2020</span>
+            <h2 class="event-title">Літературно-пам’ятний вечір у межах проєкту «Свіча пам’яті»</h2>
+            <div class="event-body">
+              <p>У Рівненській обласній універсальній науковій бібліотеці відбувся пам’ятний захід «Михайло Дубов: поетичне слово серця і сумління», присвячений творчій спадщині поета-земляка, його журналістській діяльності та ролі у літературному процесі Рівненщини кінця 1980-х років.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Листопад 2018 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2018-11.jpg" alt="Книжкова виставка до 60-річчя Михайла Дубова" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Листопад 2018</span>
+            <h2 class="event-title">Книжкова виставка «Він писав про життя свого краю…» до 60-річчя Михайла Дубова</h2>
+            <div class="event-body">
+              <p>До 60-ї річниці від дня народження поета у юнацькому відділі бібліотеки діяла тематична викладка книг і публікацій з періодичних видань «Він писав про життя свого краю…». На експозиції представили посмертні збірки митця — «Сонячний годинник» (1991), «Вербниця» (1991) та «Довіра» (1998), а також біографічні матеріали, статті та спогади земляків про його життєвий і творчий шлях.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Листопад 2013 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2013-11.jpg" alt="Відзначення 55-річчя Михайла Дубова у Красносіллі" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Листопад 2013</span>
+            <h2 class="event-title">Відзначення 55-річчя Михайла Дубова та вручення літературної премії у Красносіллі</h2>
+            <div class="event-body">
+              <p>На малій батьківщині поета, у селі Красносілля, відбулися урочистості з нагоди 55-ї річниці від дня його народження. Окрім вечора пам’яті за участі земляків, письменників Рівненщини, педагогів та учнів, саме в Красносіллі того року відбулося урочисте вручення обласної літературної премії імені Михайла Дубова. Лауреатами премії 2013 року стали Анна Шпилевська (м. Рівне) та Микола Трубілко (смт Рокитне).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2011 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2011.jpg" alt="Заснування обласної літературної премії імені Михайла Дубова" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">2011</span>
+            <h2 class="event-title">Заснування обласної літературної премії імені Михайла Дубова</h2>
+            <div class="event-body">
+              <p>У 20-ті роковини від дня смерті поета з ініціативи письменника Анатолія Криловця та Рівненської обласної організації Національної спілки письменників України було засновано щорічну обласну літературну премію імені Михайла Дубова. Головна мета відзнаки — підтримка талановитої літературної молоді, заохочення яскравих дебютів та збереження пам’яті про поета. Першими лауреатами премії стали Валентина Люліч та Ігор Кир’янчук.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Листопад 2008 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/2008-11.jpg" alt="Відкриття меморіальної дошки у Красносіллі" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">Листопад 2008</span>
+            <h2 class="event-title">Відкриття меморіальної дошки та вечір пам’яті до 50-річчя поета у Красносіллі</h2>
+            <div class="event-body">
+              <p>До 50-річного ювілею від дня народження Михайла Дубова на його малій батьківщині, у селі Красносілля, урочисто відкрили меморіальну дошку на честь поета-земляка та провели великий вечір пам’яті. Подія об’єднала родину, друзів, письменників Рівненщини та жителів громади, ставши важливою віхою в увічненні спадщини митця.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1991–1998 -->
+        <article class="event-card">
+          <div class="event-photo">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/events/1991-1998.png" alt="Посмертні збірки Михайла Дубова" loading="lazy">
+          </div>
+          <div class="event-content">
+            <span class="event-date">1991–1998</span>
+            <h2 class="event-title">Вихід посмертних збірок та прийняття до Спілки письменників України</h2>
+            <div class="event-body">
+              <p>Після передчасної смерті поета 27 січня 1991 року побачили світ три його книги: збірка поезій «Вербниця» (видавництво «Молодь», 1991), книжка віршів для дітей «Сонячний годинник» (1991) та збірка лірики «Довіра» (рівненське видавництво «Азалія», 1998). У 1991 році Михайла Дубова посмертно прийняли до Спілки письменників України.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="socials-box">
+        <div class="socials-text">
+          <strong>Слідкуйте за оновленнями проєкту:</strong> оперативні публікації, нові ілюстровані вірші, відео та анонси пам’ятних заходів — на наших сторінках у соцмережах.
+        </div>
+        <div class="socials-buttons">
+          <a class="btn-social" href="https://t.me/dubovua" target="_blank" rel="noopener noreferrer">✈️ Telegram-канал</a>
+          <a class="btn-social" href="https://www.facebook.com/dubovua" target="_blank" rel="noopener noreferrer">📘 Facebook-сторінка</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

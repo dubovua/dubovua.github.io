@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти — Михайло Дубов</title>
+  <meta name="description" content="Контакти упорядників цифрового архіву поета Михайла Дубова (1958–1991), форма зворотного зв’язку та офіційні сторінки проєкту в соцмережах.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    .contacts-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 28px 30px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .section-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .page-header {
+      margin-bottom: 22px;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .page-subtitle {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: #4A473F;
+    }
+
+    /* Блок зворотного зв'язку (ілюстрація + опис форми) */
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+      align-items: stretch;
+    }
+    .feedback-photo {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #D5C5A9;
+      box-shadow: 0 3px 12px rgba(60, 48, 28, 0.06);
+      background: #F0E9DC;
+    }
+    .feedback-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .feedback-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
+      border-radius: 10px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .feedback-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .feedback-card p {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      color: #2F2E2A;
+      line-height: 1.65;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      background: #9E8256;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+    .btn-primary:hover {
+      background: #7D643E;
+      color: #FFFFFF;
+    }
+
+    /* Заголовки секцій */
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #D5C5A9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Банер та кнопки соцмереж */
+    .socials-section {
+      margin-bottom: 28px;
+    }
+    .socials-banner {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #D5C5A9;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(60, 48, 28, 0.06);
+    }
+    .socials-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: #FFFFFF;
+      border: 1px solid #9E8256;
+      color: #7D643E;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .btn-social:hover {
+      background: #F0E9DC;
+    }
+
+    /* Блок упорядників та авторського права */
+    .credits-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+    }
+    .credits-intro {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      color: #5C5549;
+      margin-bottom: 12px;
+    }
+    .authors-list {
+      list-style: none;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .authors-list li {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: #2F2E2A;
+      padding-left: 14px;
+      border-left: 3px solid #9E8256;
+    }
+    .authors-list strong {
+      color: #2F2E2A;
+    }
+    .thanks-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      color: #2F2E2A;
+      margin-bottom: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #F0E9DC;
+    }
+    .copyright-note {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14px;
+      font-style: italic;
+      color: #5C5549;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 7px;
+      padding: 10px 14px;
+    }
+
+    @media (max-width: 780px) {
+      .contacts-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
+      .feedback-grid { grid-template-columns: 1fr; }
+      .socials-grid { grid-template-columns: repeat(2, 1fr); }
+      .page-title { font-size: 24px; }
+      .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="contacts-wrapper">
+      <div class="hero-top">
+        <a class="nav-pill" href="index.html">← На головну</a>
+        <span class="section-badge">Зворотний зв’язок та упорядники</span>
+      </div>
+
+      <div class="page-header">
+        <h1 class="page-title">Контакти</h1>
+        <p class="page-subtitle">Зв’язок з упорядниками цифрового архіву Михайла Дубова, офіційні сторінки проєкту та відомості про підготовку матеріалів.</p>
+      </div>
+
+      <!-- Зворотний зв'язок -->
+      <div class="feedback-grid">
+        <div class="feedback-photo">
+          <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/contacts/window-letters.jpg" alt="Листи, рукописи та чорнильниця на підвіконні">
+        </div>
+        <div class="feedback-card">
+          <div>
+            <h2>✉️ Зворотний зв’язок — архів Михайла Дубова</h2>
+            <p>Ця форма створена для зв’язку з упорядниками цифрового архіву поета Михайла Дубова (1958–1991). Напишіть нам, якщо у вас збереглися спогади про поета, старі світлини, газетні вирізки, листи чи аудіозаписи, або якщо ви маєте пропозиції щодо літературних заходів, публікацій чи уточнення біографічних відомостей. Ми обов’язково відповімо за вказаними контактами.</p>
+          </div>
+          <a class="btn-primary" href="https://forms.gle/5hqhNBfxP72Fa3XW9" target="_blank" rel="noopener noreferrer">Відкрити форму зворотного зв’язку →</a>
+        </div>
+      </div>
+
+      <!-- Сторінки в соцмережах -->
+      <div class="socials-section">
+        <h2 class="section-heading">🌐 Сторінки в соцмережах</h2>
+        <div class="socials-banner">
+          <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/contacts/socials-banner.jpg" alt="Сторінки в соцмережах: Facebook, Instagram, Telegram, YouTube" loading="lazy">
+        </div>
+        <div class="socials-grid">
+          <a class="btn-social" href="https://www.facebook.com/dubovua" target="_blank" rel="noopener noreferrer">📘 Перейти у Facebook</a>
+          <a class="btn-social" href="https://www.instagram.com/dubov.ua/" target="_blank" rel="noopener noreferrer">📷 Сторінка в Instagram</a>
+          <a class="btn-social" href="https://t.me/dubovua" target="_blank" rel="noopener noreferrer">✈️ Канал у Telegram</a>
+          <a class="btn-social" href="https://www.youtube.com/@mdubovua" target="_blank" rel="noopener noreferrer">▶️ Канал на YouTube</a>
+        </div>
+      </div>
+
+      <!-- Матеріал для сайту підготували -->
+      <h2 class="section-heading">📚 Матеріал для сайту підготували</h2>
+      <div class="credits-card">
+        <div class="credits-intro">Упорядкування, оцифрування та супровід проєкту:</div>
+        <ul class="authors-list">
+          <li><strong>Мартинюк Віктор Васильович</strong> — вчитель інформатики Красносільського ліцею</li>
+          <li><strong>Мартинюк Василь Данилович</strong> — вчитель зарубіжної літератури Красносільського ліцею</li>
+        </ul>
+        <p class="thanks-text">Особлива подяка родині поета, землякам та бібліотеці за збережені матеріали, світлини й архівні записи.</p>
+        <div class="copyright-note">
+          При використанні текстів, фото чи аудіоматеріалів просимо зазначати авторство Михайла Дубова та посилання на цей ресурс.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>
