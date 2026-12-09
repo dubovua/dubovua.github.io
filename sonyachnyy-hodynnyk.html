@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Збірка «Сонячний годинник» та цикл «Ластівоча карусель» — Михайло Дубов</title>
+  <meta name="description" content="Дитяча збірка Михайла Дубова «Сонячний годинник» (1991) та цикл «Ластівоча карусель» (1998): вірші, оповідка про Боровика, акровірші, лічилки, скоромовки та загадки з ілюстраціями й інтерактивними підказками.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    :root {
+      --bg-main: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --accent: #9E8256;
+      --accent-dark: #7D643E;
+      --accent-soft: #F0E9DC;
+      --text-main: #2F2E2A;
+      --text-muted: #6E6A5F;
+      --border: #E2D9C8;
+      --highlight-bg: #FFF3D1;
+      --highlight-border: #D9A74A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .book-page-wrap {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       1. ШАПКА ЗБІРКИ
+       ========================================= */
+    .book-hero {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+    }
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: var(--accent-dark);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+    .nav-siblings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hero-main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .covers-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cover-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+    .cover-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--accent-soft);
+    }
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover-cap {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+    .book-badge {
+      display: inline-block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .book-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .book-biblio {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .book-summary {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-download:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+    .btn-read-online {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-read-online:hover {
+      background: var(--accent-soft);
+    }
+
+    /* =========================================
+       2. ЧИТАЧ ЗБІРКИ
+       ========================================= */
+    .reader-wrap {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-card);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--accent-soft);
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Фільтр за розділами */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .sec-tab {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sec-tab:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .sec-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    /* Список творів */
+    .poem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .poem-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .poem-item.open {
+      border-color: var(--accent);
+    }
+
+    .poem-header {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 16.5px;
+      color: var(--text-main);
+      transition: background 0.15s;
+    }
+
+    .poem-header:hover {
+      background: #FDFBF7;
+    }
+
+    .poem-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .poem-num {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 24px;
+    }
+
+    .badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .badge-cycle {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      background: #F7F2E7;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .arrow {
+      font-size: 12px;
+      color: var(--accent);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .poem-item.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .poem-body {
+      display: none;
+      padding: 20px 22px;
+      border-top: 1px solid var(--border);
+      background: #FFFDF9;
+    }
+
+    .poem-item.open .poem-body {
+      display: block;
+    }
+
+    .poem-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .poem-grid.no-art,
+    .text-only .poem-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .text-only .poem-art {
+      display: none;
+    }
+
+    .poem-art img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .poem-inner-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+    }
+
+    .poem-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      white-space: pre-wrap;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    /* Підсвічування перших літер акровірша */
+    .acro-first {
+      transition: all 0.2s;
+    }
+
+    .show-acro .acro-first {
+      display: inline-block;
+      font-weight: bold;
+      color: var(--accent-dark);
+      background: var(--highlight-bg);
+      border: 1px solid var(--highlight-border);
+      border-radius: 4px;
+      padding: 0 5px;
+      margin-right: 2px;
+    }
+
+    /* Блок відгадки */
+    .answer-box {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--highlight-bg);
+      border-left: 3px solid var(--highlight-border);
+      border-radius: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .answer-box.visible {
+      display: block;
+    }
+
+    .poem-actions {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .action-btn.hint-btn {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: none;
+    }
+
+    @media (max-width: 780px) {
+      .book-page-wrap { gap: 14px; padding: 0 12px; margin-top: 16px; }
+      .book-hero { padding: 16px 14px; }
+      .hero-main { grid-template-columns: 1fr; gap: 16px; }
+      .covers-pair { max-width: 340px; margin: 0 auto; width: 100%; }
+      .book-heading { font-size: 24px; }
+      .book-summary { font-size: 14px; }
+      .btn-download, .btn-read-online { width: 100%; justify-content: center; }
+      .nav-siblings { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .reader-wrap { padding: 14px; }
+      .poem-grid { grid-template-columns: 1fr; }
+      .poem-art { max-width: 320px; }
+      .poem-body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="book-page-wrap">
+
+      <!-- 1. ШАПКА ЗБІРКИ -->
+      <section class="book-hero">
+        <div class="hero-nav">
+          <a class="nav-pill" href="index.html">← На головну</a>
+          <div class="nav-siblings">
+            <a class="nav-pill" href="verbytsya.html">Вербниця</a>
+            <span class="nav-pill active">Сонячний годинник</span>
+            <a class="nav-pill" href="dovira.html">Довіра</a>
+            <a class="nav-pill" href="svitankove-suholossya.html">Світанкове суголосся</a>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <div class="covers-pair">
+            <div class="cover-item">
+              <div class="cover-frame">
+                <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/sonyachnyy-orig.jpg" alt="Оригінальна обкладинка збірки Сонячний годинник (1991)">
+              </div>
+              <div class="cover-cap">Оригінальне видання (1991)</div>
+            </div>
+            <div class="cover-item">
+              <div class="cover-frame">
+                <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/sonyachnyy.jpg" alt="Художня обкладинка збірки Сонячний годинник">
+              </div>
+              <div class="cover-cap">Ілюстрація порталу</div>
+            </div>
+          </div>
+
+          <div>
+            <span class="book-badge">Квітень 1991 / 1998 • Видання для дітей</span>
+            <h1 class="book-heading">«Сонячний годинник» та «Ластівоча карусель»</h1>
+            <div class="book-biblio">
+              <strong>Бібліографічний опис:</strong> Дубов М. А. Сонячний годинник: Вірші, скоромовки, лічилки, загадки для дошкільного і молодшого шкільного віку / Упоряд. Любов Пшенична; Худож. Віталій Вальчун. — Дубно: «Просвіта» (серія «Наш край», № 33), 1991. — 12 с. (наклад 999 прим.). Повний корпус дитячих творів уміщено у збірці «Довіра» (Рівне, 1998, с. 77–110) у двох циклах: <em>«Сонячний годинник»</em> та <em>«Ластівоча карусель»</em>.
+            </div>
+            <p class="book-summary">
+              Перша дитяча книжечка Михайла Дубова та її повний корпус зі збірки «Довіра» у книжковому порядку: світлі й дотепні вірші про природу рідного краю, казкова оповідка про гриба Боровика, акровірші, лічилки, скоромовки, шаради та загадки.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-download" href="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%20%D0%94%D1%83%D0%B1%D0%BE%D0%B2%20-%20%D0%A1%D0%BE%D0%BD%D1%8F%D1%87%D0%BD%D0%B8%D0%B9%20%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%BD%D0%B8%D0%BA%20(1991).pdf" target="_blank" rel="noopener noreferrer">📥 Завантажити збірку (PDF)</a>
+              <a class="btn-read-online" href="lyryka.html">📖 Усі збірки читальної зали</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ЧИТАЧ ЗБІРКИ -->
+      <section class="reader-wrap" id="readerApp">
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Пошук за назвою або рядком із твору...">
+          </div>
+          <div class="toolbar-right">
+            <span class="counter" id="poemCounter"></span>
+            <div class="mode-switch">
+              <button class="mode-btn active" id="btnWithArt" onclick="setMode('art')">🖼 З ілюстраціями</button>
+              <button class="mode-btn" id="btnTextOnly" onclick="setMode('text')">📄 Тільки текст</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-tabs" id="sectionTabs">
+          <button class="sec-tab active" onclick="setSection('ALL', this)">Усі твори (82)</button>
+          <button class="sec-tab" onclick="setSection('CYCLE:Сонячний годинник', this)">☀️ Сонячний годинник (32)</button>
+          <button class="sec-tab" onclick="setSection('CYCLE:Ластівоча карусель', this)">🕊 Ластівоча карусель (50)</button>
+          <button class="sec-tab" onclick="setSection('Акровірші', this)">🔤 Акровірші</button>
+          <button class="sec-tab" onclick="setSection('Лічилки, вгадайки і скоромовки', this)">🎲 Лічилки та скоромовки</button>
+          <button class="sec-tab" onclick="setSection('Загадки-відгадки', this)">❓ Загадки та шаради</button>
+        </div>
+
+        <div class="poem-list" id="poemList"></div>
+        <div class="empty-msg" id="emptyMsg">За вашим запитом творів не знайдено.</div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    const REPO_BASE = "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main";
+
+    const poemsData = [
+      // =========================================================================
+      // ЦИКЛ 1: СОНЯЧНИЙ ГОДИННИК (Збірка «Довіра», 1998, с. 78–88; 32 твори)
+      // =========================================================================
+      {
+        title: "ГАРБУЗ-ВЕРХОЛАЗ",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/117.jpg`,
+        text: `Розкрутивши зелен вус,
+На паркан заліз гарбуз.
+Репетує у саду:
+– Ой, рятуйте, упаду!..`
+      },
+      {
+        title: "СОНЯЧНИЙ ГОДИННИК",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/105.jpg`,
+        text: `Хлопчаків малих щоднини
+Будить сонячний годинник.
+Коли спиш і ти, і братик,
+Сходить сонця
+циферблатик,
+Посила у всі кінці
+Стрілки-теплі промінці.
+Доторкнуться до щоки:
+– Уставайте, парубки…`
+      },
+      {
+        title: "Стоїть він велично і гордо...",
+        section: "Акровірші",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "СОНЯХ",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/148.jpg`,
+        text: `Стоїть він велично і гордо
+Он там, на краєчку городу…
+Надів картуза, мов на свято,
+Я чув, що для сонця він братом, –
+Хто зна, як його величати?`
+      },
+      {
+        title: "КРІТ",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/139.jpg`,
+        text: `Крига скресла,
+Сніг розтав,
+Кріт прокинувся –
+І став
+Гірку рити,
+Рити, рити,
+Щоб на сонечку
+Погрітись.`
+      },
+      {
+        title: "МАТРОСИКИ",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/125.jpg`,
+        text: `Коло ставу,
+На горбочку,
+П’ять качат
+Водила… квочка.
+
+А качата,
+Мов клубочки,
+Покотилися
+З горбочка,
+
+І з розгону
+Стриб! – у воду,
+Наче плавали
+Там зроду.
+
+Миють лапки
+Й носики,
+Як малі матросики!`
+      },
+      {
+        title: "Живуть через воду Два добрі сусіди...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Береги",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/163.jpg`,
+        text: `Живуть через воду
+Два добрі сусіди,
+Та в гості від роду
+Не йдуть і не їдуть.`
+      },
+      {
+        title: "УРОК",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/129.jpg`,
+        text: `Чапля-мама, чапля-тато
+Вчать малих чаплят читати.
+А вони читці охочі,
+Ще й лічити вчитись хочуть.`
+      },
+      {
+        title: "ЛАТАТТЯ",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/130.jpg`,
+        text: `В ательє, що звуть «Підводним»,
+Сонячного ранку
+Рак з латаття дуже модні
+Кроїв одяганки.
+
+Постарався… Тільки зшити
+Нікому у пору…
+Ось тому ті одежини
+Поспливали вгору.`
+      },
+      {
+        title: "Рию, рию хвилями береги...",
+        section: "Акровірші",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "РІКА",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/144.jpg`,
+        text: `Рию, рию хвилями береги
+І петляю змійкою крізь луги.
+Кригою закутуюсь взимку я,
+А на весну плине знов течія.`
+      },
+      {
+        title: "Гуркоче грім удалині...",
+        section: "Акровірші",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "ГРАД",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/146.jpg`,
+        text: `Гуркоче грім удалині,
+Роняє блискавка вогні,
+А потім рясно до землі
+Дробинки котяться малі.`
+      },
+      {
+        title: "МИ",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/124.jpg`,
+        text: `Цілий день за хатою
+У ріці
+Ми ловили з братиком
+Окунці.
+
+А тоді порадились
+В осоці
+І спіймали райдуги
+Два кінці.`
+      },
+      {
+        title: "ХУСТИНА ДЛЯ СОНЕЧКА",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/113.jpg`,
+        text: `Вітри із хмари пряжу пряли,
+Дощі відбілювали, прали,
+Веселка ткала волоконця
+На білу хусточку для сонця.`
+      },
+      {
+        title: "Тихою ходою...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Тінь",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/167.jpg`,
+        text: `Тихою ходою
+Бродить за тобою.
+Сонечка не стане –
+І вона розтане.`
+      },
+      {
+        title: "РОДИНА",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/112.jpg`,
+        text: `Де розлога тополина,
+На вершечку серед гілля
+Оселилася родина:
+Двоє буслів і бусля.
+Так надворі парко, в’яло,
+Чути – репає земля.
+Бусли хмарку проклювали
+Й поять дощиком маля.`
+      },
+      {
+        title: "Він, той песик, не кусає...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Замок, ключ",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/160.jpg`,
+        text: `Він, той песик, не кусає,
+Та й у хату не пускає…
+Тільки трубочка уміла
+Двері – раз! – і відчинила.`
+      },
+      {
+        title: "Маю шапку, маю ніжку...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Парасолька",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/161.jpg`,
+        text: `Маю шапку, маю ніжку,
+Схожа я на сироїжку.
+Та стаю тоді в підмозі,
+Коли дощ сипне в дорозі.
+Розправляю свій картузик
+І під ним ховаю друзів.`
+      },
+      {
+        title: "Беручка і жвава тітка...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Мітла",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/160.jpg`,
+        text: `Беручка і жвава тітка
+Покружля у хаті швидко
+У веселому танку –
+Пил увесь на смітнику.`
+      },
+      {
+        title: "Рої, котрих не полічити...",
+        section: "Акровірші",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "РОСА",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/147.jpg`,
+        text: `Рої, котрих не полічити,
+Осіли в травах відпочити.
+Смакують білу конюшину,
+Аж поки сонце не зустрінуть.`
+      },
+      {
+        title: "У нього завше Уважні вуха...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Телефон",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/161.jpg`,
+        text: `У нього завше
+Уважні вуха:
+В одне говорять,
+А друге – слуха.`
+      },
+      {
+        title: "За те, що я працюю справно...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Ложка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `За те, що я працюю справно,
+Мене людина любить кожна.
+Туди несу смачні я страви,
+Назад вертаюся порожня.`
+      },
+      {
+        title: "Де кінчається алейка...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Вулик, бджоли",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/160.jpg`,
+        text: `Де кінчається алейка,
+Стала хатка під дашком.
+І живе у ній сімейка,
+Що годує нас медком.`
+      },
+      {
+        title: "Вбігла дівчинка у хату ледь жива...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Сова",
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/153.jpg`,
+        text: `Вбігла дівчинка у хату ледь жива:
+На старезній груші диво чи дива.
+«Пугу, пугу!» – незнайомі їй слова.
+Підкажіть, як диво зветься це…`
+      },
+      {
+        title: "ЖОВТИЙ ЖУК",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/118.jpg`,
+        text: `Обережний жовтий жук
+З жита виліз на межу.
+Покружляв окруж, питає:
+– Хто з нас довші вуса має?`
+      },
+      {
+        title: "ЛІЧИЛКА (Лічу, лічу лічилку...)",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/159.jpg`,
+        text: `Лічу, лічу
+лічилку:
+кота,
+собачку,
+білку…
+Петько,
+Славко,
+Яринка, –
+а хто
+твоя
+жмуринка?`
+      },
+      {
+        title: "ЛАСУНКА",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        riddleAnswer: "Білка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/169.jpg`,
+        text: `Горішок до горішка,
+Грибочок до грибка
+Й маленька прудконіжка
+На дерево втіка.
+
+Ласунка відпочине –
+І знов донизу – скік!
+Та й тягне в комірчину
+Такенький боровик.
+
+Руденькому звіряті
+Морози не страшні…
+Ну як же його звати?
+Згадали ви чи ні?`
+      },
+      {
+        title: "ОСІНЬ",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/134.jpg`,
+        text: `Їжачок-коротконосик
+Свіжих яблук понаносив.
+Їжачисі-мамі діти
+Радять, що з плодів зробити:
+– Квашенини, соку, джему,
+Пиріжечків напечемо.
+Їжача шепнуло в вушко,
+Що на зиму хоче сушки.
+«А найбільшеньке оце
+Заховаймо у сінце.
+Як прийде зима до хати,
+День нам буде яблукатий».`
+      },
+      {
+        title: "ЛІЧИЛКА (Уродила горобина...)",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/151.jpg`,
+        text: `Уродила горобина
+Гронце ягідок-жаринок.
+Горобець на гілку сів,
+Дев’ять ягідок із’їв,
+Дві синиці, з ними щиглик –
+Ті по п’ять склювати встигли,
+Дятел виглянув з квартири,
+Проковтнув собі чотири…
+Кожен з них по ягодинці
+Снігурам лишив гостинці.
+Так і зникли горобинки,
+Полічи їх, спробуй, ниньки.`
+      },
+      {
+        title: "ЛІС",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/121.jpg`,
+        text: `Ліс липневий так заріс, –
+Заблукав у ньому лис.
+Тут малину діти рвали,
+Лису стежку показали.`
+      },
+      {
+        title: "Суцвіттям пахучим цвіте навесні...",
+        section: "Акровірші",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "САД",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/150.jpg`,
+        text: `Суцвіттям пахучим цвіте навесні,
+А осінню стиглі плоди медвяні
+Дарує він щедро тобі і мені.`
+      },
+      {
+        title: "ІНІЙ",
+        section: "Вірші",
+        cycle: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/136.jpg`,
+        text: `На дерева
+Спозаранку
+Хтось розлив
+Густу сметанку.
+
+Тільки вийшов
+Кіт з кімнати,
+Кинувся
+Її лизати.
+
+Був би з’їв її охоче…
+Ліг під грубку
+Та й муркоче.`
+      },
+      {
+        title: "Чорна мишка через лід...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Шайба, ключка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/162.jpg`,
+        text: `Чорна мишка через лід
+Бігла, полишивши слід,
+А за нею наозирці
+Дерев’яна лапа мчиться.`
+      },
+      {
+        title: "Маю гарні я конячки...",
+        section: "Загадки-відгадки",
+        cycle: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Сани",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/162.jpg`,
+        text: `Маю гарні я конячки,
+З гірки цілу днину – скачки.
+Та під гору із поляни
+Я везу їх, неслухняних.`
+      },
+
+      // =========================================================================
+      // ЦИКЛ 2: ЛАСТІВОЧА КАРУСЕЛЬ (Збірка «Довіра», 1998, с. 90–110; 50 творів)
+      // =========================================================================
+      {
+        title: "ЛІЧИЛКА (Я – Журавка, Ти – Журавка...)",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/152.jpg`,
+        text: `Я –
+Журавка,
+Ти –
+Журавка.
+Нас схова
+Висока травка.
+А журавличок
+Цибатий
+Жмуритись
+Піде за хату.`
+      },
+      {
+        title: "МОРОКА",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/155.jpg`,
+        text: `Жалілася чаплі сорока:
+«Яка мені, сестро, морока.
+Трійняток-пташаточок маю,
+Чи ж рідні мої, я не знаю.
+Напевно, хтось третю дитину
+В гніздо потаємно підкинув.
+Здається, усі мені милі,
+Найбільше – оті, чорно-білі.
+А третє, хоч гарне… Та горе,
+Повіриш, якесь біло-чорне…»
+Скажіть, чи насправді морока
+Гризе білобоку сороку?`
+      },
+      {
+        title: "СЛИВА",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/109.jpg`,
+        text: `Слава сливу посадив,
+Поливати сам ходив.
+Трохи – сам, а трохи – злива,
+Щоб росла велика слива.`
+      },
+      {
+        title: "СУМНИЙ ПАВУЧОК",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/133.jpg`,
+        text: `Йшов по стежці, йшов
+Дивний павучок.
+Загубив свій шовк –
+Й нитки не знайшов.
+Був у мурашок,
+Обпитав пташок,
+Геть принишк і змовк
+Тихий павучок.
+Став би на стіжок,
+Глянув: гай прижовк.
+Як він не збагне, –
+Літо ж бабине!`
+      },
+      {
+        title: "МАТЕМАТИК",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/128.jpg`,
+        text: `Міряв берег довго рак,
+Приступав і так, і сяк,
+Що аж клешні перетерпли
+Рахувати кроки в метри.
+Не прийде з нулями в лад,
+Бо поміряв все назад.`
+      },
+      {
+        title: "ПЕРЕПІЛОЧКА",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/119.jpg`,
+        text: `Перепілочка –
+Нив сопілочка…
+З нею дружить тут
+Кожна квіточка,
+Кожна рісочка
+Змочить горлечко,
+Щоб співала
+На ціле полечко…
+Хто цю пісню
+Оберігатиме, –
+Буде доля йому
+Багатою.
+Хто навчиться
+Її розуміти, –
+Найщасливішим
+Буде, діти.`
+      },
+      {
+        title: "КАЧЕНЯТА",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/126.jpg`,
+        text: `Кряче качка на горбочку:
+– Розгубилися клубочки, –
+Всі мої сини і дочки.
+Чули каччині печалі?
+– Ви качаток не стрічали?..
+Кудкудаче чинно квочка:
+– Там, за річкою, клубочки.`
+      },
+      {
+        title: "НЕ РИБАЛЦІ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/123.jpg`,
+        text: `А на річці сонце грає –
+Певно, риба загоряє:
+П’ять смугастих окунів
+Стали вряд на мілині.
+Стережись, смугаста зграє,
+Бо на юшку упіймаю!
+Вмить від наших окунців
+Тільки кола по ріці.`
+      },
+      {
+        title: "У САДУ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/138.jpg`,
+        text: `У саду синицям сала
+Я підвісив півкружала.
+І скубуть синиці сміло –
+Несолоне, свіже, біле.
+Їжте, їжте, друзі-птиці,
+Я підсиплю ще й пшениці.`
+      },
+      {
+        title: "МЛИНЦІ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/120.jpg`,
+        text: `Мельник ладнає млина,
+Мабуть, молотиме нам.
+Мливо посипалось біло,
+Нумо, йому пособімо.
+Ми ж не малі мельничата
+Діда Омелька внучата.
+– Ой, ви мої молодці,
+Будуть вам нині млинці.`
+      },
+      {
+        title: "ЛАСТІВОЧА КАРУСЕЛЬ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/111.jpg`,
+        text: `Горобці – співці веселі –
+Влаштували каруселі…
+У дроти електрощогли
+Вітер дме на повні щоки
+І хитає вправо-вліво
+Всю ораву галасливу.
+Мимо ластівки літають,
+Погойдатись не сідають,
+Ждуть, що вигляне веселка –
+Ластівоча каруселька,
+Розгойда прудких пташинок
+Від землі аж до хмаринок.`
+      },
+      {
+        title: "Це уже не осінь...",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/135.jpg`,
+        text: `Це уже не осінь,
+Це ще не зима…
+Листя на порозі,
+Снігу ще нема.
+
+За хмарину сонце
+Голову хова…
+Та дивіться: що це,
+Що це – раз і два…
+
+Із тії хмаринки –
+Три, чотири, п’ять –
+Біленькі сніжинки
+Тихо вниз летять…
+
+Я б навчивсь лічити
+Десь до десяти…
+Та схопився вітер,
+Став сніжок мести.`
+      },
+      {
+        title: "КОТИК",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/108.jpg`,
+        text: `Причесавши чуб за вуха,
+Котик міря капелюха.
+Походжає по стежині,
+Наче в справжнім магазині.
+Одягне один і стане,
+У люстеречко загляне.
+Переміряв мо’, із сім.
+А вони – малі усі…
+Розсміявся пес: «Хи-хи,
+Хай ростуть ще… лопухи».`
+      },
+      {
+        title: "НЕВИДИМКО",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        riddleAnswer: "Вітерець",
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/154.jpg`,
+        text: `Я – хлопчик-невидимко, –
+Таке моє ім’я…
+То стишено, то гінко
+Живу на світі я…
+
+Усім дбайливим птицям
+Гніздечка колишу,
+Як малюку не спиться –
+Нашіптую «шу-шу»…
+
+Кінчаю всі я справи,
+Як гасне промінець…
+Моє імення справжнє –
+Вгадали?..
+Вітерець.`
+      },
+      {
+        title: "ТРОХИ НЕВЕСЕЛА ОПОВІДКА ПРО ГРИБА БОРОВИКА, ЯКИЙ ШУКАВ СОБІ ДРУЗІВ",
+        section: "Оповідка про Боровика",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy2-borovyk/140.jpg`,
+        text: `Жив у лісі
+всенький вік
+повнощокий Боровик.
+Поміж сосен і беріз
+тихо-мирно собі ріс,
+уникав очей чужих,
+сам з собою
+він дружив…
+
+Раз прокинувся він рано,
+вмився сріберним туманом,
+набакирив капелюха
+і пішов шукати друга,
+бо набридло
+йому в лісі
+жити, наче у горісі.
+
+Через глицю,
+поміж моху
+довго брів
+і смішно охав, –
+наколовся на ожину,
+поки вийшов на стежину.
+Гульк! – на дубі,
+що навпроти,
+метушиться звір пишнотий:
+гострі зубки,
+жвавий ротик,
+хвіст,
+як віяло вогнисте…
+Тільки що це?
+Мов намисто,
+сохнуть на шнурку з лози
+із грибочків… картузи.
+– Ні, – подумав Боровик, –
+це й мені – короткий вік…
+Та й утік.
+Повернувся упівкруга –
+знов подавсь
+шукати друга.
+
+Довго йшов,
+а мо’, й не дуже,
+між дерев
+стрімких і дужих…
+Ще ступив би
+кілька кроків –
+і зустрівся б ненароком
+з тим,
+кого шукав ввесь ранок.
+
+Та дарма отак старанно
+готувався привітатись!..
+Ледве встиг
+за кущ сховатись,
+як Хтось вийшов
+з-за ялинки:
+вся спина
+в тонких дротинках,
+а на них – опеньків ніжки
+й капелюшок сироїжки…
+
+Аж грибу забило дух:
+– Ух!
+Краще я в оцій окрузі
+пошукаю інших друзів.
+Де поволі,
+де впідстриб
+на галяву
+вийшов гриб
+і спинивсь біля осики…
+
+Раптом де взялось і звідки
+стільки всяких голосів, –
+Боровик злякався
+й сів.
+Але вже було запізно:
+Хтось погладив
+його ніжно,
+блиснув проти сонця ножик –
+і гриба поглинув кошик,
+де на дні
+тулились в тузі
+його родичі і друзі.
+
+Так закінчив грибний вік
+непосида Боровик…
+Хоч і шкода бідолашку, –
+і на серці, може, тяжко, –
+не сумуйте ви, будь ласка,
+це ж бо лиш звичайна казка.`
+      },
+      {
+        title: "СНІГУР",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/137.jpg`,
+        text: `Вибіг я сьогодні рано
+Прогулятися у дворик,
+А до мене враз багряно
+Засвітився світлофорик.
+
+Так яскраво палахкоче
+Своїм вогником іскристим,
+Мов мені сказати хоче
+Про такі пташині вісті:
+
+Що зима не забарилась.
+Що снігів нащедрувала,
+Що родина срібнокрила
+Бідувати дуже стала.
+
+– Зрозумів твою тривогу,
+Світлофоре – люба птице…
+Друзів кличу на підмогу
+Майструвати годівниці.`
+      },
+      {
+        title: "ЛІДА",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/110.jpg`,
+        text: `Ліда – дівчинка мала,
+Та до літа підросла…
+Просить в лійку воду влити,
+Буде квітам дощ робити.`
+      },
+      {
+        title: "ГРЕЧКА",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/115.jpg`,
+        text: `Гуси в гречці ґелґотіли,
+Гуси пастися хотіли…
+Гиля-гиля, гетьте, гуси,
+Не топчіть город Ганнусі.
+Пахне медом гречка-квітка, –
+Буде каша гарним діткам.`
+      },
+      {
+        title: "ВИШИВАЛЬНИЦЯ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/106.jpg`,
+        text: `Василинка наша зранку
+Вишивала вишиванку…
+Шила синіми шовками, –
+Іменини скоро в мами.`
+      },
+      {
+        title: "ХВИЛЯ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/127.jpg`,
+        text: `Хвалилась захвалена хвиля:
+– Я силою, знайте, всесильна.
+Захочу – й немов хворостину,
+Хиткий корабель перекину.
+І довго ще б хвиля хвалилась,
+Та хутко об берег розбилась.`
+      },
+      {
+        title: "ПОМІЧНИЦЯ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/114.jpg`,
+        text: `Полуниці окрай поля
+Ополола наша Поля.
+Потира від втоми спину:
+– Мам, хай сапа відпочине!?`
+      },
+      {
+        title: "ТУМАН",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/132.jpg`,
+        text: `Туман в траві стеріг отару,
+Не дасть отару на поталу.
+А тут над ставом засвітало,
+Отара – є, туман – розтанув.`
+      },
+      {
+        title: "ЛИН",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/131.jpg`,
+        text: `Лин лінивий ласий спати
+У своїй линовій хаті.
+Восени не забарився –
+З головою в мул зарився,
+Булькнув-вибулькнув повітря
+І заснув, либонь, до літа.`
+      },
+      {
+        title: "ХОМА",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/160.jpg`,
+        text: `Хитрунець, яких нема,
+Цей малий хом’як Хома.
+Вуха чують кожен порух,
+Хто зайде – Хома у нору.
+Сміх – та годі, ну й дивак…
+Хомо, хвостика сховай!..`
+      },
+      {
+        title: "НА БАШТАНІ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/116.jpg`,
+        text: `Діна з дідом на баштані
+Вибирали дині ранні.
+І для Діни-господині
+Дід віддав найбільші дині.`
+      },
+      {
+        title: "Вибіг Петрик за поріг...",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/107.jpg`,
+        text: `Вибіг Петрик за поріг,
+У руці – пухкий пиріг.
+Півник – стриб! – із моріжка,
+Хапнув в Петі пиріжка.
+Півник, правда, не скупився,
+З курочками поділився.`
+      },
+      {
+        title: "Грав у бубон ґречний грак...",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/157.jpg`,
+        text: `Грав у бубон ґречний грак,
+Грів у груди бубна всяк.
+А вгорі ворона сіла
+Чорні крила розпустила:
+– Перестань гриміти, брате,
+Буду я диригувати.`
+      },
+      {
+        title: "Ліниві лежибоки...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Гарбузи",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/160.jpg`,
+        text: `Ліниві лежибоки
+На сонці гріють боки.
+Їх кожен упізнає,
+Хто урожай збирає.`
+      },
+      {
+        title: "Заболів у зубра зуб...",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/156.jpg`,
+        text: `Заболів
+У зубра зуб –
+В лузі зубр
+Обгриз лозу.
+Звір збагнув
+Вже зовсім
+Пізно:
+В зубра зуби
+Не залізні.`
+      },
+      {
+        title: "Гуляв ув озері на дні...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Рак — сак",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/163.jpg`,
+        text: `Гуляв ув озері на дні
+І опинився в западні.
+Та ножиці розправив швидко
+І перерізав спритно сітку.`
+      },
+      {
+        title: "ЛОСЕНЯ",
+        section: "Вірші",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/122.jpg`,
+        text: `У лосихи й лося
+Лосеня знайшлося.
+Насторожить вуха –
+Шум листочків слуха.
+Стане на горбочок –
+Хмару з’їсти хоче.
+Лиш в ріці копитця
+Мити ще боїться –
+Там щось волохате
+Ще за ногу хапне!`
+      },
+      {
+        title: "Слова ці легко відшукати...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Сіни — сіно",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/164.jpg`,
+        text: `Слова ці легко відшукати,
+Те – в множині, те – в однині.
+Одне з них тулиться до хати,
+А друге – гірка на стерні.`
+      },
+      {
+        title: "Голубі віконечка, двері сині...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Дім — дим",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `Голубі віконечка, двері сині,
+Як живеться весело тут родині.
+А коли лиш літеру змінити,
+Буде він клубочки в небо вити.`
+      },
+      {
+        title: "Сто дерев на повен зріст...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Ліс — лис",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/165.jpg`,
+        text: `Сто дерев на повен зріст
+Одяглось у жовтий лист.
+Це туди, зачувши свист,
+Утікав рудючий хвіст.`
+      },
+      {
+        title: "Обох несуть Їх із діброви...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Гриб — граб",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/165.jpg`,
+        text: `Обох несуть
+Їх із діброви:
+Цього – на суп,
+Того – на дрова.`
+      },
+      {
+        title: "Вправо – вліво, вліво – вправо...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Коса — роса",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/164.jpg`,
+        text: `Вправо – вліво, вліво – вправо,
+І вляглись рядочком трави.
+Тільки блискітки-іскринки
+Мов розсипались із скриньки.`
+      },
+      {
+        title: "Без упину ходять пішки...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Стрілки годинника",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `Без упину ходять пішки
+Дві сестрички-тонконіжки:
+Менша більшу доганя
+І щоночі, і щодня.`
+      },
+      {
+        title: "Малесенькі дробинки...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Ноти",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/161.jpg`,
+        text: `Малесенькі дробинки,
+Ну хто їх ще не знає,
+Присядуть на драбинку
+І пісню зачинають.`
+      },
+      {
+        title: "Поки шию сорочину...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Голка, нитка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `Поки шию сорочину,
+То мені не до спочину,
+Бо тягну я безупину
+Із клубочка павутину.`
+      },
+      {
+        title: "ПОВІТРЯНИЙ ГІМНАСТ",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: false,
+        riddleAnswer: "Павучок",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/168.jpg`,
+        text: `Берізки тут і тута,
+Між їхніх верховіть
+Малий атлет заплутав
+Міцну шовкову нить.
+
+Тоді донизу зиркнув, –
+Стрімка хитлива вись!..
+Сюди, немов до цирку,
+Сусіди всі зійшлись.
+
+Мурахи в коло стали,
+Сім тисяч комарів…
+Оце була вистава
+Спортивних номерів!..
+
+Доносив цирк зелений
+Лиш оплески до нас.
+Знайомий вам цей, певно,
+Повітряний гімнаст…`
+      },
+      {
+        title: "Він – не кіт...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Місяць, Земля",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/167.jpg`,
+        text: `Він – не кіт,
+Вона – не мишка.
+Він круг неї
+Біга нишком.`
+      },
+      {
+        title: "На ялицю густокосу...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Шишки",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/166.jpg`,
+        text: `На ялицю густокосу,
+На гілки її гнучкі
+Примостилось кирпоносих
+Вісімнадцять їжачків.
+
+Настовбурчили щетину,
+Дуже схожу на луску,
+Й розглядають цілу днину
+Перехожих у ліску.
+
+Де взялися верхолази,
+Верхолази-смільчаки?..
+Ну, гукнімо, друзі, разом:
+– Не звірята це – ...`
+      },
+      {
+        title: "Незнайомий чарівник...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Мороз",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `Незнайомий чарівник –
+Відгадайте: хто це?
+Нам насіяв осяйних
+Квітів на віконце.`
+      },
+      {
+        title: "Швидкохідний срібен плуг...",
+        section: "Лічилки, вгадайки і скоромовки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Літак",
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/158.jpg`,
+        text: `Швидкохідний срібен плуг
+Поорав небесний луг.
+А хлоп’я гука: – Не так,
+То не плуг, а то…`
+      },
+      {
+        title: "У півнеба в два кінці...",
+        section: "Загадки-відгадки",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Веселка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/163.jpg`,
+        text: `У півнеба в два кінці
+Виріс мостик-семицвіт.
+Зводили його без дощок
+Літнє сонце й теплий дощик.`
+      },
+      {
+        title: "Буде літерам навчати...",
+        section: "Акровірші",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "БУКВАР",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/141.jpg`,
+        text: `Буде літерам навчати
+Усіх хлопчиків й дівчаток.
+Кличе їх, малят, якраз
+Восени у перший клас.
+А найперш по ньому діти
+Радо мову будуть вчити.`
+      },
+      {
+        title: "Хутко, жваво біле-біле...",
+        section: "Акровірші",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "ХМАРКА",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/145.jpg`,
+        text: `Хутко, жваво біле-біле
+Мимо козенятко бігло.
+А тоді раптово стало,
+Ріжки в сонечко наставило.
+Кликав козенятко вітер
+Аж на луг, де трави й квіти.`
+      },
+      {
+        title: "М’яко-м’якенько скачу...",
+        section: "Акровірші",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "М’ЯЧ",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/142.jpg`,
+        text: `М’яко-м’якенько скачу
+Я з дітками досхочу,
+Часто б’ють, а я мовчу.`
+      },
+      {
+        title: "Хитаються жита чубаті...",
+        section: "Акровірші",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "ХЛІБ",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/149.jpg`,
+        text: `Хитаються жита чубаті,
+Ланами котяться за обрій…
+І світиться у кожній хаті
+Багатого врожаю образ.`
+      },
+      {
+        title: "Красуються палаци превеличні...",
+        section: "Акровірші",
+        cycle: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "КРАН",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/143.jpg`,
+        text: `Красуються палаци превеличні,
+Ростуть нові будівлі край дороги…
+А тільки без моєї допомоги
+Не обійдеться жоден будівничий.`
+      }
+    ];
+
+    let activeSection = 'ALL';
+    const listEl = document.getElementById('poemList');
+    const searchInput = document.getElementById('searchInput');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const counterEl = document.getElementById('poemCounter');
+    const appEl = document.getElementById('readerApp');
+
+    function formatAcrosticHTML(text) {
+      return text.split('\n').map(line => {
+        if (!line.trim()) return line;
+        return line.replace(/^([А-ЯІЇЄҐа-яіїєґ])/, '<span class="acro-first">$1</span>');
+      }).join('\n');
+    }
+
+    function renderPoems() {
+      const query = searchInput.value.toLowerCase().trim();
+      listEl.innerHTML = '';
+      let count = 0;
+
+      poemsData.forEach((poem, index) => {
+        if (activeSection !== 'ALL') {
+          if (activeSection.startsWith('CYCLE:')) {
+            const targetCycle = activeSection.replace('CYCLE:', '');
+            if (poem.cycle !== targetCycle) return;
+          } else if (poem.section !== activeSection) {
+            return;
+          }
+        }
+
+        const searchable = `${poem.title} ${poem.section} ${poem.cycle || ''} ${poem.text} ${poem.acroAnswer || ''} ${poem.riddleAnswer || ''}`.toLowerCase();
+        if (query && !searchable.includes(query)) {
+          return;
+        }
+        count++;
+
+        const item = document.createElement('div');
+        item.className = 'poem-item';
+        const hasImage = Boolean(poem.image && poem.image.trim());
+        const formattedText = poem.acroAnswer ? formatAcrosticHTML(poem.text) : poem.text;
+        const answerText = poem.acroAnswer || poem.riddleAnswer || '';
+
+        item.innerHTML = `
+          <button class="poem-header" onclick="togglePoem(this)">
+            <span class="poem-title-row">
+              <span class="poem-num">${index + 1}.</span>
+              <span>${poem.title}</span>
+              <span class="badge">${poem.section}</span>
+              ${poem.cycle === 'Ластівоча карусель' ? `<span class="badge-cycle">Ластівоча карусель</span>` : ''}
+            </span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="poem-body">
+            <div class="poem-grid ${!hasImage ? 'no-art' : ''}">
+              ${hasImage ? `<div class="poem-art"><img src="${poem.image}" alt="${poem.title}" loading="lazy"></div>` : ''}
+              <div>
+                ${!poem.untitled ? `<div class="poem-inner-title">${poem.title}</div>` : ''}
+                <div class="poem-text">${formattedText}</div>
+                ${answerText ? `<div class="answer-box" id="ans-${index}"><strong>Відгадка:</strong> ${answerText}</div>` : ''}
+                <div class="poem-actions">
+                  ${poem.acroAnswer ? `<button class="action-btn hint-btn" onclick="toggleAcro(${index}, this)">🔍 Підсвітити відгадку</button>` : ''}
+                  ${poem.riddleAnswer ? `<button class="action-btn hint-btn" onclick="toggleRiddle(${index}, this)">💡 Показати відгадку</button>` : ''}
+                  <button class="action-btn" onclick="copyPoem(${index}, this)">📋 Копіювати твір</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      counterEl.innerText = `Творів: ${count} із ${poemsData.length}`;
+      emptyMsg.style.display = count === 0 ? 'block' : 'none';
+    }
+
+    function setSection(sec, btn) {
+      activeSection = sec;
+      document.querySelectorAll('.sec-tab').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderPoems();
+    }
+
+    function togglePoem(btn) {
+      const currentItem = btn.parentElement;
+      const wasOpen = currentItem.classList.contains('open');
+      document.querySelectorAll('.poem-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) currentItem.classList.add('open');
+    }
+
+    function toggleAcro(idx, btn) {
+      const body = btn.closest('.poem-body');
+      const ansBox = document.getElementById(`ans-${idx}`);
+      const isShown = body.classList.toggle('show-acro');
+      if (ansBox) ansBox.classList.toggle('visible', isShown);
+      btn.innerText = isShown ? '🙈 Сховати відгадку' : '🔍 Підсвітити відгадку';
+    }
+
+    function toggleRiddle(idx, btn) {
+      const ansBox = document.getElementById(`ans-${idx}`);
+      if (!ansBox) return;
+      const isShown = ansBox.classList.toggle('visible');
+      btn.innerText = isShown ? '🙈 Сховати відгадку' : '💡 Показати відгадку';
+    }
+
+    function setMode(mode) {
+      if (mode === 'text') {
+        appEl.classList.add('text-only');
+        document.getElementById('btnTextOnly').classList.add('active');
+        document.getElementById('btnWithArt').classList.remove('active');
+      } else {
+        appEl.classList.remove('text-only');
+        document.getElementById('btnWithArt').classList.add('active');
+        document.getElementById('btnTextOnly').classList.remove('active');
+      }
+    }
+
+    function copyPoem(idx, btn) {
+      const poem = poemsData[idx];
+      const header = poem.untitled ? '***' : poem.title;
+      const fullText = `${header}\n\n${poem.text}\n\n— Михайло Дубов (зі збірки «Сонячний годинник», 1991)`;
+      const oldText = btn.innerText;
+
+      function showSuccess() {
+        btn.innerText = '✅ Скопійовано!';
+        setTimeout(() => { btn.innerText = oldText; }, 1800);
+      }
+
+      function fallbackCopy() {
+        const textarea = document.createElement('textarea');
+        textarea.value = fullText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showSuccess();
+        } catch (e) {
+          btn.innerText = '❌ Не вдалося';
+          setTimeout(() => { btn.innerText = oldText; }, 1800);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullText).then(showSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    searchInput.addEventListener('input', renderPoems);
+    renderPoems();
+  </script>
+</body>
+</html>
