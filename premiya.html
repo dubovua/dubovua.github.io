@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Літературна премія та конкурс імені Михайла Дубова</title>
+  <meta name="description" content="Літературна премія імені Михайла Дубова (заснована Рівненською обласною організацією НСПУ у 2011 році) та районний конкурс літературних творів на Володимиреччині (з 2014 року): умови, лауреати, збірка «У сяйві непогасної зорі».">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    .award-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 28px 34px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .section-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* Навігація між двома відзнаками */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .jump-link {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5C492C;
+      background: #FFFFFF;
+      border: 1px solid #D5C5A9;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .jump-link:hover {
+      background: #9E8256;
+      color: #FFFFFF;
+      border-color: #9E8256;
+    }
+
+    /* Банер премії */
+    .award-banner {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #D5C5A9;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(60, 48, 28, 0.08);
+      background: #2C2217;
+    }
+    .award-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Вступний опис */
+    .intro-box {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      font-size: 15.5px;
+      color: #2F2E2A;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+    }
+
+    /* Заголовки секцій */
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #D5C5A9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Розділювач другого великого розділу */
+    .major-divider {
+      margin: 38px 0 24px;
+      padding-top: 26px;
+      border-top: 2px solid #E2D9C8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .major-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: #5C492C;
+      margin: 0;
+    }
+
+    /* Сітка умов та номінацій */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .term-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 9px;
+      padding: 15px 18px;
+      box-shadow: 0 2px 6px rgba(60, 48, 28, 0.02);
+    }
+    .term-title {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7D643E;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .term-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      color: #2F2E2A;
+      line-height: 1.55;
+    }
+
+    /* Список лауреатів */
+    .laureates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+    .laureate-row {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+    .laureate-row:hover {
+      border-color: #9E8256;
+    }
+    .year-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #9E8256;
+      padding: 3px 10px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+    .laureate-names {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      color: #2F2E2A;
+      line-height: 1.5;
+    }
+
+    /* Галерея відзнак (2 фото) */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .photo-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #F0E9DC;
+    }
+    .media-caption {
+      padding: 10px 14px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #5C5549;
+      line-height: 1.45;
+      border-top: 1px solid #F0E9DC;
+    }
+    .media-caption strong {
+      color: #7D643E;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Відеорепортажі (2 відео) */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .video-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+    }
+    .video-embed {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #1E1B16;
+    }
+    .video-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Картка збірки районного конкурсу */
+    .anthology-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 22px;
+      align-items: start;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+    }
+    .anthology-cover {
+      width: 100%;
+      border-radius: 7px;
+      border: 1px solid #D5C5A9;
+      box-shadow: 0 3px 10px rgba(60, 48, 28, 0.12);
+      display: block;
+      background: #F0E9DC;
+    }
+    .anthology-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #5C492C;
+      margin: 0 0 4px;
+    }
+    .anthology-subtitle {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #7D643E;
+      margin-bottom: 12px;
+    }
+    .anthology-desc {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      color: #2F2E2A;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .anthology-meta {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #5C5549;
+      background: #FAF7F0;
+      border: 1px solid #EAE2D3;
+      border-radius: 7px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .anthology-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #9E8256;
+      border: 1px solid #9E8256;
+      padding: 9px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .pdf-btn:hover {
+      background: #7D643E;
+      border-color: #7D643E;
+      transform: translateY(-1px);
+    }
+    .pdf-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #7D643E;
+      background: #FAF7F0;
+      border: 1px solid #D5C5A9;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .pdf-btn-secondary:hover {
+      background: #F0E9DC;
+      border-color: #9E8256;
+    }
+
+    /* Вбудована горталка PDF */
+    .reader-box {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+    }
+    .reader-box:fullscreen {
+      background: #FAF7F0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .reader-box:fullscreen .stage-wrap {
+      flex-grow: 1;
+    }
+    .reader-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .reader-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #7D643E;
+    }
+    .reader-hint {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: #6E6A5F;
+    }
+    .stage-wrap {
+      background: #EAE2D3;
+      border: 1px solid #D8CCB8;
+      border-radius: 10px;
+      padding: 16px 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+    .loader-msg {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: #7D643E;
+      text-align: center;
+      padding: 20px;
+    }
+    .loader-msg a {
+      color: #7D643E;
+      font-weight: bold;
+    }
+    .page-sheet {
+      background: #FFFFFF;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.04);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .page-sheet canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .reader-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ctrl-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #7D643E;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ctrl-btn:hover { background: #F0E9DC; border-color: #9E8256; }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: default; }
+    .page-counter {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #2F2E2A;
+      min-width: 130px;
+      text-align: center;
+    }
+
+    /* Розгортувані передмови зі збірки */
+    .foreword-details {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 9px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .foreword-details summary {
+      cursor: pointer;
+      padding: 13px 18px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #6B5331;
+      background: #F7F3EA;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .foreword-details summary::-webkit-details-marker { display: none; }
+    .foreword-details summary:hover { background: #EFE8D9; }
+    .foreword-details summary::after {
+      content: 'Розгорнути ▾';
+      font-size: 12px;
+      font-weight: 500;
+      color: #8B6F43;
+    }
+    .foreword-details[open] summary::after {
+      content: 'Згорнути ▴';
+    }
+    .foreword-body {
+      padding: 18px 22px;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      color: #2F2E2A;
+      line-height: 1.7;
+      border-top: 1px solid #E2D9C8;
+    }
+    .foreword-body p {
+      margin: 0 0 12px;
+      text-indent: 1.4em;
+    }
+    .foreword-author {
+      margin-top: 14px;
+      text-align: right;
+      font-style: italic;
+      color: #5C492C;
+      font-weight: 600;
+    }
+
+    @media (max-width: 780px) {
+      .award-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
+      .terms-grid,
+      .media-grid,
+      .video-grid { grid-template-columns: 1fr; gap: 12px; }
+      .anthology-card { grid-template-columns: 1fr; }
+      .anthology-cover { max-width: 220px; margin: 0 auto; }
+      .laureate-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 11px 14px;
+      }
+      .reader-box { padding: 12px 10px; }
+      .stage-wrap { min-height: 280px; padding: 10px 4px; }
+      .reader-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="award-wrapper">
+      <div class="hero-top">
+        <a class="nav-pill" href="index.html">← На головну</a>
+        <span class="section-badge">Вшанування пам’яті поета • Рівненщина</span>
+      </div>
+
+      <!-- Швидкий перехід між двома відзнаками -->
+      <div class="jump-nav">
+        <a class="jump-link" href="#regional-award">🏛️ Обласна премія НСПУ (з 2011)</a>
+        <a class="jump-link" href="#district-contest">📖 Районний конкурс на Володимиреччині (з 2014)</a>
+      </div>
+
+      <!-- РОЗДІЛ 1: ОБЛАСНА ПРЕМІЯ -->
+      <div id="regional-award" class="award-banner">
+        <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/premiya-banner.jpg" alt="Літературна премія імені Михайла Дубова — Заснована у 2011 році • Рівненщина">
+      </div>
+
+      <div class="intro-box">
+        Літературна премія імені Михайла Дубова заснована у 2011 році (до 20-х роковин смерті поета) Рівненською обласною організацією Національної спілки письменників України з метою підтримки творчої молоді та увічнення пам’яті митця (1958–1991). Ініціатором заснування нагороди виступив письменник Анатолій Криловець.
+      </div>
+
+      <!-- Умови та номінації -->
+      <h2 class="section-heading">📜 Умови та номінації</h2>
+      <div class="terms-grid">
+        <div class="term-card">
+          <div class="term-title">Номінації</div>
+          <div class="term-text">«Поезія», «Проза», «Літературна критика і літературознавство».</div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-title">Твори на здобуття</div>
+          <div class="term-text">Найкращий літературний дебют — книжка минулого чи поточного року або перші три книжки українською мовою (за умови, що сумарний інтервал їх виходу не перевищує 5 років).</div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-title">Учасники</div>
+          <div class="term-text">Автори віком до 33 років, які народилися, проживають, працюють або навчаються на території Рівненської області. Віковий ценз є глибоко символічним: саме у 33 роки обірвалося життя Михайла Дубова, який так і не встиг дочекатися визнання за життя. Премія може присуджуватися й посмертно, якщо кандидат висувався на здобуття за життя.</div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-title">Дата вручення</div>
+          <div class="term-text">Щорічно 21 листопада (напередодні дня народження поета).</div>
+        </div>
+      </div>
+
+      <!-- Лауреати -->
+      <h2 class="section-heading">🏆 Лауреати премії (2011–2025)</h2>
+      <div class="laureates-list">
+        <div class="laureate-row">
+          <span class="year-badge">2025</span>
+          <div class="laureate-names">Оксана Ягла (Сана Дутка), Надія Гусарова</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2024</span>
+          <div class="laureate-names">Світлана Сащук, Андрій Чобіт, Валентина Слуквіна</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2023</span>
+          <div class="laureate-names">Мирослава Кирильчук, Марія Колеснік</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2022</span>
+          <div class="laureate-names">Іванна Дячук, Юлія Новак-Голубєва; особиста відзнака голови оргкомітету — Максим Парфіненко</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2021</span>
+          <div class="laureate-names">Альона Ус (Губеня), Альона Радецька</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2019</span>
+          <div class="laureate-names">Ірина Рачковська, Оксана Бадаліс, Каріна Садоха</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2018</span>
+          <div class="laureate-names">Іванна Голуб</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2017</span>
+          <div class="laureate-names">Ксенія Циганчук, Юрій Матвійчук, Наталія Криловець</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2016</span>
+          <div class="laureate-names">Світлана Луцкова, Тетяна Сладковська, Олександра Комісарова, Ірина Дем’янова</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2015</span>
+          <div class="laureate-names">Олена Медведєва, Галина Гнатюк, Петро Катеринич</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2014</span>
+          <div class="laureate-names">Володимир Савчук, Ольга Прохорчук, Володя Криловець</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2013</span>
+          <div class="laureate-names">Анна Шпилевська (Рівне), Микола Трубілко (Рокитне)</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2012</span>
+          <div class="laureate-names">Марія Лавренюк, Ірина Одерако, Ірина Баковецька, Наталія Демедюк</div>
+        </div>
+        <div class="laureate-row">
+          <span class="year-badge">2011</span>
+          <div class="laureate-names">Валентина Люліч, Ігор Кир’янчук</div>
+        </div>
+      </div>
+
+      <!-- Відзнаки та дипломи -->
+      <h2 class="section-heading">🎖️ Нагрудні знаки та дипломи</h2>
+      <div class="media-grid">
+        <div class="photo-card">
+          <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/premia/premia-medals.jpg" alt="Медалі лауреатів літературної премії імені Михайла Дубова">
+          <div class="media-caption">
+            <strong>Нагрудні знаки лауреатів</strong>
+            Пам’ятні медалі із зображенням портрета Михайла Дубова.
+          </div>
+        </div>
+        <div class="photo-card">
+          <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/premia/premia-diplomas.png" alt="Дипломи лауреатів літературної премії імені Михайла Дубова 2013 року">
+          <div class="media-caption">
+            <strong>Дипломи лауреатів премії</strong>
+            Дипломи за 2013 рік (Миколи Трубілка та Анни Шпилевської).
+          </div>
+        </div>
+      </div>
+
+      <!-- Відеорепортажі -->
+      <h2 class="section-heading">🎬 Відеорепортажі про вручення</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/IqF0vAMlFYI" title="У Рівному вручили премію імені Михайла Дубова — ITV media group" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="media-caption">
+            <strong>У Рівному вручили премію імені Михайла Дубова</strong>
+            Сюжет телеканалу ITV media group
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/Njrsy_zOxb4" title="Премія Дубова — Суспільне Рівне" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="media-caption">
+            <strong>Премія Дубова</strong>
+            Сюжет телеканалу Суспільне Рівне
+          </div>
+        </div>
+      </div>
+
+      <!-- РОЗДІЛ 2: РАЙОННИЙ КОНКУРС НА ВОЛОДИМИРЕЧЧИНІ -->
+      <div id="district-contest" class="major-divider">
+        <h2 class="major-title">📖 Районний конкурс літературних творів імені Михайла Дубова</h2>
+        <span class="section-badge">Володимиреччина • Заснований у 2014 році</span>
+      </div>
+
+      <div class="intro-box">
+        На батьківщині поета, у Володимирецькому районі, з 2014 року щорічно проводиться <strong>районний конкурс літературних творів імені Михайла Дубова</strong> у трьох вікових категоріях. Організаторами виступили відділ культури і туризму Володимирецької райдержадміністрації (ініціатор — тодішня начальниця відділу Валентина Пінчук, провідна спеціалістка Тетяна Гаврилюк) та КЗ «Володимирецька централізована система публічно-шкільних бібліотек» (директор Ілона Курач), за інформаційної підтримки газети «Володимирецький вісник». За перші п’ять років у конкурсі взяли участь понад 200 авторів із Володимиреччини, міста Вараша та Волинської області, надіславши понад півтори тисячі творів.
+      </div>
+
+      <!-- Картка збірки "У сяйві непогасної зорі" -->
+      <div class="anthology-card">
+        <img class="anthology-cover" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/premia/u-syayvi-nepogasnoyi-zori.jpg" alt="Збірка «У сяйві непогасної зорі» (2014–2018)">
+        <div>
+          <h3 class="anthology-title">У сяйві непогасної зорі</h3>
+          <div class="anthology-subtitle">Переможці районного конкурсу літературних творів імені Михайла Дубова (2014–2018 роки)</div>
+          <p class="anthology-desc">
+            Ювілейна збірка до 5-річчя конкурсу, у якій зібрано поетичні, прозові та публіцистичні твори лауреатів за 2014–2018 роки, спогади про Михайла Дубова та нарис історії заснування конкурсу на Володимиреччині.
+          </p>
+          <div class="anthology-meta">
+            <strong>Відповідальна за випуск:</strong> Ілона Курач • <strong>Упорядники:</strong> Галина Швирид, Руслана Кужель<br>
+            <strong>Склад журі перших років:</strong> Олексій Городний (голова журі), К. Діжурко, Н. Войтович, Л. Босик, О. Босик, І. Курач, Н. Сарницька, В. Новак, С. Коваль.<br>
+            Видано згідно з районною програмою розвитку книговидавничої справи на 2019–2023 роки.
+          </div>
+          <div class="anthology-actions">
+            <button class="pdf-btn" type="button" onclick="scrollToReader()">📖 Гортати збірку онлайн ↓</button>
+            <a class="pdf-btn-secondary" href="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/U_syayvi_nepogasnoyi_zori.pdf" target="_blank" rel="noopener noreferrer">📄 Завантажити PDF</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Онлайн-читалка збірки -->
+      <div class="reader-box" id="anthologyReader">
+        <div class="reader-header">
+          <div class="reader-title">📖 «У сяйві непогасної зорі» (2019) — гортати збірку онлайн</div>
+          <div class="reader-hint">Натисніть на край сторінки або скористайтесь кнопками нижче</div>
+        </div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <div class="loader-msg" id="loaderMsg">Завантаження сторінок збірки...</div>
+        </div>
+
+        <div class="reader-controls">
+          <button class="ctrl-btn" id="prevBtn" type="button" disabled>← Попередня</button>
+          <span class="page-counter" id="pageCounter">Підготовка...</span>
+          <button class="ctrl-btn" id="nextBtn" type="button" disabled>Наступна →</button>
+          <button class="ctrl-btn" id="fullscreenBtn" type="button">⛶ На весь екран</button>
+          <a class="ctrl-btn" href="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/U_syayvi_nepogasnoyi_zori.pdf" target="_blank" rel="noopener noreferrer">📄 PDF</a>
+        </div>
+      </div>
+
+      <!-- Передмови зі збірки -->
+      <h3 class="section-heading">✍️ Вступні статті зі збірки</h3>
+
+      <details class="foreword-details">
+        <summary>«А пам’ять спогад береже…» — Олексій Городний (голова журі конкурсу)</summary>
+        <div class="foreword-body">
+          <p>Життєва зоря Михайла Дубова майже три десятиліття тому погасла, але зоря його творчості, перелитих у вірші хвилюючих дум і почуттів, як і колись, світить нам.</p>
+          <p>Так сталося, що рідне Полісся і дороге серцю село Красносілля наш земляк, на ту пору вже визнаний поет, змушений був залишити. Жив і працював у Рівному. Однак, як і в далекі студентські літа, жалівся, що сумує за рідним селом і що його тягне до отчого краю. Цю ностальгію не змогли подолати ні спілкування з літературною елітою Рівненщини, ні журналістські шляхи-дороги, ні заняття поетичною творчістю.</p>
+          <p>Він був митцем високого рівня. Важко й сказати, що, як поетові, Михайлу Дубову було б під силу, якби життєві його літа продовжилися. Євген Шморгун, знаний у літературних колах майстер слова, наставник багатьох юних талантів, не випадково дуже прихильно, навіть захоплено відгукнувся про М. Дубова: «Людина йшла в Літературу чесно і талановито… Він був палким пропагандистом рідного слова…»</p>
+          <p>Власне, таким, у найкращому розумінні слова, пропагандистом наш земляк залишається й донині. І підтвердження цьому — не лише його поетична спадщина, а й його іменний районний літературний конкурс, який ось уже п’ять років єднає митців-словесників на Володимиреччині. Усі вони: поети, прозаїки, публіцисти — якоюсь мірою послідовники і продовжувачі Михайла Дубова. Тож книга, яку тримаєте в руках, — це не лише данина пам’яті про нашого незабутнього земляка, а й своєрідний огляд наших літературних рядів, нашого людського потягу до краси і мистецтва.</p>
+          <div class="foreword-author">Олексій ГОРОДНИЙ, голова журі районного конкурсу літературних творів імені Михайла Дубова</div>
+        </div>
+      </details>
+
+      <details class="foreword-details">
+        <summary>«Слово про конкурс» — Галина Швирид (член оргкомітету конкурсу)</summary>
+        <div class="foreword-body">
+          <p>Конкурс проводиться з метою популяризації творчості місцевих авторів та пожвавлення роботи з творчою молоддю через виявлення і підтримку молодих поетів, прозаїків, журналістів, літературознавців.</p>
+          <p>Завдання конкурсу — вшанування пам’яті та популяризація творчої спадщини члена НСПУ Михайла Дубова; виявлення та підтримка талановитих авторів-початківців і розвиток їхніх творчих здібностей; виховання у молодого покоління поваги до мови та традицій свого народу і популяризація творчої діяльності літераторів Володимиреччини.</p>
+          <p>Організатор районного конкурсу літературних творів імені Михайла Дубова — відділ культури і туризму Володимирецької районної державної адміністрації та КЗ «Володимирецька централізована система публічно-шкільних бібліотек». Вагому роль у становленні конкурсу відіграв відділ культури і туризму райдержадміністрації в особі тодішнього начальника й ініціатора конкурсу Валентини Пінчук, провідного спеціаліста відділу культури і туризму Тетяни Гаврилюк та директора КЗ «Володимирецька ЦСПШБ» Ілони Курач, а інформаційну підтримку конкурсу забезпечує газета «Володимирецький вісник». Плідно спрацювали також члени журі О. Городний, К. Діжурко, Н. Войтович, Л. Босик, О. Босик, І. Курач, Н. Сарницька, В. Новак, С. Коваль.</p>
+          <p>На цей час у конкурсі взяли участь понад 200 авторів, які надіслали понад півтори тисячі конкурсних творів. Географія їх досить широка: Володимирецький район, смт Володимирець, місто Вараш, Волинська область.</p>
+          <p>Заходи по відзначенню переможців конкурсу проходили у центральній районній бібліотеці і приурочувалися до дня народження Михайла Дубова. У присутності численної аудиторії на них звучало поетичне слово М. Дубова, спогади про нього сестри Валентини Горецької, друзів, літераторів, колишніх однокурсників, шанувальників поета-земляка та учнів місцевих шкіл.</p>
+          <div class="foreword-author">Галина ШВИРИД, член оргкомітету районного конкурсу літературних творів імені Михайла Дубова</div>
+        </div>
+      </details>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    const PDF_URL = "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/U_syayvi_nepogasnoyi_zori.pdf";
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const readerBox = document.getElementById("anthologyReader");
+    const stageWrap = document.getElementById("stageWrap");
+    const loaderMsg = document.getElementById("loaderMsg");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const pageCounter = document.getElementById("pageCounter");
+
+    let pageFlip = null;
+    let totalPages = 0;
+    let sheets = [];
+    let pageRatio = 0.7;
+
+    function updateControls() {
+      if (!pageFlip) {
+        pageCounter.textContent = "Підготовка...";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+      const idx = pageFlip.getCurrentPageIndex() + 1;
+      pageCounter.textContent = `Аркуш ${idx} з ${totalPages}`;
+      prevBtn.disabled = idx <= 1;
+      nextBtn.disabled = idx >= totalPages;
+    }
+
+    function buildFlipBook(startIndex = 0) {
+      if (!sheets.length) return;
+
+      const isFull = document.fullscreenElement === readerBox;
+      const availW = stageWrap.clientWidth - 24;
+      const availH = isFull ? (window.innerHeight - 140) : 560;
+
+      let targetW = isFull ? Math.min(1280, availW) : Math.min(820, availW);
+      let targetH = Math.round(targetW * pageRatio);
+
+      if (targetH > availH && availH > 220) {
+        targetH = availH;
+        targetW = Math.round(targetH / pageRatio);
+      }
+
+      const oldContainer = stageWrap.querySelector(".flip-holder");
+      if (oldContainer) oldContainer.remove();
+
+      const container = document.createElement("div");
+      container.className = "flip-holder";
+      sheets.forEach(s => container.appendChild(s));
+      stageWrap.appendChild(container);
+
+      pageFlip = new St.PageFlip(container, {
+        width: targetW,
+        height: targetH,
+        size: "fixed",
+        minWidth: targetW,
+        maxWidth: targetW,
+        minHeight: targetH,
+        maxHeight: targetH,
+        usePortrait: true,
+        showCover: false,
+        maxShadowOpacity: 0.35,
+        mobileScrollSupport: false,
+        startPage: startIndex
+      });
+
+      pageFlip.loadFromHTML(sheets);
+      pageFlip.on("flip", updateControls);
+      updateControls();
+    }
+
+    async function initAnthologyReader() {
+      try {
+        const pdf = await pdfjsLib.getDocument(PDF_URL).promise;
+        totalPages = pdf.numPages;
+
+        const samplePage = await pdf.getPage(totalPages > 1 ? 2 : 1);
+        const baseVp = samplePage.getViewport({ scale: 1 });
+        pageRatio = baseVp.height / baseVp.width;
+
+        const renderScale = 2.5;
+        sheets = [];
+
+        for (let i = 1; i <= totalPages; i++) {
+          loaderMsg.textContent = `Підготовка аркуша ${i} з ${totalPages}...`;
+
+          const page = await pdf.getPage(i);
+          const vp = page.getViewport({ scale: renderScale });
+
+          const sheet = document.createElement("div");
+          sheet.className = "page-sheet";
+
+          const canvas = document.createElement("canvas");
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+          sheet.appendChild(canvas);
+          sheets.push(sheet);
+        }
+
+        loaderMsg.style.display = "none";
+        buildFlipBook(0);
+      } catch (err) {
+        loaderMsg.innerHTML = `Не вдалося завантажити збірку у переглядачі. <a href="${PDF_URL}" target="_blank" rel="noopener noreferrer">Відкрити PDF напряму</a>.`;
+      }
+    }
+
+    function scrollToReader() {
+      readerBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (pageFlip) pageFlip.flipPrev();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (pageFlip) pageFlip.flipNext();
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        if (readerBox.requestFullscreen) readerBox.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      const currentIdx = pageFlip ? pageFlip.getCurrentPageIndex() : 0;
+      if (document.fullscreenElement === readerBox) {
+        fullscreenBtn.textContent = "✕ Згорнути";
+      } else {
+        fullscreenBtn.textContent = "⛶ На весь екран";
+      }
+      setTimeout(() => buildFlipBook(currentIdx), 80);
+    });
+
+    initAnthologyReader();
+  </script>
+</body>
+</html>
