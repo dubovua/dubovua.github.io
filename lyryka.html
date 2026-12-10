@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лірика та читальна зала — Михайло Дубов</title>
+  <meta name="description" content="Книги та збірки Михайла Дубова: «Вербниця» (1991), «Сонячний годинник» (1991), «Довіра» (1998), «Світанкове суголосся» (2013). Читайте тексти або гортайте оригінали видань онлайн.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    .lirika-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 28px 30px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.55;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .section-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .page-header {
+      margin-bottom: 22px;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .page-subtitle {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: #5C584F;
+    }
+
+    /* Вітрина збірок */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding-bottom: 26px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .book-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .book-card:hover {
+      transform: translateY(-2px);
+      border-color: #9E8256;
+      box-shadow: 0 6px 16px rgba(60, 48, 28, 0.08);
+    }
+    .cover-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #F0E9DC;
+      border: 1px solid #EDE6D8;
+      margin-bottom: 12px;
+    }
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .book-caption {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #2F2E2A;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      flex-grow: 1;
+    }
+    .book-caption strong {
+      color: #7D643E;
+      font-weight: 700;
+    }
+    .book-caption em {
+      font-style: italic;
+      color: #5C584F;
+    }
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .btn-read {
+      display: block;
+      text-align: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      background: #9E8256;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 7px;
+      transition: background 0.2s;
+    }
+    .btn-read:hover {
+      background: #7D643E;
+      color: #FFFFFF;
+    }
+    .btn-flip-jump {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      background: #FAF7F0;
+      color: #7D643E;
+      border: 1px solid #E2D9C8;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-flip-jump:hover {
+      background: #F0E9DC;
+      border-color: #9E8256;
+    }
+
+    /* Читальна зала */
+    .reader-section-head {
+      margin-bottom: 14px;
+    }
+    .reader-section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #7D643E;
+      border-left: 3.5px solid #9E8256;
+      padding-left: 11px;
+      margin-bottom: 12px;
+    }
+    .book-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .book-tab {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5C5549;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .book-tab:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .book-tab.active {
+      background: #9E8256;
+      border-color: #9E8256;
+      color: #FFFFFF;
+    }
+
+    /* Вбудована горталка */
+    .reader-box {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+    }
+    .reader-box:fullscreen {
+      background: #FAF7F0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .reader-box:fullscreen .stage-wrap {
+      flex-grow: 1;
+    }
+    .reader-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .reader-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #7D643E;
+    }
+    .reader-hint {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: #6E6A5F;
+    }
+    .stage-wrap {
+      background: #EAE2D3;
+      border: 1px solid #D8CCB8;
+      border-radius: 10px;
+      padding: 16px 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+    .loader-msg {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: #7D643E;
+      text-align: center;
+      padding: 20px;
+    }
+    .loader-msg a {
+      color: #7D643E;
+      font-weight: bold;
+    }
+    .page-sheet {
+      background: transparent;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .page-sheet canvas,
+    .page-sheet img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.14));
+    }
+    .reader-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ctrl-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #7D643E;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ctrl-btn:hover { background: #F0E9DC; border-color: #9E8256; }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: default; }
+    .page-counter {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #2F2E2A;
+      min-width: 130px;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .lirika-wrapper { margin: 16px 12px 30px; padding: 18px 16px 24px; }
+      .books-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+    @media (max-width: 640px) {
+      .reader-box { padding: 12px 10px; }
+      .stage-wrap { min-height: 280px; padding: 10px 4px; }
+      .reader-hint { display: none; }
+    }
+    @media (max-width: 480px) {
+      .lirika-wrapper { padding: 14px 12px; }
+      .books-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="lirika-wrapper">
+      <div class="hero-top">
+        <a class="nav-pill" href="index.html">← На головну</a>
+        <span class="section-badge">Поетична спадщина • 1991–2013</span>
+      </div>
+
+      <div class="page-header">
+        <h1 class="page-title">Книги та збірки Михайла Дубова</h1>
+        <p class="page-subtitle">Оберіть видання для перегляду текстів віршів або гортайте оригінальні сторінки книжок у читальній залі нижче.</p>
+      </div>
+
+      <div class="books-grid">
+        <div class="book-card">
+          <div class="cover-box">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/verbnitsya-orig.jpg" alt="Вербниця (1991)">
+          </div>
+          <div class="book-caption"><strong>«Вербниця» (1991)</strong> — <em>Лірична збірка</em></div>
+          <div class="card-actions">
+            <a class="btn-read" href="verbytsya.html">Читати тексти</a>
+            <button class="btn-flip-jump" type="button" onclick="openBookInReader('verbnitsya')">📖 Гортати збірку ↓</button>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="cover-box">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/sonyachnyy-orig.jpg" alt="Сонячний годинник (1991)">
+          </div>
+          <div class="book-caption"><strong>«Сонячний годинник» (1991)</strong> — <em>Вірші, акровірші, лічилки та загадки для дітей</em></div>
+          <div class="card-actions">
+            <a class="btn-read" href="sonyachnyy-hodynnyk.html">Читати тексти</a>
+            <button class="btn-flip-jump" type="button" onclick="openBookInReader('sonyachnyy')">📖 Гортати збірку ↓</button>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="cover-box">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/dovira-orig.jpg" alt="Довіра (1998)">
+          </div>
+          <div class="book-caption"><strong>«Довіра» (1998)</strong> — <em>Поетична збірка</em></div>
+          <div class="card-actions">
+            <a class="btn-read" href="dovira.html">Читати тексти</a>
+            <button class="btn-flip-jump" type="button" onclick="openBookInReader('dovira')">📖 Гортати збірку ↓</button>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="cover-box">
+            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/svitankove-orig.jpg" alt="Світанкове суголосся (2013)">
+          </div>
+          <div class="book-caption"><strong>«Світанкове суголосся» (2013)</strong> — <em>Збірка дитячої прози та ліричної поезії, присвяченої 55-річчю поета</em></div>
+          <div class="card-actions">
+            <a class="btn-read" href="svitankove-suholossya.html">Читати тексти</a>
+            <button class="btn-flip-jump" type="button" onclick="openBookInReader('svitankove')">📖 Гортати збірку ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Об'єднана читальна зала -->
+      <div class="reader-section-head" id="readingRoom">
+        <h2 class="reader-section-title">Читальна зала (оцифровані оригінали видань)</h2>
+        <div class="book-tabs" role="tablist" aria-label="Вибір збірки">
+          <button class="book-tab active" type="button" data-book="verbnitsya" onclick="selectBook('verbnitsya')">«Вербниця» (1991)</button>
+          <button class="book-tab" type="button" data-book="sonyachnyy" onclick="selectBook('sonyachnyy')">«Сонячний годинник» (1991)</button>
+          <button class="book-tab" type="button" data-book="dovira" onclick="selectBook('dovira')">«Довіра» (1998)</button>
+          <button class="book-tab" type="button" data-book="svitankove" onclick="selectBook('svitankove')">«Світанкове суголосся» (2013)</button>
+        </div>
+      </div>
+
+      <div class="reader-box" id="readerBox">
+        <div class="reader-header">
+          <div class="reader-title" id="readerTitle">📖 «Вербниця» (1991) — гортати збірку онлайн</div>
+          <div class="reader-hint">Натисніть на край сторінки або скористайтесь кнопками нижче</div>
+        </div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <div class="loader-msg" id="loaderMsg">Завантаження сторінок збірки...</div>
+        </div>
+
+        <div class="reader-controls">
+          <button class="ctrl-btn" id="prevBtn" type="button" disabled>← Попередня</button>
+          <span class="page-counter" id="pageCounter">Підготовка...</span>
+          <button class="ctrl-btn" id="nextBtn" type="button" disabled>Наступна →</button>
+          <button class="ctrl-btn" id="fullscreenBtn" type="button">⛶ На весь екран</button>
+          <a class="ctrl-btn" id="pdfDownloadBtn" href="#" target="_blank" rel="noopener noreferrer">📄 PDF</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    // Готові WebP-розвороти для "Довіри" (завантаж папку web_book як books/dovira/)
+    const DOVIRA_WEBP = [
+      "books/dovira/00_front.webp",
+      ...Array.from({ length: 59 }, (_, i) => `books/dovira/1.${String(i + 2).padStart(2, "0")}.webp`),
+      "books/dovira/61_back.webp"
+    ];
+
+    const BOOKS = {
+      verbnitsya: {
+        type: "pdf",
+        title: "📖 «Вербниця» (1991) — гортати збірку онлайн",
+        pdfUrl: "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%20%D0%94%D1%83%D0%B1%D0%BE%D0%B2%20-%20%D0%92%D0%B5%D1%80%D0%B1%D0%BD%D0%B8%D1%86%D1%8F%20(1991).pdf"
+      },
+      sonyachnyy: {
+        type: "pdf",
+        title: "📖 «Сонячний годинник» (1991) — гортати збірку онлайн",
+        pdfUrl: "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%20%D0%94%D1%83%D0%B1%D0%BE%D0%B2%20-%20%D0%A1%D0%BE%D0%BD%D1%8F%D1%87%D0%BD%D0%B8%D0%B9%20%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%BD%D0%B8%D0%BA%20(1991).pdf"
+      },
+      dovira: {
+        // Коли завантажиш папку web_book у репозиторій в books/dovira/, зміни "pdf" на "webp"
+        type: "pdf",
+        webpPages: DOVIRA_WEBP,
+        title: "📖 «Довіра» (1998) — гортати збірку онлайн",
+        pdfUrl: "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%20%D0%94%D1%83%D0%B1%D0%BE%D0%B2%20-%20%D0%94%D0%BE%D0%B2%D1%96%D1%80%D0%B0%20(1998).pdf"
+      },
+      svitankove: {
+        type: "pdf",
+        title: "📖 «Світанкове суголосся» (2013) — гортати збірку онлайн",
+        pdfUrl: "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/%D0%A1%D0%B2%D1%96%D1%82%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D0%B5%20%D1%81%D1%83%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%D1%81%D1%8F%20(2013).pdf"
+      }
+    };
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const readerBox = document.getElementById("readerBox");
+    const stageWrap = document.getElementById("stageWrap");
+    const loaderMsg = document.getElementById("loaderMsg");
+    const readerTitle = document.getElementById("readerTitle");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const pdfDownloadBtn = document.getElementById("pdfDownloadBtn");
+    const pageCounter = document.getElementById("pageCounter");
+
+    const booksCache = {};
+    let activeBookKey = "verbnitsya";
+    let pageFlip = null;
+    let requestToken = 0;
+
+    function updateControls() {
+      const cached = booksCache[activeBookKey];
+      if (!pageFlip || !cached) {
+        pageCounter.textContent = "Підготовка...";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+      const idx = pageFlip.getCurrentPageIndex() + 1;
+      pageCounter.textContent = `Аркуш ${idx} з ${cached.totalPages}`;
+      prevBtn.disabled = idx <= 1;
+      nextBtn.disabled = idx >= cached.totalPages;
+    }
+
+    function buildFlipBook(key, startIndex = 0) {
+      const cached = booksCache[key];
+      if (!cached || !cached.sheets.length) return;
+
+      const isFull = document.fullscreenElement === readerBox;
+      const availW = stageWrap.clientWidth - 24;
+      const availH = isFull ? (window.innerHeight - 140) : 560;
+
+      let targetW = isFull ? Math.min(1280, availW) : Math.min(820, availW);
+      let targetH = Math.round(targetW * cached.pageRatio);
+
+      if (targetH > availH && availH > 220) {
+        targetH = availH;
+        targetW = Math.round(targetH / cached.pageRatio);
+      }
+
+      const oldContainer = stageWrap.querySelector(".flip-holder");
+      if (oldContainer) oldContainer.remove();
+
+      const container = document.createElement("div");
+      container.className = "flip-holder";
+      cached.sheets.forEach(s => container.appendChild(s));
+      stageWrap.appendChild(container);
+
+      pageFlip = new St.PageFlip(container, {
+        width: targetW,
+        height: targetH,
+        size: "fixed",
+        minWidth: targetW,
+        maxWidth: targetW,
+        minHeight: targetH,
+        maxHeight: targetH,
+        usePortrait: true,
+        showCover: false,
+        maxShadowOpacity: 0.35,
+        mobileScrollSupport: false,
+        startPage: startIndex
+      });
+
+      pageFlip.loadFromHTML(cached.sheets);
+      pageFlip.on("flip", () => {
+        cached.lastIndex = pageFlip.getCurrentPageIndex();
+        updateControls();
+      });
+      updateControls();
+    }
+
+    async function selectBook(key) {
+      const book = BOOKS[key];
+      if (!book) return;
+
+      activeBookKey = key;
+      const myToken = ++requestToken;
+
+      document.querySelectorAll(".book-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.book === key);
+      });
+
+      readerTitle.textContent = book.title;
+      pdfDownloadBtn.href = book.pdfUrl;
+
+      if (booksCache[key]) {
+        loaderMsg.style.display = "none";
+        buildFlipBook(key, booksCache[key].lastIndex || 0);
+        return;
+      }
+
+      const oldContainer = stageWrap.querySelector(".flip-holder");
+      if (oldContainer) oldContainer.remove();
+      pageFlip = null;
+      loaderMsg.style.display = "block";
+      loaderMsg.textContent = "Завантаження сторінок збірки...";
+      updateControls();
+
+      try {
+        let totalPages = 0;
+        let pageRatio = 0.7;
+        const sheets = [];
+
+        if (book.type === "webp") {
+          totalPages = book.webpPages.length;
+          const sampleImg = new Image();
+          await new Promise((res, rej) => {
+            sampleImg.onload = res;
+            sampleImg.onerror = rej;
+            sampleImg.src = book.webpPages[totalPages > 1 ? 1 : 0];
+          });
+          if (myToken !== requestToken) return;
+          pageRatio = sampleImg.naturalHeight / sampleImg.naturalWidth;
+
+          book.webpPages.forEach((src, idx) => {
+            const sheet = document.createElement("div");
+            sheet.className = "page-sheet";
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = `Аркуш ${idx + 1}`;
+            img.loading = idx < 4 ? "eager" : "lazy";
+            sheet.appendChild(img);
+            sheets.push(sheet);
+          });
+        } else {
+          const pdf = await pdfjsLib.getDocument(book.pdfUrl).promise;
+          if (myToken !== requestToken) return;
+
+          totalPages = pdf.numPages;
+          const samplePage = await pdf.getPage(totalPages > 1 ? 2 : 1);
+          const baseVp = samplePage.getViewport({ scale: 1 });
+          pageRatio = baseVp.height / baseVp.width;
+
+          const renderScale = 2.0;
+
+          for (let i = 1; i <= totalPages; i++) {
+            if (myToken !== requestToken) return;
+            loaderMsg.textContent = `Підготовка аркуша ${i} з ${totalPages}...`;
+
+            const page = await pdf.getPage(i);
+            const vp = page.getViewport({ scale: renderScale });
+
+            const sheet = document.createElement("div");
+            sheet.className = "page-sheet";
+
+            const canvas = document.createElement("canvas");
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+            sheet.appendChild(canvas);
+            sheets.push(sheet);
+          }
+        }
+
+        if (myToken !== requestToken) return;
+
+        booksCache[key] = {
+          totalPages,
+          pageRatio,
+          sheets,
+          lastIndex: 0
+        };
+
+        loaderMsg.style.display = "none";
+        buildFlipBook(key, 0);
+      } catch (err) {
+        if (myToken !== requestToken) return;
+        loaderMsg.innerHTML = `Не вдалося завантажити збірку у переглядачі. <a href="${book.pdfUrl}" target="_blank" rel="noopener noreferrer">Відкрити PDF напряму</a>.`;
+      }
+    }
+
+    function openBookInReader(key) {
+      document.getElementById("readingRoom").scrollIntoView({ behavior: "smooth" });
+      selectBook(key);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (pageFlip) pageFlip.flipPrev();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (pageFlip) pageFlip.flipNext();
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        if (readerBox.requestFullscreen) readerBox.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      const currentIdx = pageFlip ? pageFlip.getCurrentPageIndex() : 0;
+      if (document.fullscreenElement === readerBox) {
+        fullscreenBtn.textContent = "✕ Згорнути";
+      } else {
+        fullscreenBtn.textContent = "⛶ На весь екран";
+      }
+      setTimeout(() => buildFlipBook(activeBookKey, currentIdx), 80);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (!pageFlip) return;
+      if (e.key === "ArrowLeft") pageFlip.flipPrev();
+      if (e.key === "ArrowRight") pageFlip.flipNext();
+    });
+
+    selectBook("verbnitsya");
+  </script>
+</body>
+</html>
