@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Збірка «Світанкове суголосся» (2013) — Михайло Дубов</title>
+  <meta name="description" content="Збірка дитячої прози та ліричної поезії «Світанкове суголосся» (2013) до 55-річчя від дня народження Михайла Дубова: 17 учнівських творів із ілюстраціями та пошуком.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    :root {
+      --bg-main: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --accent: #9E8256;
+      --accent-dark: #7D643E;
+      --accent-soft: #F0E9DC;
+      --text-main: #2F2E2A;
+      --text-muted: #6E6A5F;
+      --border: #E2D9C8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .book-page-wrap {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       1. ШАПКА ЗБІРКИ
+       ========================================= */
+    .book-hero {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+    }
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: var(--accent-dark);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+    .nav-siblings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hero-main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .covers-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cover-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cover-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(60, 48, 28, 0.1);
+    }
+    .cover-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--accent-soft);
+    }
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .cover-item:hover .cover-frame img {
+      transform: scale(1.03);
+    }
+    .cover-cap {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+    .book-badge {
+      display: inline-block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .book-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .book-biblio {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .book-summary {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-download:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+    .btn-read-online {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-read-online:hover {
+      background: var(--accent-soft);
+    }
+
+    /* =========================================
+       2. ЧИТАЧ ЗБІРКИ
+       ========================================= */
+    .reader-wrap {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+
+    /* Вступний вірш-епіграф М. Дубова */
+    .epigraph-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F5EFE2 100%);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .epigraph-content {
+      flex: 1 1 320px;
+    }
+
+    .epigraph-poem {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      white-space: pre-line;
+      font-size: 16px;
+      line-height: 1.7;
+      font-style: italic;
+      color: var(--text-main);
+    }
+
+    .epigraph-author {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 15px;
+      color: var(--accent-dark);
+    }
+
+    /* Панель керування */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-card);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--accent-soft);
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Список творів */
+    .poem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .poem-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .poem-item.open {
+      border-color: var(--accent);
+    }
+
+    .poem-header {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 16.5px;
+      color: var(--text-main);
+      transition: background 0.15s;
+    }
+
+    .poem-header:hover {
+      background: #FDFBF7;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .poem-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .poem-num {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .author-sub {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 20px;
+    }
+
+    .badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .arrow {
+      font-size: 12px;
+      color: var(--accent);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .poem-item.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .poem-body {
+      display: none;
+      padding: 22px 24px;
+      border-top: 1px solid var(--border);
+      background: #FFFDF9;
+    }
+
+    .poem-item.open .poem-body {
+      display: block;
+    }
+
+    .poem-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .poem-grid.no-art,
+    .text-only .poem-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .text-only .poem-art {
+      display: none;
+    }
+
+    .poem-art {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(60, 48, 28, 0.08);
+      cursor: zoom-in;
+      background: var(--accent-soft);
+    }
+
+    .poem-art img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .poem-art:hover img {
+      transform: scale(1.03);
+    }
+
+    .work-meta {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--accent-soft);
+    }
+
+    .poem-inner-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 18.5px;
+      font-weight: bold;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .work-author-full {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .poem-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      white-space: pre-line;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .prose-text p {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      text-indent: 1.6em;
+      margin-bottom: 0.75em;
+      font-size: 16.5px;
+      line-height: 1.75;
+      text-align: justify;
+      color: var(--text-main);
+    }
+
+    .poem-actions {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: none;
+    }
+
+    /* =========================================
+       3. ЛАЙТБОКС ДЛЯ ІЛЮСТРАЦІЙ ТА ОБКЛАДИНОК
+       ========================================= */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 22, 18, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 760px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .lb-img-wrap {
+      background: #1E1C19;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .lb-caption {
+      margin-top: 12px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .lb-controls {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+    .lb-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .lb-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    @media (max-width: 780px) {
+      .book-page-wrap { gap: 14px; padding: 0 12px; margin-top: 16px; }
+      .book-hero { padding: 16px 14px; }
+      .hero-main { grid-template-columns: 1fr; gap: 16px; }
+      .covers-pair { max-width: 340px; margin: 0 auto; width: 100%; }
+      .book-heading { font-size: 24px; }
+      .book-summary { font-size: 14px; }
+      .btn-download, .btn-read-online { width: 100%; justify-content: center; }
+      .nav-siblings { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .reader-wrap { padding: 14px; }
+      .poem-grid { grid-template-columns: 1fr; gap: 18px; }
+      .poem-art { max-width: 340px; }
+      .poem-body { padding: 16px; }
+      .prose-text p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="book-page-wrap">
+
+      <!-- 1. ШАПКА ЗБІРКИ -->
+      <section class="book-hero">
+        <div class="hero-nav">
+          <a class="nav-pill" href="index.html">← На головну</a>
+          <div class="nav-siblings">
+            <a class="nav-pill" href="verbytsya.html">Вербниця</a>
+            <a class="nav-pill" href="sonyachnyy-hodynnyk.html">Сонячний годинник</a>
+            <a class="nav-pill" href="dovira.html">Довіра</a>
+            <span class="nav-pill active">Світанкове суголосся</span>
+            <a class="nav-pill" href="neopublikovane.html">З неопублікованого</a>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <div class="covers-pair">
+            <div class="cover-item" onclick="openLightbox('https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/svitankove-orig.jpg', 'Оригінальна обкладинка збірки «Світанкове суголосся» (2013)')">
+              <div class="cover-frame">
+                <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/svitankove-orig.jpg" alt="Оригінальна обкладинка збірки Світанкове суголосся (2013)">
+              </div>
+              <div class="cover-cap">Оригінальне видання (2013)</div>
+            </div>
+            <div class="cover-item" onclick="openLightbox('https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/svitankove.jpg', 'Ілюстрація порталу до збірки «Світанкове суголосся»')">
+              <div class="cover-frame">
+                <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/svitankove.jpg" alt="Художня обкладинка збірки Світанкове суголосся">
+              </div>
+              <div class="cover-cap">Ілюстрація порталу</div>
+            </div>
+          </div>
+
+          <div>
+            <span class="book-badge">2013 • До 55-річчя від дня народження поета</span>
+            <h1 class="book-heading">«Світанкове суголосся»</h1>
+            <div class="book-biblio">
+              <strong>Бібліографічний опис:</strong> Світанкове суголосся: Збірка дитячої прози та ліричної поезії учнів із різних шкіл. — 2013.
+            </div>
+            <p class="book-summary">
+              Пам’ятне колективне видання дитячої прози та ліричної поезії юних авторів із різних шкіл, підготовлене на пошанування 55-річчя від дня народження Михайла Дубова.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-download" href="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/%D0%A1%D0%B2%D1%96%D1%82%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D0%B5%20%D1%81%D1%83%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%D1%81%D1%8F%20(2013).pdf" target="_blank" rel="noopener noreferrer">📥 Завантажити збірку (PDF)</a>
+              <a class="btn-read-online" href="lyryka.html">📖 Усі збірки читальної зали</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ЧИТАЧ ЗБІРКИ -->
+      <section class="reader-wrap" id="readerApp">
+
+        <!-- Заспівний вірш Михайла Дубова -->
+        <div class="epigraph-card">
+          <div class="epigraph-content">
+            <div class="epigraph-poem">Коли вертають з вирію лелеки,
+Тепло зронивши в свіжій талині,
+Пульсуючи то важко, а то легко,
+Неспокій прокидається в мені.
+
+Коли здригнеться кожна деревина
+Й задихає на вічному посту,
+Мені здається: я обіч стежини
+Корінчиком тонесеньким зросту.
+
+Коли у світанкове суголосся
+Мене уже ніхто не дозове,
+Я вірю, що мою весну чи осінь
+Пташа або листочок доживе.</div>
+            <div class="epigraph-author">— Михайло Дубов</div>
+          </div>
+        </div>
+
+        <!-- Панель пошуку та перемикання режиму -->
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Пошук за назвою, автором, школою або текстом...">
+          </div>
+          <div class="toolbar-right">
+            <span class="counter" id="poemCounter"></span>
+            <div class="mode-switch">
+              <button class="mode-btn active" id="btnWithArt" onclick="setMode('art')">🖼 З ілюстраціями</button>
+              <button class="mode-btn" id="btnTextOnly" onclick="setMode('text')">📄 Тільки текст</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="poem-list" id="poemList"></div>
+        <div class="empty-msg" id="emptyMsg">За вашим запитом творів не знайдено.</div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- ЛАЙТБОКС -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lb-box">
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <div class="lb-caption" id="lbCap"></div>
+      <div class="lb-controls">
+        <button class="lb-btn" onclick="closeLightbox()">✕ Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    const IMG_BASE_URL = "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/svitankove";
+    const IMG_START_NUM = 88; // файли з 88.jpg по 104.jpg
+
+    const worksData = [
+      {
+        title: "ОЙ ЛЕТІЛА ПТАШИНА У ДАЛЕКІ КРАЇ",
+        author: "Кравчук Софія, учениця 9 класу",
+        school: "Рудківська ЗОШ І-ІІ ступенів",
+        isProse: false,
+        untitled: false,
+        text: `Ой, летіла пташина у далекі краї,
+Ой, не бачила сиза гіркі сльози мої.
+За тобою, пташино, сумуватиму я.
+«Ой, вертайся додому!» – тихо плаче земля.
+
+А гніздечко своє на кого покидаєш?
+Ой маленька пташино, ти нічого не знаєш.
+Полетиш ти у вирій, не повернеш додому,
+І згадати про тебе вже не буде нікому.
+
+Ой, задумайся, пташко, чи летіти, чи ні.
+Ой, задумайся добре, не край серця мені.
+Якщо хочеш летіти, то лети, не чекай,
+Тільки там, на чужині, про Вкраїну згадай.
+
+Ти згадай про калину і про житні поля,
+Й пам’ятай: Україна – рідна матір твоя.
+Тут зросли твої діти, тут колиска твоя.
+Ой, шануй свою землю, сиза пташко моя.
+
+І задумалась пташка й так собі промовля:
+«Наймиліша у світі – моя рідна земля».
+Ой, летіла пташина у далекі краї…
+Ой, не бачила сиза гіркі сльози мої…
+
+Та я більше не плачу, навпаки – веселюсь.
+За маленьку пташину я уже не боюсь.
+Бо летить вона гордо над могутнім Дніпром, –
+Не прощається пташка з теплим рідним гніздом.`
+      },
+      {
+        title: "КОЛИ ВЕРТАЮТЬ З ВИРІЮ ЛЕЛЕКИ",
+        author: "Кравчук Софія, учениця 9 класу",
+        school: "Рудківська ЗОШ І-ІІ ступенів",
+        isProse: false,
+        untitled: false,
+        text: `Коли вертають з вирію лелеки,
+Веселий клич їх чути раз у раз.
+Хоч змучила дорога їх далека,
+Як радують ці дивні птахи нас!
+
+Ось прилетіли, сіли у кубельце,
+Про щось у нім клекочуть-розмовляють.
+Ох, як красиво! Радується серце!
+Вони й мене, напевне, пам'ятають?
+
+Їх з сумом проводжала восени,
+Чекала, білокрилих, цілу зиму.
+І ось вернулись в рідний край вони,
+Й весна до нас примчала разом з ними.
+
+Не встигли відпочити – вже працюють.
+Невже лелекам крила не болять?
+Своє гніздечко день увесь рихтують
+І лиш під вечір будуть спочивать.
+
+З-за трав високих літо виглядає,
+За ним прилине осінь золота.
+У яснім небі лелечка літає,
+І пісня її вже якась не та.
+
+Ще трішки – і у вирій відлітати.
+Клекоче журно птах: «Всьому – свій час.
+Ох, як не хочеться гніздечко покидати!
+Ох, як не хочеться лишати усіх вас!»`
+      },
+      {
+        title: "Бідна у багатстві",
+        author: "Караїмчук Вікторія, 10 клас",
+        school: "Рафалівська ЗОШ I-III ступенів",
+        isProse: true,
+        untitled: false,
+        text: `Синє небо. Золотисті лани. Родючі землі. Співочі птахи. Вишукані будівлі. Заможне панство...
+Яка ж ти, Україно, багата! Такої краси і величності не знайдеш більш ніде, а такого багатства не купиш за жодні гроші. Ну чого іще треба для щастя?
+Та ось по безкрайому синьому небу пливе чорна хмарка – маленька сумна хмарка, вся мовби сповнена сліз. А он там, серед золотистих ланів, багряніє бур’ян, хитаючись під подихом вітру.
+Ти бачиш, Україно, ці родючі землі? А чи бачиш сипучі піски поруч із ними?
+А он ліс, сповнений пташиної радості. А чи чуєш, Україно, гіркий плач журавля з перебитим крилом? Ряснієш ти вишуканими будівлями, а майже поруч – маленька стара халупка, бита дощем і вітром. І заможного панства, здається, багато. Та чи помічала ти, Україно, молоду жінку у лахмітті, що скитається покрай цієї розкоші?..
+Та чорна хмарка і бур’ян, сипучі піски і журавлик, маленька халупка і біднячка – це не що інше, як наша рідна мова. Ти, Україно, ряснієш багатством, твоїй красі заздрять народи, і вродою твоєю вражений світ. Але чи й справді ти така багата, якщо твоя мова, найцінніше, що в тебе є, скитається серед людей вигнанкою – бідолашною нещасною жінкою, змореною холодом і голодом?
+А мова наша й справді голодна, бо твої сини і дочки зовсім про неї не дбають. Милуються чужоземками, а рідну матір, свою українську мову, забувають.
+Тихо плаче вона небесною хмаркою, зрошуючи твої простори, Україно, роблячи їх ще прекраснішими. Тож отямся й обійми свою матір-мову!. Бо згине мова – помреш і ти, і твій народ загине.`
+      },
+      {
+        title: "Величне українське слово",
+        author: "Качинська Анастасія, 7 клас",
+        school: "Берестівський НВК «ЗОШ І-ІІ ступенів – ДНЗ»",
+        isProse: false,
+        untitled: false,
+        text: `Не раз було закуте у кайдани -
+Тяжкі кайдани грізних заборон.
+Та від колиски рідна мати
+Мене пісень вчила співати,
+Долаючи отруту перепон.
+
+Чому ж тепер, здолавши грізні мури,
+цураємося маминої мови?
+Дамоклів меч
+Загрозою тяжкою повис
+Над скарбом дорогим.
+Забули заповіт Сковороди, Франка й Шевченка?
+
+Проснись, народе український,
+Зніми полуду із очей!
+Бо мова рідна та єдина
+Порине в марево ночей.`
+      },
+      {
+        title: "О мить, не зупиняйся, поспішай!..",
+        author: "Бачинська Анастасія, учениця 9 класу",
+        school: "Полицька ЗОШ І-ІІІ ступенів",
+        isProse: false,
+        untitled: true,
+        text: `О мить, не зупиняйся, поспішай!
+Залиш лише хороші епізоди.
+Не озирайсь назад і не чекай
+Від днів похмурих доброї погоди.
+
+О мить, не зупиняйся, поспішай!
+Даруй хвилини радості і щастя.
+Піднось здобутки і не забувай:
+Не все, про що так мріялося, вдасться.
+
+О мить, не зупиняйся, поспішай!
+Завжди будь сильна, мужня й витривала.
+На посмішки лукаві не зважай:
+Приземленість твоя ще не настала.
+
+О мить, не зупиняйся, поспішай!
+Хай омина тебе гординя.
+Не озирайсь назад і не чекай,
+Лети вперед, де безконечність синя.`
+      },
+      {
+        title: "Не сполохати б раннє плесо…",
+        author: "Бачинська Анастасія, учениця 9 класу",
+        school: "Полицька ЗОШ І-ІІІ ступенів",
+        isProse: false,
+        untitled: true,
+        text: `Не сполохати б раннє плесо,
+Не злякати б тишу небесну.
+Там, вгорі, десь співа соловейко,
+А внизу – ходить осінь тихенько.
+
+Не сполохати б чимось її,
+Не розлити б печаль по землі:
+Під тополею, десь у тумані,
+Ще дрімають годиноньки ранні.
+
+Не сполохати б, не розбудити,
+А росою й туманом умитись.
+Осінь краплі дощу розсіває,
+Я в них очі сумні ховаю.
+
+Не сполохати б раннє плесо.
+Не злякати б тишу небесну.
+Там, вгорі, десь співа соловейко,
+А внизу – ходить осінь тихенько…`
+      },
+      {
+        title: "Якщо серце, наче сонях, до людей…",
+        author: "Бачинська Анастасія, учениця 9 класу",
+        school: "Полицька ЗОШ І-ІІІ ступенів",
+        isProse: false,
+        untitled: true,
+        text: `Якщо серце, наче сонях, до людей
+Горнеться,
+То від щастя увесь світ обійняти
+Хочеться.
+
+Пелюстками в кожну душу добро
+Проникає,
+І на струнах серця ніжно, так акордно
+Грає.
+
+А коли до звукоряду ще й любов
+Додати, –
+Буде серце промінь сонця пестити,
+Торкати.`
+      },
+      {
+        title: "Лист осінній стелиться додолу…",
+        author: "Дудік Надія, 11 клас",
+        school: "Рафалівська ЗОШ I-III ступенів",
+        isProse: false,
+        untitled: true,
+        text: `Лист осінній стелиться додолу,
+Тихо так, безшумно, наче пух,
+Й журавлі полинули від дому
+В даль, де й сонце зупиняє рух.
+
+Може, усього там вистачає,
+Щоб душа не нудилась пташина.
+Й сонце сяє, й квітка розцвітає,
+Та, усе ж, земля ота – чужинська.
+
+Серцем в піднебесся там не зринеш
+З радості, що просто так прийшла.
+Все чекаєш світлої хвилини,
+Щоб додому линуть в два крила.`
+      },
+      {
+        title: "О МИТЬ, НЕ ЗУПИНЯЙСЯ, ПОСПІШАЙ",
+        author: "Клімук Марія, учениця 9 класу",
+        school: "Рудківська ЗОШ І-ІІ ступенів",
+        isProse: false,
+        untitled: false,
+        text: `О мить, не зупиняйся, поспішай!
+Не дай упасти на коліна,
+Зганьбитися поміж людьми не дай,
+Допоможи розправить крила.
+
+Десь у душі ще вогник тліє.
+Ще чути тихий звук зітхання.
+Ось вийде сонце і туман розвіє,
+Але – згасає полум'я кохання.
+
+Назад нічого не повернеш,
+І на душі – як у безодні.
+Самотності на вухо шепчеш:
+«Невже всі дні такі холодні?»
+
+Нема кому теплом зігріти,
+І стежка йде уже в нікуди.
+Немає з ким погомоніти,
+Хоча й біжать повз мене люди.
+
+Тривожно серце в грудях б'ється,
+І у душі вирує буря.
+Та іноді чомусь здається:
+Не стане й спогаду від горя.
+
+Настане ніч, зірки засяють,
+Чумацький Шлях простелить путь,
+Кохані долі поєднають
+І разом по життю підуть.`
+      },
+      {
+        title: "Курличуть в небі журавлі",
+        author: "Швирид Надія, учениця 9 класу",
+        school: "Берестівський НВК «ЗОШ І-ІІ ступенів – ДНЗ»",
+        isProse: false,
+        untitled: false,
+        text: `Курличуть в небі журавлі,
+У теплий вирій відлітають.
+Радіють діточки малі,
+Що знов до школи поспішають.
+
+І пахне фарбою наш клас.
+У вікна сонце заглядає.
+І знову дзвоник кличе нас –
+Навчальний рік розпочинає.
+
+А по садах блукає осінь
+У золотім своїм плащі.
+Над головою – неба просинь
+Віщує затяжні дощі.
+
+А так ще хочеться тепла,
+Купатись у промінні сонця.
+Та рання осінь вже прийшла
+І зазирає у віконце.`
+      },
+      {
+        title: "Холодний вітер влігся спати…",
+        author: "Булботко Тетяна, учениця 5 класу",
+        school: "Великоцепцевицька ЗОШ I-III ступенів",
+        isProse: false,
+        untitled: false,
+        text: `Холодний вітер влігся спати,
+Бабуся-віхола дрімає.
+Пустун-сніжок побіг дітей вітати,
+А сонечко йому допомагає.
+
+Пороша легко розпустила крила,
+Сніжок летить, всім руку подає.
+Натомлена земля щасливо-біла –
+Її хустина сяйвом виграє.`
+      },
+      {
+        title: "Ой летіла пташина в далекі краї…",
+        author: "Булботко Тетяна, учениця 5 класу",
+        school: "Великоцепцевицька ЗОШ I-III ступенів",
+        isProse: false,
+        untitled: false,
+        text: `Ой летіла пташина в далекі краї,
+Залишала зі смутком рідні гаї.
+І душа полохливо озиралась назад:
+Чи вернусь, чи побачу цю землю ще раз?
+
+Не журися, пташино, у чужій стороні
+Злине час, пройде днина – і повернешся ти.
+Залунають в дібровах пісні голосні,
+І радітиме серце довгожданій весні.`
+      },
+      {
+        title: "А на душі – весна!",
+        author: "Шкіндер Марія, учениця 9 класу",
+        school: "Великожолудська ЗОШ І-ІІІ ступенів",
+        isProse: true,
+        untitled: false,
+        text: `Осінь. І ще так далеко до весни.
+Уже подалися журавлі у теплі краї, і під ноги золотистою доріжкою осипаються клени.
+Моя бабуся говорила:
+– Осінь – золота пора. По ній ти бачиш, чого досягла за рік.
+– Як це? – дивувалася я.
+– Доживеш до мого віку, будеш знати, – відповідала бабуся.
+«Осінь, осінь золота сліз моїх не поміча», – чи то згадалося, чи склалось у риму.
+Коли настає осінь, збирають урожай, а хлопчики і дівчатка розпочинають новий навчальний рік. Весела, дивна пора, але – не для мене. Звісно, осінь прекрасна, але я люблю весну і щиро шкодую, що до неї ще так далеко.
+– Осене, не зупиняйся, поспішай! Мені ж ще зимувати, а тоді вже – весна! – кажу осені вслід. А зима? Хитають вітри в блідній далині зірки і замітаються сліди сипучим снігом…
+– Мете хурделиця, а в хаті тепло. І пахнуть сіном та кутею новорічні свята, – скажу я, зустрівшись, зимі. – Якщо всі пори року, крім весни, стали моєю журбою, то ліпше цією журбою, зимо, будь ти! «Будь, журбо, моїм нежданим гостем», – у смутку скажу і згадаю:
+– Зима морозить наші серця і вселяє в них більше любові, – це бабусині слова, коли я з сумом чекала весну.
+Втім, я люблю, коли один одному гукають:
+– З Новим роком, з Різдвом Христовим! Щастя вам і добра!
+– І вас зі святами і всього найкращого!
+Бо то – ще від Григорія Сковороди: «Ніщо так не об’єднує родину, як спільний святвечір».
+Але поки що – осінь і ще так далеко до весни. Бо ж весна настає, коли серце, наче сонях, до людей і коли з вирію повертаються лелеки.
+Тож бережімо гілочку весни у своїх серцях – і тоді серця веснітимуть цілий рік.`
+      },
+      {
+        title: "Пам’яті Михайла Дубова",
+        author: "Качинська Ірина, учениця 9 класу",
+        school: "Великожолудська ЗОШ І-ІІІ ступенів",
+        isProse: false,
+        untitled: false,
+        text: `Не був рабом він у свого життя
+І не ходив навшпиньки білим світом.
+Він так горів, як вранішня зоря,
+Віддаючи усім нам щире світло.
+
+Гірчить печаль прив’ялим полином,
+І журавлі вже подались у вирій.
+Ім'я його я згадую з теплом.
+Чому ж над ним – холодний ранній іній?
+
+Чом долечка вражливою була?
+Чому синочки виросли без тата?
+Невже, щоб пам’ять про тебе жила
+В краю, де так сумує отча хата?
+
+Тріпоче серце в грудях, стугонить,
+Коли твою я «Вербницю» читаю.
+І як у слові вдячність всю вмістить?
+Земляче мій, тобою я пишаюсь!
+
+І не забуть нам заповідь твою,
+Що в слово перейшла твоє, поете.
+І прокладаєм стежечку свою
+Ми до твоєї світлої планети.`
+      },
+      {
+        title: "Осіння пісня",
+        author: "Хомич Оксана, учениця 11 класу",
+        school: "Красносільська ЗОШ І-ІІІ ступенів",
+        isProse: false,
+        untitled: false,
+        text: `Осіння скрипка,
+Ритми теж осінні.
+Такі тужливі звуки й голоси.
+Пожовкле листя, розпачу насіння,
+Не відізветься, навіть не проси...
+
+Осіннє небо -
+пташина летить.
+Як хмиз торішній, відгоріло літо.
+“Курли, курли”- десь угорі звучить,
+Немов на скрипці грає хтось невміло.
+
+Осінній день -
+Сонливість і утома.
+Осіння ніч — безсоння і печаль.
+Немає настрою - сидиш удома,
+Накинувши самотності печаль.`
+      },
+      {
+        title: "Чому заплакав Сергійко",
+        author: "Кисіль Юлія, учениця 7 класу",
+        school: "Берестівський НВК «ЗОШ І-ІІ ступенів – ДНЗ»",
+        isProse: true,
+        untitled: false,
+        text: `Яскравий сонячний зайчик непомітно прослизнув у шпаринку в занавісці і легенько полоскотав Сергійка за повіки.
+Ой, як же не хочеться вставати! Але час збиратися до школи, бо ж Сергійко вже не просто хлопчик, а хлопчик-школяр. Так-так, школяр, адже в цьому році вперше пішов до школи.
+Переборовши лінощі (хіба личить школяреві довго вилежуватися?), хлопчина зістрибнув з ліжка. Ще кілька хвилин – і ось він уже в дорозі.
+Кожного разу, простуючи до школи, малий першокласник обирав найкоротший шлях – ніяк не міг дочекатися, коли, нарешті, всядеться за партою і почуватиметься справжнім школярем. Але сьогодні він звернув на стежку повз старий парк. День був напрочуд погожим, і йому дуже хотілося помилуватися красою багряної осені.
+Вийшовши завчасно, він мав ще досить часу. Сонце, незважаючи на пізню осінь, заливало землю світлом і теплом. Хлопчина підставляв кирпате личко під його жагучі промені і, як міг, втішався своєю дитячою радістю. Захоплюючи в оберемок листя, він рвучко підкидав його вгору, і тоді здавалося, що з неба падає жовтогарячий дощ.
+Та враз Сергійко зупинився, напружено вслухаючись. Ні! Жодного звуку, крім тихого шурхоту листя! Невже здалося? Але здалеку, звідтіля, де буревій звалив височенного дуба (той лежав на землі, як повержений велетень), почулося невиразне клекотіння. Ладний щомиті дременути навтьоки, хлопчик почав підкрадатися до дерева і, зазирнувши за повалений стовбур, отетерів від несподіванки. Притулившись до дуба, сидів лелека. Він здавався іграшковим, якого хтось навмисне з невідомої причини тут посадив. І лише за ледь помітним порухом дзьоба можна було зрозуміти, що це все-таки жива істота.
+Чому він тут опинився? Де його зграя? Чому лишили його напризволяще саме тепер, коли вже час відлітати, і чому так поводиться, ніби приречений?
+Зовсім скоро мав розпочатися перший урок. Часу на роздуми не було. Швидким порухом відкинувши ранець з книжками, хлопчина видерся на дерево і, балансуючи, став наближатися до птаха. Вважаючи, що потрапив у небезпеку, лелека щосили замахав велетенськими крильми. Він намагався здійнятися в небо. І в цей час Сергійко побачив, що пташині ноги міцно прив'язані до сусідньої берізки. Треба було якнайшвидше дістатися до невільника, щоб своїм намаганням злетіти той ще більше собі не нашкодив. Хлопчина додав кроку, а птах з останніх сил бився об землю, метався врізнобіч і шарпав ногами, намагаючись скинути своє рабське путо і знову відчути смак волі. Зіскочивши з дерева, Сергійко опинився поруч із знесиленим птахом, який уже просто сидів, розпластавши крила, не в змозі їх більше підняти. Хотілося погладити лелеку — заспокоїти, дати зрозуміти, що перед ним не ворог, а друг.
+І в цю мить із настороженого пташиного ока викотилася велика сльоза.
+Сергійко завмер. Невже лелека, як і людина, заплакав, зрозумівши свою приреченість? Чи, може, то крапля дощу, якого, будучи дуже схвильованим, він не помітив?
+Прийшовши до тями, трусячись, як у пропасниці, хлопець став на коліна і міцно пригорнув знеможеного лелеку. Хотів хоча б так його заспокоїти. Тримав птаха – і плакав, не розуміючи, як можна отак знущатися з живої істоти.
+Похапцем змахнувши сльози, розв’язав мотузку, що аж вп’ялась у змучені пташині ноги, й обережно відступив назад, даючи зрозуміти лелеці, що він – вільний.
+Збагнувши, що небезпеки більше немає, лелека повільно змахнув крильми, а тоді враз здійнявся і, тягнучи зранені ноги, зринув у височінь.
+Сергійко дивився йому вслід. З його очей все ще текли сльози, але це вже були сльози радості. Хлопець щиро вірив, що врятований ним лелека знайде свою зграю, разом із нею полетить у теплі краї, а навесні повернеться назад.
+Обов’язково повернеться!`
+      },
+      {
+        title: "Вже подалися журавлі",
+        author: "Савонік Наталія, 7 клас",
+        school: "Собіщицька ЗОШ І-ІІІ ступенів",
+        isProse: false,
+        untitled: false,
+        text: `Вже подалися журавлі
+В чужий далекий край.
+І у безмежну далечінь
+Тепло забрали. Жаль…
+
+І сумно стало на землі:
+Затих осінній гай,
+Холодні хмари дощові
+Накрили рідний край.
+
+Та не сумуйте, друзі, ні,
+В зірковій пелені
+Ключем незримим журавлі
+Прилинуть навесні.
+
+Завжди надією живи
+І віри не втрачай.
+Люби людей, добро твори,
+Життя прекрасне — знай!`
+      }
+    ];
+
+    const listEl = document.getElementById('poemList');
+    const searchInput = document.getElementById('searchInput');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const counterEl = document.getElementById('poemCounter');
+    const appEl = document.getElementById('readerApp');
+
+    function openLightbox(src, caption) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').innerText = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('lightbox').classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+
+    function formatBodyText(work) {
+      if (work.isProse) {
+        return '<div class="prose-text">' + work.text.split('\n')
+          .filter(p => p.trim())
+          .map(p => `<p>${p.trim()}</p>`)
+          .join('') + '</div>';
+      }
+      return `<div class="poem-text">${work.text}</div>`;
+    }
+
+    function renderWorks(filter = '') {
+      const query = filter.toLowerCase().trim();
+      listEl.innerHTML = '';
+      let count = 0;
+
+      worksData.forEach((work, index) => {
+        const searchable = `${work.title} ${work.author} ${work.school} ${work.text}`.toLowerCase();
+        if (query && !searchable.includes(query)) {
+          return;
+        }
+        count++;
+
+        const item = document.createElement('div');
+        item.className = 'poem-item';
+        const imgUrl = `${IMG_BASE_URL}/${IMG_START_NUM + index}.jpg`;
+        const shortAuthor = work.author.split(',')[0];
+        const safeCaption = `Ілюстрація до твору «${work.title.replace(/'/g, "\\'")}» (${shortAuthor.replace(/'/g, "\\'")})`;
+
+        item.innerHTML = `
+          <button class="poem-header" onclick="toggleWork(this)">
+            <span class="header-left">
+              <span class="poem-title-row">
+                <span class="poem-num">${index + 1}.</span>
+                <span>${work.title}</span>
+                ${work.isProse ? `<span class="badge">Проза</span>` : ''}
+              </span>
+              <span class="author-sub">${work.author} • ${work.school}</span>
+            </span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="poem-body">
+            <div class="poem-grid">
+              <div class="poem-art" onclick="openLightbox('${imgUrl}', '${safeCaption}')">
+                <img src="${imgUrl}" alt="${work.title}" loading="lazy">
+              </div>
+              <div>
+                <div class="work-meta">
+                  ${!work.untitled ? `<div class="poem-inner-title">${work.title}</div>` : ''}
+                  <div class="work-author-full">${work.author}, ${work.school}</div>
+                </div>
+                ${formatBodyText(work)}
+                <div class="poem-actions">
+                  <button class="action-btn" onclick="copyWork(${index}, this)">📋 Копіювати твір</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      counterEl.innerText = `Творів: ${count} із ${worksData.length}`;
+      emptyMsg.style.display = count === 0 ? 'block' : 'none';
+    }
+
+    function toggleWork(btn) {
+      const currentItem = btn.parentElement;
+      const wasOpen = currentItem.classList.contains('open');
+      document.querySelectorAll('.poem-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) currentItem.classList.add('open');
+    }
+
+    function setMode(mode) {
+      if (mode === 'text') {
+        appEl.classList.add('text-only');
+        document.getElementById('btnTextOnly').classList.add('active');
+        document.getElementById('btnWithArt').classList.remove('active');
+      } else {
+        appEl.classList.remove('text-only');
+        document.getElementById('btnWithArt').classList.add('active');
+        document.getElementById('btnTextOnly').classList.remove('active');
+      }
+    }
+
+    function copyWork(idx, btn) {
+      const work = worksData[idx];
+      const header = work.untitled ? '***' : work.title;
+      const fullText = `${header}\n(${work.author}, ${work.school})\n\n${work.text}`;
+      const oldText = btn.innerText;
+
+      function showSuccess() {
+        btn.innerText = '✅ Скопійовано!';
+        setTimeout(() => { btn.innerText = oldText; }, 1800);
+      }
+
+      function fallbackCopy() {
+        const textarea = document.createElement('textarea');
+        textarea.value = fullText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showSuccess();
+        } catch (e) {
+          btn.innerText = '❌ Не вдалося';
+          setTimeout(() => { btn.innerText = oldText; }, 1800);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullText).then(showSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    searchInput.addEventListener('input', (e) => renderWorks(e.target.value));
+    renderWorks();
+  </script>
+</body>
+</html>

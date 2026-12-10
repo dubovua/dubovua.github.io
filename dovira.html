@@ -1,0 +1,4416 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Збірка «Довіра» (1998) — Михайло Дубов</title>
+  <meta name="description" content="Посмертна збірка поезій Михайла Дубова «Довіра» (Рівне: Азалія, 1998). Передмова Євгена Шморгуна, повний корпус творів у чотирьох розділах («Хай вам буде на пам’ять світло!..», «Вербниця», «Сонячний годинник», «Ластівоча карусель») з ілюстраціями та пошуком.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    :root {
+      --bg-main: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --accent: #9E8256;
+      --accent-dark: #7D643E;
+      --accent-soft: #F0E9DC;
+      --text-main: #2F2E2A;
+      --text-muted: #6E6A5F;
+      --border: #E2D9C8;
+      --highlight-bg: #FFF3D1;
+      --highlight-border: #D9A74A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .book-page-wrap {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       1. ШАПКА ЗБІРКИ
+       ========================================= */
+    .book-hero {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+    }
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: var(--accent-dark);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+    .nav-siblings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hero-main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .covers-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cover-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+    .cover-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--accent-soft);
+    }
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .cover-frame img:hover {
+      transform: scale(1.03);
+    }
+    .cover-cap {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+    .book-badge {
+      display: inline-block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .book-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .book-biblio {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .book-summary {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-download:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+    .btn-read-online {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-read-online:hover {
+      background: var(--accent-soft);
+    }
+
+    /* =========================================
+       2. ЧИТАЧ ЗБІРКИ
+       ========================================= */
+    .reader-wrap {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+
+    /* Передмова Євгена Шморгуна */
+    .foreword-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F5EFE2 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .foreword-text p {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      text-indent: 1.6em;
+      margin-bottom: 0.75em;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    .foreword-author {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      margin-top: 12px;
+      text-align: right;
+      font-weight: bold;
+      font-size: 15.5px;
+      color: var(--accent-dark);
+    }
+
+    /* Панель керування */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-card);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--accent-soft);
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Вкладки книжкових розділів */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .sec-tab {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      padding: 6px 13px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sec-tab:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .sec-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    /* Список віршів */
+    .poem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .poem-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .poem-item.open {
+      border-color: var(--accent);
+    }
+
+    .poem-header {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 16.5px;
+      color: var(--text-main);
+      transition: background 0.15s;
+    }
+
+    .poem-header:hover {
+      background: #FDFBF7;
+    }
+
+    .poem-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .poem-num {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 26px;
+    }
+
+    .badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .arrow {
+      font-size: 12px;
+      color: var(--accent);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .poem-item.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .poem-body {
+      display: none;
+      padding: 24px 28px;
+      border-top: 1px solid var(--border);
+      background: #FFFDF9;
+    }
+
+    .poem-item.open .poem-body {
+      display: block;
+    }
+
+    .poem-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .poem-grid.no-art,
+    .text-only .poem-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .text-only .poem-art {
+      display: none;
+    }
+
+    .poem-art {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      box-shadow: 0 3px 12px rgba(60, 48, 28, 0.08);
+    }
+
+    .poem-art img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .poem-art:hover img {
+      transform: scale(1.025);
+    }
+
+    .poem-inner-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+
+    .poem-epigraph {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent-soft);
+      white-space: pre-line;
+    }
+
+    .poem-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      white-space: pre-wrap;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    /* Підсвічування перших літер акровірша */
+    .acro-first {
+      transition: all 0.2s;
+    }
+
+    .show-acro .acro-first {
+      display: inline-block;
+      font-weight: bold;
+      color: var(--accent-dark);
+      background: var(--highlight-bg);
+      border: 1px solid var(--highlight-border);
+      border-radius: 4px;
+      padding: 0 5px;
+      margin-right: 2px;
+    }
+
+    /* Блок відгадки */
+    .answer-box {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--highlight-bg);
+      border-left: 3px solid var(--highlight-border);
+      border-radius: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .answer-box.visible {
+      display: block;
+    }
+
+    .poem-footnote {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--accent-soft);
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .poem-actions {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .action-btn.hint-btn {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: none;
+    }
+
+    /* Лайтбокс перегляду ілюстрації у повний розмір */
+    .art-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(24, 21, 16, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .art-lightbox.active {
+      display: flex;
+    }
+    .art-lightbox-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .art-lightbox-box img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      background: var(--bg-card);
+    }
+    .art-lightbox-caption {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: #FAF7F0;
+      text-align: center;
+    }
+    .art-lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .art-lightbox-close:hover {
+      background: var(--accent);
+    }
+
+    @media (max-width: 920px) {
+      .poem-grid {
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .book-page-wrap { gap: 14px; padding: 0 12px; margin-top: 16px; }
+      .book-hero { padding: 16px 14px; }
+      .hero-main { grid-template-columns: 1fr; gap: 16px; }
+      .covers-pair { max-width: 340px; margin: 0 auto; width: 100%; }
+      .book-heading { font-size: 24px; }
+      .book-summary { font-size: 14px; }
+      .btn-download, .btn-read-online { width: 100%; justify-content: center; }
+      .nav-siblings { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .reader-wrap { padding: 14px; }
+      .poem-grid { grid-template-columns: 1fr; }
+      .poem-art { max-width: 100%; }
+      .poem-body { padding: 16px; }
+      .foreword-text p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="book-page-wrap">
+
+      <!-- 1. ШАПКА ЗБІРКИ -->
+      <section class="book-hero">
+        <div class="hero-nav">
+          <a class="nav-pill" href="index.html">← На головну</a>
+          <div class="nav-siblings">
+            <a class="nav-pill" href="verbytsya.html">Вербниця</a>
+            <a class="nav-pill" href="sonyachnyy-hodynnyk.html">Сонячний годинник</a>
+            <span class="nav-pill active">Довіра</span>
+            <a class="nav-pill" href="svitankove-suholossya.html">Світанкове суголосся</a>
+            <a class="nav-pill" href="neopublikovane.html">З неопублікованого</a>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <div class="covers-pair">
+            <div class="cover-item">
+              <div class="cover-frame">
+                <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/dovira-orig.jpg" alt="Оригінальна обкладинка збірки Довіра (1998)" onclick="openLightbox(this.src, 'Збірка «Довіра» — оригінальне видання (1998)')">
+              </div>
+              <div class="cover-cap">Оригінальне видання (1998)</div>
+            </div>
+            <div class="cover-item">
+              <div class="cover-frame">
+                <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/dovira.jpg" alt="Художня обкладинка збірки Довіра" onclick="openLightbox(this.src, 'Збірка «Довіра» — художня ілюстрація порталу')">
+              </div>
+              <div class="cover-cap">Ілюстрація порталу</div>
+            </div>
+          </div>
+
+          <div>
+            <span class="book-badge">1998 • Посмертне видання</span>
+            <h1 class="book-heading">«Довіра»</h1>
+            <div class="book-biblio">
+              <strong>Бібліографічний опис:</strong> Дубов М. А. Довіра: Поезії / Упоряд. Галина Дубова; Передм. Євгена Шморгуна. — Рівне: «Азалія», 1998. — 116 с.
+            </div>
+            <p class="book-summary">
+              Найповніша підсумкова збірка поетичної спадщини Михайла Дубова, дбайливо зібрана й упорядкована вдовою поета Галиною Дубовою. Видання охоплює чотири розділи: «Хай вам буде на пам’ять світло!..», «Вербниця», «Сонячний годинник» та «Ластівоча карусель».
+            </p>
+            <div class="hero-actions">
+              <a class="btn-download" href="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/pdf/%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%20%D0%94%D1%83%D0%B1%D0%BE%D0%B2%20-%20%D0%94%D0%BE%D0%B2%D1%96%D1%80%D0%B0%20(1998).pdf" target="_blank" rel="noopener noreferrer">📥 Завантажити збірку (PDF)</a>
+              <a class="btn-read-online" href="lyryka.html">📖 Усі збірки читальної зали</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ЧИТАЧ ЗБІРКИ -->
+      <section class="reader-wrap" id="readerApp">
+
+        <!-- Передмова Євгена Шморгуна -->
+        <div class="foreword-card">
+          <div class="foreword-text">
+            <p>Випало так, що вся творчість поета Михайла Дубова проходила на моїх очах — від перших віршів, які я рекомендував до друку в місцевій газеті, до останніх (на жаль, уже останніх!) творів. Людина йшла в Літературу чесно і талановито. Був вимогливим, дуже вимогливим до слова, ставився до нього зі священним трепетом, мав чітку громадянську позицію, не терпів фальші, кон’юнктури. І був тихим, скромним, абсолютно «непробивним». Оті добірки, що з’являлися в республіканській періодиці, — це все турбота друзів, які любили Михайла і поважали його талант.</p>
+            <p>Михайло Андрійович Дубов народився в селі Красносілля Володимирецького району на Рівненщині 23 листопада 1958 року. Навчався в школі, працював у колгоспі, згодом закінчив Рівненський педінститут, викладав українську мову та літературу в Біленській середній, а ще згодом — у Зеленівській восьмирічній школах на Поліссі. Помер 27 січня 1991 року.</p>
+            <p>Збірка поезій «Вербниця» у видавництві «Молодь», дитяча книжечка «Сонячний годинник», незавершений рукопис удома — такий його ужинок. Більше не встиг — чорнобильська коса підкосила його якраз на злеті.</p>
+            <p>Він був палким пропагандистом рідного слова, Вчителем з великої літери. І жадібно навчався сам — не пропускав жодного засідання обласного літературного об’єднання, зі свого далекого поліського села дістаючись до Рівного з кількома пересадками, нерідко й літаком «кукурудзяником». Недовгий час сам очолював обласне літоб’єднання, перейшовши в Рівне на журналістську роботу.</p>
+            <p>Рівненська письменницька організація вже посмертно прийняла Михайла Дубова до Спілки письменників.</p>
+          </div>
+          <div class="foreword-author">Євген ШМОРГУН</div>
+        </div>
+
+        <!-- Панель пошуку та перемикання режиму -->
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Пошук за назвою або рядком із твору...">
+          </div>
+          <div class="toolbar-right">
+            <span class="counter" id="poemCounter"></span>
+            <div class="mode-switch">
+              <button class="mode-btn active" id="btnWithArt" onclick="setMode('art')">🖼 З ілюстраціями</button>
+              <button class="mode-btn" id="btnTextOnly" onclick="setMode('text')">📄 Тільки текст</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вкладки 4 розділів збірки «Довіра» -->
+        <div class="section-tabs" id="sectionTabs">
+          <button class="sec-tab active" id="tabAll" onclick="setChapter('ALL', this)">Уся збірка</button>
+          <button class="sec-tab" id="tabCh1" onclick="setChapter('Хай вам буде на пам’ять світло!..', this)">✨ Хай вам буде на пам’ять світло!..</button>
+          <button class="sec-tab" id="tabCh2" onclick="setChapter('Вербниця', this)">🌿 Вербниця</button>
+          <button class="sec-tab" id="tabCh3" onclick="setChapter('Сонячний годинник', this)">☀️ Сонячний годинник</button>
+          <button class="sec-tab" id="tabCh4" onclick="setChapter('Ластівоча карусель', this)">🕊 Ластівоча карусель</button>
+        </div>
+
+        <div class="poem-list" id="poemList"></div>
+        <div class="empty-msg" id="emptyMsg">За вашим запитом творів не знайдено.</div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Лайтбокс для перегляду ілюстрацій -->
+  <div class="art-lightbox" id="artLightbox" onclick="closeLightbox(event)">
+    <button class="art-lightbox-close" onclick="closeLightbox(event)" aria-label="Закрити">✕</button>
+    <div class="art-lightbox-box">
+      <img id="lightboxImg" src="" alt="">
+      <div class="art-lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    const REPO_BASE = "https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main";
+
+    // =========================================================================
+    // РОЗДІЛ 1: «ХАЙ ВАМ БУДЕ НА ПАМ’ЯТЬ СВІТЛО!..» (с. 4–43; 51 твір)
+    // =========================================================================
+    const doviraPart1 = [
+      {
+        title: "ДОВІРА",
+        badge: "Довіра",
+        untitled: false,
+        text: `З'явилась на світ,
+неначе повік
+по ньому іти.
+Щасливих годин
+в безумстві такім
+втрачаємо лік...
+Подумаймо все ж:
+ну як від димів
+давких вберегти
+Довіру весни, довіру небес, довіру землі?
+
+Витаємо ми
+в лихій крутизні
+змагнічених бур,
+Здається, ось-ось
+покличуть і нас
+зірок голоси...
+На дотик впізнай,
+на смак не забудь,
+І ну хто б ти не був,
+Довіру води, довіру сльози, довіру роси.
+
+Хай щедриться хліб
+хай вищає ліс,
+хай глибша ріка,
+Щоб їх таїну
+підступний лейкоз
+живцем не підтяв...
+Пребуде лише
+в відкритих серцях,
+очах і руках
+Довіра стебла, довіра крила, довіра життя.`
+      },
+      {
+        title: "Літа мої – наче перекидний календар...",
+        untitled: true,
+        text: `Літа мої –
+наче перекидний календар...
+Літа мої –
+шелестливі листочки,
+помережані двоколірно
+звичайною життєвою грамотою...
+Стрепенувся листок –
+і полинув ще один день
+за незворотню межу,
+упавши ницьма
+у густі травостої
+минувшини.
+По-різному
+відлітають вони за обрій:
+то загубленою пір'їною
+мимолітного птаха,
+то дочасною сніжинкою
+на завмираючому піднебессі,
+то сльозиною-пелюсткою
+обцілованої вітром жоржини,
+а то крихким попілцем,
+згорівши дотла
+на запівнічній ватрі...
+Але проминаючи зір,
+встигають відбитися
+у відкритих зіницях
+частіше чорною пір'їною
+і лише подекуди
+спалахують
+червоною пелюсткою,
+так нерівномірно
+поділивши моє життя
+між двома
+непорочними барвами...`
+      },
+      {
+        title: "ЗОЗУЛЯ",
+        untitled: false,
+        text: `Спиняю поспішливо кроки,
+Дивуючись дивині:
+Крізь вицвілий цвинтарний спокій
+Зозуля кує на сосні.
+
+Незвичне тремтливе гадання
+Пронизує тишину...
+Хрестам – чорним знакам питання –
+Іронію цю не збагнуть.
+
+А птиця, примруживши вічі,
+(Справжнісінький херувим!)
+Уже дораховує вічність
+Живим.`
+      },
+      {
+        title: "СТАРА ХАТА",
+        untitled: false,
+        epigraph: "...кожна кроквочка, кожна лата не жаліла для нас тепла. В. Симоненко",
+        text: `Хато моя, хатино, 
+            садова наречена,
+Який ще донині весною
+            стеле вишневу фату...
+Як же тобі жилося,
+            прихистку мій свячений?..
+Я повернувся, тільки б
+            пломінь твій не потух.
+Очі твої прозорі –
+            непередивлені вікна –
+Сонце щорань стрічають
+            наперекір літам...
+Мабуть, тому приймати
+            всякі обнови звикла
+Мила душа селянська,
+            зболена і проста.
+Пам'яттю не спеклося
+            роду одвічне лоно,
+Хатній вогонь не вичах,
+            світить і гріє нас.
+Мудро життя поділилось:
+            солодко і солоно...
+Той лише жив, хто зрівна
+            випив узвар до дна.
+Хата, немов людина,
+            має свій вдих і видих,
+А ще коли ці котеджі
+            здавлюють із боків...
+Вийди – і посміхнися
+            віконницями в овиди,
+Щоби твій голос пізнали
+            нащадки усіх віків.`
+      },
+      {
+        title: "БЕЗІМЕННІ МОГИЛИ 1947-ГО",
+        untitled: false,
+        text: `Могили, могили довкола,
+їх вірна сторожа – хрести...
+О, як вони землю скололи
+Тієї зими і весни.
+
+Могили, могили, могили –
+Барвінкова гавань села,
+Де стільки човнів чорнокрилих
+Стрімка круговерть узяла.
+
+Скипілося горе на камінь,
+Лягло рушником на хрести.
+Живим не руками – серцями
+Довічно покуту нести.
+
+Безсмертників огнище біле
+Не гасне в холодній імлі...
+Горбочки, могилки, могили –
+Криваві нариви землі.`
+      },
+      {
+        title: "Чужа хатина. Є вікно до саду...",
+        untitled: true,
+        text: `Чужа хатина. Є вікно до саду,
+Там травки латка. Здичавілий без.
+Але чомусь мою гірку досаду
+Не розжену, мов хмару із небес.
+
+Мала оселя. Тиха і затишна.
+Здавалося, живи – й радій душа...
+Та тільки, наче чорний камінь, тисне:
+Нелюба, бо усе-таки – чужа.`
+      },
+      {
+        title: "9 БЕРЕЗНЯ",
+        untitled: false,
+        text: `Очима сумними і чесними,
+Якими живу і люблю,
+Звертаюся ранніми веснами,
+Тарасе, до твого жалю.
+Мені не дає він розслабитись
+Чи впасти на стежці слизькій,
+Листком неприкаяним плавати
+У плесі криниці, ріки.
+А як забуватиму зопалу,
+Що світ – не суцілля весіль,
+Заб'ється тривогою-попелом
+Тарасів невистиглий біль.
+Його я на спокій не виміняв,
+Не з кожним його розділю...
+Тому високосним цим іменем
+Живу і люблю.`
+      },
+      {
+        title: "СТЕЖКА",
+        untitled: false,
+        text: `Стежечка, стежина, стеженя
+Бігла манівцями безтурботно,
+Доганяла обрій, наче котик,
+Бавилася з сонечком щодня.
+Полоскалась весело в ставу,
+Навперейми з хвилями гасала,
+За весь день, натомлена, згасала,
+Падаючи навзнак у траву.
+Засвітився людям новий день...
+Стежка до землиці пригорнулась,
+Коли якось раптом озирнулась,
+А по ній Шевченко сам іде!`
+      },
+      {
+        title: "ШЕВЧЕНКОВЕ. МОГИЛА МАТЕРІ",
+        untitled: false,
+        text: `Так тужно зітха в узголов'ї калина
+І ягоди ронить на мармур лапатий,
+Де вицвілим болем, що "... тут Катерина
+Якимівна... сина... великого ... мати..."
+І більше нічого нема і не треба,
+Хіба що суттєвіше можна додати?..
+Тут просто довічно зорітимуть в небо
+Сумними крилами застиглі дві дати.
+Земля оживатиме знов журавлями,
+І осінь спахне неповтореним дивом...
+Дорога до матері, стежка до мами
+Полишиться завше неісходима.
+Ніколи не згасне осонцений геній
+Кріпацької долі, кріпацького сина.
+Лиш мати в святій простоті незбагненній
+Єдина.`
+      },
+      {
+        title: "БАЛАДА ПРО СЛОВО",
+        untitled: false,
+        text: `Як це Слово бринить на вітрі,
+Мов росиночка на травині!..
+Наміряюсь його зігріти,
+А воно залоскоче пальці
+І повисне намистом березі,
+Що якраз оце на виданні.
+У кого таке удалося?..
+І не сіяли, а вродилось.
+Може, впало з пашницею в землю,
+Бо чого ж то вусатому житу
+Щось нашіптувать привселюдно
+Ще й бджолину до гурту гукать?..
+Що за трясця? Уже на сонях
+Примостилось підстрибом-верхи,
+А звідтіль солов'я передражнить...
+То діставши щокату грушу,
+Довго хрумає, висмаковує
+І раз по раз зорить в небеса.
+Де я тільки його не бачу?
+То сльозою бринить на віях,
+То з розгону шубовсьне у серце,
+То дитя вередливе бавить...
+Стрепенувшись од прохолоди,
+Ось і сонце виходить рум'яне...
+А мені розвидняється Слово!..`
+      },
+      {
+        title: "МОВА",
+        untitled: false,
+        epigraph: "За даними останнього перепису майже п’ять мільйонів українців відреклися від рідної мови...",
+        text: `Зганьблена, промерзла, нездорова, –
+Серце незагоєне щемить...
+Вустонька кусаючи до крові,
+Мова наша схлипує щомить.
+
+Стоячи самотньо на обніжку,
+Краєм хустки сльози утира.
+Як же, браття, ви живете низько,
+Коли мова роду помира!..
+
+Гнана, мов жебрачка, із оселей,-
+Сива, а така ще молода! –
+Де болонка рявкала з постелі,
+Де бісивсь на ґанку вовкодав...
+
+Ні до кого прихилитись в стужу,
+Словом ластівочитись в устах, –
+Гляньте один одному у душу:
+Чи, бува, вона в вас не пуста.
+
+Чи лихі зальотні вітровії
+Не зсушили зовсім джерельця,
+Що отак гидливо, як повію,
+Пхаєте у плечі без кінця.
+
+Мово, мово, страднице-покоро,
+Випростайся і прошкуй на шлях…
+Не зогріли тебе степ і море,
+Йди – ще ж рідна є в тебе земля.
+
+…Стала біля крайньої хатини,
+Вся прозоро-чиста, мов із скла.
+Хоч би старець стрів, а чи дитина –
+Тільки засув скреготнув противно.
+Ні! – Пішла, ридаючи. Пішла…`
+      },
+      {
+        title: "УЧИТЕЛЯМ 30-Х (І 90-х)",
+        untitled: false,
+        epigraph: "На словесників-україністів найперше серед освітянської інтелігенції накинулися сталінські шуліки у чорні 30-ті…",
+        text: `Вся Україна цвинтарями повна!..
+Комусь дійшло ще з хижих держиморд,
+Як у народу не струїти мови,
+Не омертвити голодом народ.
+
+Коли в народу слова не струїти
+І думу не впускати на поріг…
+Шугали вітром чорні єзуїти
+По тих, хто слово ріднеє беріг
+
+У юних душах, хай і кволих-кволих,
+Та слава Богу: цвіт ще не зачах…
+А дітлахи тулилися до школи,
+Де сивий вчитель ( молодий в літах!)
+
+Добриднем зустрічав їх на обніжку,
+Худющих чорнобривчиків своїх,
+А потім разом відкривали книжку,
+Викрешуючи іскри букви ї.
+
+Прийшли… Коли світанок срібнолиций
+Будили від безсоння солов’ї,
+І у вікні гасили ниці гицлі
+І каганець, і скіпку букви і.
+
+І в тім вікні, і в іншому, і в другім, –
+І думала: віднині вже – пітьма,
+Що аж тепер півкраю, півокруги –
+Родина наша, тільки що «німа»…
+
+Подумаймо: для чого ми і хто ми!..
+Очистьмось перед Словом на віки,
+Тоді світімо вогники, братове,
+Що не загасли в хвищі Соловків.`
+      },
+      {
+        title: "СИНОВІ",
+        untitled: false,
+        text: `Переступи, мій сину, цю межу,
+Напруживши всю міць свойого кроку.
+Не жди благально, що допоможу
+Пройти жаливу й колючву високу.
+
+Переступи… Тепер вважай, що зміг
+В собі хитку непевність побороти.
+Віднині крок цей, начебто розбіг
+До першого в твоїм житті польоту.`
+      },
+      {
+        title: "ВТРУЧАННЯ",
+        untitled: false,
+        epigraph: "…ставай на коліна, шибенику! (покара дитині)",
+        text: `Блищать перед татом
+            сполохані вічка,
+У горлі клубочок давкий…
+За що ж тебе, милий
+            малий чоловічку,
+Очікує вирок такий?..
+
+Мабуть, було добре
+            під хмари витати,
+Це майже навсправжки у грі…
+Та тільки на цей раз
+            не слухайся тата,
+Який би не скоїв ти гріх.
+
+Сльозою чи словом
+            спокутуй провину
+Покірно, без фальші й погорд…
+Навчишся стояти
+            тепер на колінах,
+То станеш, як будеш народ!..`
+      },
+      {
+        title: "ТІНІ",
+        untitled: false,
+        text: `Все тіні, і тіні, і тіні,
+Вертляві, безликі, потворні…
+Бо кожне найменше створіння
+Зринає то світлим, то чорним.
+
+Ще жодне слівце не зронилось
+Без цеї облудної масті.
+Вона, тут як тут, уродилась –
+Чи в горі людина, чи в щасті.
+
+Як зорі голуболиці
+В останнім доземнім падінні,
+Світітеся, люди. Світіться,
+Щоби – без єдиної тіні.`
+      },
+      {
+        title: "Зовіть мене, гуси...",
+        untitled: true,
+        text: `Зовіть мене, гуси…
+           Зовіть мене, гуси,
+Мовчанням, ячанням квилінням.
+Я вийду до поля,
+            за вами здіймуся
+З одним вожаковим велінням.
+
+Заждіть мене, гуси…
+            Заждіть мене, гуси…
+Та лише спиною судома…
+Вертайтесь. Вернітесь.
+            Я тут зостаюся,–
+Хто ж вас дочекається вдома?..`
+      },
+      {
+        title: "Така коротка ніч...",
+        untitled: true,
+        text: `Така коротка ніч,
+немов огризок олівчика,
+яким уже
+нічого не намалювати…
+Але ще можна
+роздмухати
+згасаючий присок зір
+і запалити
+тоненький
+бенгальський вогник,
+що спалахне,
+обпікаючи пальці,
+проте
+залишить над світом
+хоч декілька іскринок
+у фіолетовім мороці…`
+      },
+      {
+        title: "Два годинники – суперники одвічні...",
+        untitled: true,
+        text: `Два годинники –
+суперники одвічні –
+примостившись поважно
+в порожній кімнаті,
+лунко вицокують
+дрібними коліщатками,
+наче пересварюються,
+котрий з них
+правильніше намотує
+клубочок часу
+і зовсім не підозрюють,
+що вони лише
+спотворені гібриди
+єдино правдивого
+і непідкупного часоміра –
+Сонця…`
+      },
+      {
+        title: "Солона кров, сльоза така ж, солоний піт...",
+        untitled: true,
+        text: `Солона кров,
+            сльоза така ж,
+                        солоний піт.
+Солодкий чар, вуста…
+            Вуста!.. Солодкі ночі…
+Чому ж це ми
+            усе життя
+                        закляті пить
+Ковтки ропи, навперемін –
+            медку ковточки?`
+      },
+      {
+        title: "Не сполохати б раннє плесо...",
+        untitled: true,
+        text: `Не сполохати б раннє плесо
+Яворовим дзвінким веслом…
+Вже туманів туге перевесло
+Розвивається за селом.
+
+Вже останнім тужливим соло
+Подавився сердега-сич,
+На вершечку сосни росою
+Птахи змочують голоси.
+
+Тиша повна, неначе диня,
+Що аж капа мені до ніг…
+Я уперше побачив нині
+Тишу в небі, а небо – в ній.`
+      },
+      {
+        title: "Стояв біля колодязя сільського...",
+        untitled: true,
+        text: `Стояв
+біля колодязя сільського
+малим ще…
+Заглядав через цямрину
+на вічечко небес
+у глибочині,
+зі скрипом «журавлевим»
+сам журився: 
+– Надовго людям
+вистачить води?
+
+Стою
+біля криниці дзвонкової –
+живої мови
+рідного народу –
+(в яку чийсь чобіт
+каламуть ізсунув!)
+і п’ю – й не можу
+втамувати спрагу:
+– Чи будуть внуки
+Джерелянку пить?`
+      },
+      {
+        title: "– Любиш весну? Дочекаєшся, прийде...",
+        untitled: true,
+        text: `– Любиш весну?
+Дочекаєшся, прийде
+Щедрим сонцем, солов’ями,
+морем квітів
+Якщо серце, наче сонях, до людей, –
+Жди, оселя твоя друзями засвітить.
+
+Ось і син, неначе пагін, вироста,
+І душі лише сміятися й радіти.
+Напишу в своє дитинство я листа,
+Хай йому і не судилось долетіти…`
+      },
+      {
+        title: "ПАМ’ЯТЬ",
+        untitled: false,
+        text: `Передзим’я… Блакить попрощалася вже
+з журавлями, –
+То пам’ять.
+В підмурівок оселі вмостився останній
+ось камінь,–
+То пам’ять.
+Тягне син рученята благально і певно
+до мами,–
+То пам’ять.
+Зацвітають сади, що плекались твоїми
+руками,–
+То пам’ять.
+На граніті голосить вогонь за вдову,
+за сестру і за маму,–
+Споконвічна-довічна то пам’ять.`
+      },
+      {
+        title: "ВІРШ ІЗ ПРЕФІКСАМИ",
+        untitled: false,
+        text: `Перегріте серце моє, перебите,
+Перемите спрагою і дощем…
+Перевтома сочиться…
+Перебігти б
+Бродом, перелазами, через щем.
+
+Перельотом стомлений, переходом
+Через літо, осінь – на зиму…
+Як же тобі твориться, природо,
+В перемоногамному диму?..
+
+Перемовлюсь словом з перехожим,
+Перевтілюсь в ластівку чи день.
+Ми такі з тобою, друже, схожі
+В тьмі перефразованих ідей.
+
+Нам переобридло…
+Перестань-бо,
+Часе, хоч на мить перепочинь,
+Кинь співати лживі дифірамби
+Тим, кого лякає власна тінь.
+
+Перемогам нашим не зотліти,
+Переправим в радощі біду.
+Тільки не писалися б каліками
+Батьківські світлиці наших душ.`
+      },
+      {
+        title: "ДОЛЯ",
+        untitled: false,
+        epigraph: "Арсенові Левковичу",
+        text: `Запливаю в холодний сум
+Тихоплинним німим прибоєм.
+Я не вірю в порожню красу,
+Я не вірю в порожню долю.
+
+Хай зав’язну в пустельну журбу,
+Заметуть мене сніг і бурі.
+Я не відаю слова «був»,
+Як мене ще нема, то буду.
+
+Хай надія – сліпий каганець –
+Мене з мороку ледве кличе, -
+Не заскиглю, що це кінець,
+Ні, вогонь мій іще не вичах.
+
+Я у свого життя не раб,
+Не ходжу я навшпиньки світом,
+А якщо і згорю, мов зоря,
+Хай вам буде на пам’ять світло!...`
+      },
+      {
+        title: "Так мені запраглося тепла...",
+        untitled: true,
+        text: `Так мені запраглося тепла,
+Жду його в простудженій оселі.
+Кров крижинна жилами втекла,
+Холод, сум, як у монашій келії.
+
+Тіло лихоманить до кісток,
+Судорож із серцем заграває.
+У живій руці живий листок
+Спогадом недавнім обвіває.
+
+Темно, я погладжую рядки
+Рівно позасіяні, мов квіти.
+Де ви, незабутні друзяки,
+Як мені без вас та й відігрітись.
+
+Не спиняю часу течію,
+В сиву далеч заглядаю просто.
+Сумно, та дверей не причиню,
+Будь, журбо, моїм нежданим гостем.`
+      },
+      {
+        title: "Як це буває на світі...",
+        untitled: true,
+        text: `Як це буває на світі:
+і хата – як хата,
+і люди – як люди!..
+Самотня
+сивочола пара
+стоїть
+під полуденним сонцем
+свойого віку.
+Вже третє
+лелече подружжя
+справляє весілля
+у старому гнізді
+на вершечку осокора,
+що на обійсті.
+А дядькові Якиму
+і тітці Василині
+так і не йнялося
+рихтувати колисочку
+під сосновим сволоком
+у прихистку оселі.
+А кажуть:
+лелеки
+щастя приносять…`
+      },
+      {
+        title: "БАНЯК",
+        untitled: false,
+        text: `Зчорнів, немов сухотний чоловік,
+Полущився, поменшав, продимився.
+У кіптяві і сажі цілий вік
+На черені розпеченому звівся.
+
+Тепер поміж модерної братви –
+Полив’яних, уквітчаних, вухатих –
+Неловко і підняти голови,
+Не те, щоб господині в руки пхатись.
+
+Та все ж не часто, тільки в празники,
+Чи то як мамі хворощі відступлять,
+Закашля під димовищем давким
+І рогачі по-дружньому підстукнуть,
+
+Підхоплять попід боки «чугуна»,
+А той здригнеться, вдарившись об камінь,
+Тоді вже сміливіше, аж до дна,
+Забулькає борщем чи галушками…
+
+Вечеряєм… Просмажений наліт
+Не набивав ніколи нам оскоми.
+Лише не вигоряє стільки літ
+Фабричний шрам на ньому: 47-й…`
+      },
+      {
+        title: "ЯСИР* (диптих)",
+        untitled: false,
+        footnote: "*Ясир – бранці, захоплені татарами-работорговцями на продаж.",
+        text: `І
+Вже липневе надвечір’я 
+Роси сіяло під ноги;
+Викресавши зорі, в небі
+Блідолиций вирина…
+Раптом тучею лихою
+Із татарської дороги
+Пала жахко на оселі
+Вузькоока сарана.
+
+Ой, зміючились аркани,
+А не шаблі криволезі
+(З перестояних косовищ
+Не вернулася ще рать!),
+Тяжко впали і не встали
+Матері й діди старезні
+Лиш ридання полонянок,
+Наче дзвони по дворах.
+
+Що воно, оте ридання
+Білих чайок непорочних
+Для проклятих бусурменів –
+Гнилозубих кістяків?..
+А вони, як найнялися,
+Реготали поторочі,
+Аж за північ очманіли
+Димовищем кізяків.
+
+На світанку спохватились,
+Мовби хлюпнув хто окропу…
+Бранок гнали до потічка,
+Рвали сукні на шматки,
+Щоб слов’янське чисте тіло
+Розпашілося до крові,
+Щоб окремо розпродати
+Губи, перса, і литки…
+
+Що ти думала в той ранок,
+Моя посестро далека?..
+Як на торзі тебе вип’ють
+Хижі погляди-сичі?..
+Де твоя зів’яне доля?..
+По яких чужинських Мекках?..
+Нас ще й нині крізь століття,
+Рвуть на друзки ті плачі…
+
+ІІ
+Була історія… Мов птиця, 
+Не поверта в свій райський ліс…
+Дівчат показують в столицях,
+Щоб вибрати сьогодні «міс».
+
+Простіше кажучи – красуню,
+Щоб і поставою, й лицем…
+Уже дівчатонька позують:
+І що в них – те, і що – оце.
+
+То віддаляючись, то зблизька,
+Щоб вигін тіл – в музичний такт,
+Щоб осліпила хтивим блиском
+Всіх шоколадна нагота.
+
+Грайливі грації на сцені
+(Ні, це не торг із давнини!)
+Легкі усмішки манекенні
+Розпродують за півціни.
+
+Цивілізацією гнані
+Рабині власної краси…
+Їх не тягнули на аркані,
+Але вони чомусь – в ясир.`
+      },
+      {
+        title: "Ой летіла пташина...",
+        untitled: true,
+        text: `Ой летіла пташина
+У далекі краї.
+Під крилом – Україна
+І журба на крилі.
+
+Дні і ночі минули,
+І з’явилась земля,
+Звідки в очі війнули
+Чужина і зима.`
+      },
+      {
+        title: "Ще так мій сад не цвів ніколи...",
+        untitled: true,
+        text: `Ще так мій сад
+не цвів ніколи,
+Ще так ніколи не тяжів!...
+Близькі й далекі виднокола
+П’янка наповнила свіжінь.
+
+Вже кожна бджілка наносила
+Медів цілющих до осель.
+Вдихнеш – і дихати не сила:
+Заплющиш очі – плине все.
+
+Мовляв, живи – і не печалься…
+Прилігши в трави за вікном,
+Спивай терпке оте причастя,
+Поки не стало полином.`
+      },
+      {
+        title: "ОСІНЬ",
+        untitled: false,
+        text: `Дими над полями,
+густі важкокрилі дими
+Влягаються плавно,
+немов у тривалій облозі…
+І тільки безхмар’я
+і ще голубінь вишини
+Підкреслюють чітко:
+це не лихоліття, а осінь.
+Дими над полями,
+густі важкокрилі дими
+Міражно будують
+химерні якісь візерунки…
+Вдивляйся в цей спокій,
+але і почути зумій,
+Як трепетно дзвонять
+легкі павутиночки-струнки,
+Дими над полями,
+густі важкокрилі дими,
+І сонце застигло,
+неначе на вічній іконі.
+Це так недалеко
+торкнутися знову зими,
+Лиш літа отого,
+лиш літа такого – ніколи.
+Дими над полями,
+густі важкокрилі дими,
+Якими пропахла
+остання жива бадилина…
+У синім сплетінні
+ніяк не збагнути, де ми?..
+І де вони – хата,
+земля, небеса, Україна?..
+Дими над полями,
+останні осінні дими…`
+      },
+      {
+        title: "Моя чуприна зоряними ночами...",
+        untitled: true,
+        text: `Моя чуприна зоряними ночами
+Ще ллється в русло милої коси…
+Ні павутинки сивої порочності
+Мої літа мені не принесли.`
+      },
+      {
+        title: "КИСЛОТНИЙ ДОЩ",
+        untitled: false,
+        epigraph: "Дощику, дощику, припусти… (Дитяча приповідка)",
+        text: `Не припускай, лихий перевертню,
+Не припускай, не припускай…
+В твоїм оманливому леготі
+І нива корчиться, й ріка.
+
+Не капай, виродку, навприсядки,
+Не гомони, не гомони,
+Хоч жайворят одних-однісіньких
+Ти обмини, ти обмини.
+
+Не лізь нахабно цілуватися
+Ні до трави, ні до бджоли,
+Тобі довіку б родичатися,–
+Хто сотворив тебе з золи.
+
+…Осліп учора юний соняшник,
+Сьогодні ластівка злягла…
+Упав малий хлоп’як навколішки
+Й прикрив люстерко джерела…`
+      },
+      {
+        title: "Лютий лащився теплінно...",
+        untitled: true,
+        text: `Лютий лащився теплінно,
+Квітень пальці приморозив,
+Полетіли всі закони
+У природі шкереберть…
+Клекотали сиві бусли,
+Заклинали в неба грози,
+Бо голодними очима
+Загляда у гнізда смерть.
+Що то за лихая трясця
+Землю кволу обліпила?
+Упадімо, люди, ницьма,
+Хоч розхукаймо мороз,
+Порятуймо, чим зумієм,
+Бо дивитися не сила:
+Плаче чорними сльозами
+Первоцвіток-абрикос`
+      },
+      {
+        title: "Як мій ліс древньочолий порідшав...",
+        untitled: true,
+        text: `Як мій ліс древньочолий порідшав,
+Переживши віки і віки!..
+Так поетами співаний в віршах,
+На чернетки їм зріс і книжки.
+
+Мо’, погонний метраж не гонили б
+Сліпоглухонімої краси,
+Лиш відчули б, що аркушик білий
+Десь з-під серця беріз чи осик.`
+      },
+      {
+        title: "ЖИВИЦЯ",
+        untitled: false,
+        text: `Це все, що залишилось від сосни –
+Останній запах, спалах чи осколок…
+Це все…Більш не повториться ніколи
+Живична терпкість злитком осяйним.
+
+Це все… А ви казали, що дарма,
+Переживе це дерево ще роки…
+Такі ми з вами, бачите, пророки,
+Коли сосни раптово так нема.
+
+Ну, звісно, що є інші, є живі,
+Не менше неповторністю примітні.
+Та в тім і річ, що березні чи квітні
+Не в силі воскресить оцю повік.
+
+Живиця, мов запечена сльоза,
+Хто знає, мо’, на присмак засолона…
+Така духмяність бризнула озонна,
+Коли вогонь цю грудочку лизав.
+
+Сентиментальність зболених очей?
+Мабуть… Напевно…Начебто…Можливо…
+Хай догорить цей згусток-сльозовилив,
+Бо він востаннє світить. І пече…`
+      },
+      {
+        title: "ЦВІТ",
+        untitled: false,
+        text: `Цвіте картопля, висвячена червнем,
+Цвіте, зайнявшись тихо, як від свічки.
+І пригасають всі сусіди чемно
+У відблиску непоказної квітки.
+
+Цвіте картопля. Цей молочний накип
+Аж піниться у вареві зеленім…
+Я певен, що світлішої ознаки
+Не знайдеш в цім живому гобелені.
+
+Цвіте картопля. Цвіту – на півсвіту,
+Який не спопеліє, не прочахне.
+А на межі – ячмінь, пшениця, жито…
+І не збагнеш, що більше хлібом пахне.`
+      },
+      {
+        title: "КОСОВИЦЯ",
+        untitled: false,
+        text: `Росина торкнулась росини
+Й погасла в набряклій траві…
+І вже загоряється синьо,
+Малинно, оранжево світ.
+
+А ці ось дзвіночками стали
+І будять усіх, що є сил…
+В тих – повні зіниці кришталю,
+Який дожидає коси.
+
+Роса до роси – росяниця,
+Пройдешся – і губиться слід…
+А луг, наче біла світлиця,
+Де тільки збирається люд.`
+      },
+      {
+        title: "ЗУБР",
+        untitled: false,
+        text: `Самотній зубр, мов дядько овдовілий,
+Як кров зубрихи витекла до дня,
+Схиливши буйну голову на тіло,
+Ще довго слухав в чреві зубреня.
+
+Коли й воно, таке уже велике,
+Застигло у простреленім боку,
+Здригнувся ліс од здавленого рику –
+І вийшов зубр з густого лозняку.
+
+Постояв ще із хвильку на дорозі:
+Куди іти, щоби забути зло?..
+І рушив, не довірившись тривозі,
+Не в пущу, не світ за очі – в село.
+
+Він вулицями дико не метався,
+Хоч і під серцем нила печія,
+Туманним зором у людей питався: 
+– Чого вона, нехай би краще я?..
+
+Відводили всі погляди угору,
+Розділювали порівну вину
+І думали, що звір забуде горе,
+Побродить – і заверне в глушину.
+
+А зубр не йде, блука між перехожих:
+Чогось шукає у людей, хтозна.
+Вони й собі той гріх простить не можуть,
+І тицяють у зуби рафінад…`
+      },
+      {
+        title: "ВАЛЬС",
+        untitled: false,
+        text: `Закутана стежка
+            у теплу хустину зими,
+Якою вертаю
+            у затишок сонного саду…
+Втрачаю надію,
+            що зможу зустріти в цю мить
+Загубленим мріям
+            терпку чи солодку розраду.
+О де ви, маестро?..
+            Я хочу побачити вас, -
+Та простір холодний
+            хапаю сліпими руками…
+Назустріч, як лебідь,
+            неквапом з’являється вальс,
+Тріпочеться серце
+            найвищою нотою гами.
+Жахається музика,
+            наче побитим крилом…
+Навіщо ви, люди,
+            це диво у зали замкнули?..
+Я жду тебе, вальсе,
+            як тихо без тебе було б,
+Самотньо і страшно
+            на дні реактивного гулу.
+…Стою і мовчу,
+            не сполохаю марева дим.
+Я вірю в музику,
+            в зло аніскільки не вірю…
+Я тут залишуся,
+            не хочу нікуди іти,
+І ждатиму довго
+            ласкавого ніжного звіра.`
+      },
+      {
+        title: "Чорничний солод повниться селом...",
+        untitled: true,
+        text: `Чорничний солод повниться селом,
+Чорничний дух в кожнісінькій світлиці…
+Поліський ліс, окутаний теплом,
+святкує день народження чорниці.
+
+Вона – ця найпростіша простота –
+Так само, як малина чи ожина,
+Прийшла давно ще у моєї літа
+І сам не знаю, чим приворожила.`
+      },
+      {
+        title: "Вже подалися журавлі...",
+        untitled: true,
+        text: `Вже подалися журавлі,
+Поголосивши журно в небі.
+А я все марю, сню про тебе,
+Забувши болі і жалі.
+Вже й подалися журавлі.
+
+І тільки тоскне те «курли»
+Наполовину серце крає.
+Я пам’ятаю, як розмаєм
+Твої уста в ті дні цвіли,
+А серце щемно так «курли».
+
+Між нами вже зимові сни,
+Зимові спогади останні…
+Ти зовсім просто без вагання
+Передзвони мені з весни,
+Ну й що, коли зимові сни…`
+      },
+      {
+        title: "КОТИКИ",
+        untitled: false,
+        text: `Не вірте, котики, не вірте, –
+Це спровокований обман…
+Який це березень чи квітень?..
+Це – лютий, холодно, зима.
+
+Принишкли котики, поблідли
+В цій білокровній білизні,
+Мов сироти нещасні, бідні,
+Горнулися до рук мені.
+
+А я не знав, як їх зігріти
+У наготі дерев, кущів…
+Нам так хотілося зустріти
+Пришестя весняних дощів!.`
+      },
+      {
+        title: "На синьому склі поснувалося прядиво крапель...",
+        untitled: true,
+        text: `На синьому склі
+            поснувалося прядиво крапель,
+На синьому тлі
+            павутинно звиса серпантин,
+Щоб я в цю оселю
+            ніколи уже не потрапив,
+Щоб в цьому вікні
+            твоє не здригнулось «прости»…`
+      },
+      {
+        title: "Ти, неначе острів, невідкрита...",
+        untitled: true,
+        text: `Ти , неначе острів, невідкрита,
+(Ну, хіба озеречка очей),
+Глянеш якось – виростають крила,
+Доторкнешся – забирає щем.
+
+Що це я собі таке навіяв?...
+Хоч душею зовсім не кривлю.
+Я тебе таку не розумію,
+Я тебе таку лише люблю…`
+      },
+      {
+        title: "Задивлюся – і очей не відведу...",
+        untitled: true,
+        text: `Задивлюся – і очей не відведу,
+Голос чую, бо не слухати не в силі.
+Як ітимеш по весняному саду, –
+Упаду тобі під ноги цвітом білим.
+
+Цілуватиму пелюсточками слід,
+Білі пальці лоскотатиму і п’яти…
+Ти подумаєш: то був вишневий цвіт,
+А не я, коханням розіп’ятий…`
+      },
+      {
+        title: "ПІЗНЄ ЯБЛУКО",
+        untitled: false,
+        text: `Нахабно обціловане морозом
+(Ну спробуй в порожнечі цій сховатись!),
+Пашіло переповнене рум’янцем,
+Неначе в цьому був його рятунок.
+
+Я зовсім не втручався б необачно
+В це видиво, спокійно-елегійне.
+Та яблуко, немов дівча, щокою
+Довірливо тулилося до рук.`
+      },
+      {
+        title: "Гірчить печаль прив’ялим полином...",
+        untitled: true,
+        text: `Гірчить печаль прив’ялим полином,
+Горить в ночах заплаканим вікном
+Тремкий вогонь – напнута тятива –
+Твоїх долонь пелюсточка жива.
+Об те вікно свій погляд поколов
+І все одно не розгубив тепло…
+Хай полини отрутливо гірчать,
+Не гасни, ні, це полум’я в ночах.
+Палай, світи у мороці хиткім,
+Щоб не застиг у крутизні років.
+Мою любов не вистудить і час,
+Гори обом це полум’я в ночах…`
+      },
+      {
+        title: "ДОЩ",
+        untitled: false,
+        text: `Оселя промокла давно
+          до найменшого рубчика,
+Судомить їй кості,
+          простуджені від холодів. 
+Під стріхою вітер
+          натомлено хукає в рученьки, –
+На біса було наганяти
+          шалених дощів?! 
+На хаті в гнізді
+          перемоклі лелеки комизяться 
+І дзьобають хмару
+          за буйну чуприну і хвіст… 
+А сонячний зайчик –
+          як зуб у дитини – прорізався,
+І цмокнув хатину
+          у повні віконниці сліз.`
+      },
+      {
+        title: "О мить, не зупиняйся, поганяй...",
+        untitled: true,
+        text: `О мить, не зупиняйся, поганяй
+Своїх нестримних коників рожевих,
+Не спокушай на любощі веселі,
+Я жду не просто коника – коня…
+
+О мить, не зупиняйся, поспішай,
+Тебе чекають не одні ще очі.
+Хай обминає хижу поторочу
+Твоя незаплямована душа.
+
+О мить, не зупиняйся прощавай, –
+Не думай, що життя таке коротке…
+Мене зігрів твій невагомий дотик,
+Що впав, неначе скошена трава.
+
+О мить, не зупиняйся і лети!..
+Я не верну, упавши на коліна,
+Прекрасна ти тому, що швидкоплинна,–
+Спасибі тобі. Радуйся. Прости …`
+      }
+    ].map((item, idx) => ({
+      ...item,
+      chapter: "Хай вам буде на пам’ять світло!..",
+      badge: item.badge || "Хай вам буде на пам’ять світло!..",
+      image: `${REPO_BASE}/dovira/${2 + idx}.jpg`
+    }));
+
+    // =========================================================================
+    // РОЗДІЛ 2: «ВЕРБНИЦЯ» (с. 46–76; 34 твори)
+    // =========================================================================
+    const doviraPart2 = [
+      {
+        title: "ВЕРБНИЦЯ",
+        untitled: false,
+        text: `Вербнице, Вербнице, Вербна неділе,
+Як тебе ми дочекатись хотіли!..
+Вербнице, Вербнице, світлий деньочку…
+Люди, вдягнім празникові сорочки,
+Вийдімо, вийдімо зрання до ставу,
+З верби гілляку тугую дістаньмо,
+Із золотих зміюватих волокон
+Міцно сплітаймо нагайки-волоки,–
+Хай виграють у руках безупинно,
+щоб станцювати по схилених спинах…
+Гей, розмахнімося, скільки є сили,
+Щоб один другого стриму просили,
+Та один одному ми не прощаємо –
+Добре – предобре до сліз причащаймо.
+(Певно, що „тил” наш не винуватий,
+Швидше – неспілий мозочок – вата!)
+Грай же, нагаєчко, грай же, хороша:
+Перше, що брата топимо в ложці,
+Друге, що слово поганьблене наше,
+Третє, що хату лишаєм на завше…
+Далі за землю кров’ю политу,
+Потім за струєне цезієм жито,
+Це – що татуньо цурається сина,
+Це – за покору, що гне нам коліна.
+Гірко цілуй наші згорблені душі,
+Вибий з них заздрість, лінь і байдужість,
+Вдатно шмагай, щоб луна йшла по хресна,
+Поки Людина у нас не воскресла…`
+      },
+      {
+        title: "Чигирин, Турбаї…",
+        untitled: true,
+        text: `Чигирин, Турбаї,
+Берестечко і Умань…
+Ви повік не чиїсь –
+Наша правда і дума.
+
+Наша слава-жура
+Не позичена-власна…
+Не пора, не пора
+Сизій ватрі загаснуть!..
+
+Ми тому без оков
+І не вишкребки ниці,–
+Був Богун і Сірко,
+Залізняк, Остряниця.
+
+В Україну в свати
+Йшли з кривавим приданим:
+Нагаї, хомути,
+Палі і ятагани.
+
+Понад шляхом полин,
+чорний, терпко-гіркавий,
+Там, де бранців вели
+В царегради і кафи.
+
+„Розділяй, бо ти – пан,
+Стеж за бидлом недремно…”
+І Настусь – Роксолан
+Поглинали гареми.
+
+Розп’яли б … Тільки – ні,
+Дух живий непокори
+Не горить у вогні,
+Не всихається корінь…
+
+У душі цих болінь, –
+Хлюпотять через вінця.
+Наридала жалів
+Сива кобза-зигзиця…`
+      },
+      {
+        title: "ЖОРНА",
+        untitled: false,
+        text: `Роду символіка чорна –
+Два кам’яні герби…
+Скрегітно крутяться жорна,
+Жито жують, щоби
+
+Хата не порожніла
+Сміхом, а ще плачем,
+Щоби сорочка – біла,
+Щоби біду – прачем.
+
+Жита стачало жити…
+Тільки вже по весні
+Мав із сльози вродити
+Жовтий тужавий сніп.
+
+Роду сини і дочки
+Склали ціну гарбі.
+Множились рук горбочки
+І надмогильні горби.
+
+Щастя з мачину мали,
+Й тую вітрисько здув…
+Жорна, як світ, ламали,
+Перемололи біду.
+
+Стихло в кутку стодоли
+Серцебиття коліс…
+А пожорнованій долі
+Не вороття в колись.
+
+Часом лише потворна
+Викаркне тінь журби…
+Чую: скрегочуть жорна –
+Роду мого герби.`
+      },
+      {
+        title: "КИЇВ. ВОКЗАЛ",
+        untitled: false,
+        text: `Чиї ви, матусі, чиї ви, чиї ви,
+Що сум ваші очі до донечка виїв,
+Що коси спеклися на сивому тлінні,
+Що руки тремтять, наче крила пташині?
+
+Чиї ви, матусі, чиї ви, чиї ви,
+Де вашії села: Лужки, Вовковиї,
+Де ваші хатини стріхаті, крилаті,
+Де ваші криниці, на воду багаті?
+
+Чиї ви, матусі, чиї ви, чиї ви,
+Чи не одлучив вас од себечки Київ?..
+За котрі провини – на кару – покару! –
+Несете з об’їдків забуту склотару?
+
+… Сіріють старі обезкровлені лиця
+Від пісного хліба на хлорних водицях…
+Гукнути б у масу вокзальну, холодну:
+- Вдивіться, мо’, й ваша
+там матінка ходить!..
+
+Чиї ви, матусі, чиї ви, чиї ви,
+Невже ваші долі уже відчаїли?..`
+      },
+      {
+        title: "ВІЧЕ",
+        untitled: false,
+        text: `Моя хата
+не відзначається екстравагантністю.
+Моя призьба
+соромиться вікнами
+проїжджих авто,
+але фіолетовими вечорами,
+скинувши цілоденну втому,
+збирає під своє
+стріхасте розкрилля
+велике вуличне віче.
+Ще не позбувшися
+молочного духу,
+зачерпнувши спідницями
+невидиму матіолову хвилю,
+туляться на широкій лаві
+розповнілі кофтини
+жіночих постатей.
+Тут чистота хустин, облич,
+мозолів, виблякаючої цноти кіс
+і пізнього сивого смутку
+зливаються в єдину гармонію
+сільської архаїчності.
+Перше слово зачинається
+з останнього схлипу
+засинаючої пташки
+і перелітає з уст в уста,
+з уст в уста…
+Буденно святковість таїни
+тихоплинної жіночої розмови
+не здатен порушити
+жоден необережний подих;
+жодна тривога
+не сміла б вирости
+з незахищеного зітхання,
+якби не меншало на лаві місця,
+де одвіку возсідали
+пишнокосі радниці
+раннього,
+щойно розквітлого материнства.`
+      },
+      {
+        title: "ЗОНА (триптих)",
+        untitled: false,
+        text: `I 
+Парують поля виднокругом,
+Аж ген до блідого ліска…
+Зриваються руки за плугом,
+Та розум хапкий не пуска.
+
+У світлім веснянім знаменні
+Тужливо ячать голоси.
+Іду – та не смію прощення
+Просити в трави і роси.
+
+В клубку не байдужого серця
+Не спиться тривозі глухій:
+Це люди – в переселенці,
+А як переселиш птахів?..
+
+А як щоб і хату, і вишню?..
+„І миню”, – благає маля.
+І те поселенське узвишшя,
+Що лунко барвінком стріля.
+
+Подумав – і страшно! – як зони
+Загублять на розтанях лік…
+Хай бузько щитом охоронним
+Стоїть в узголов’ї землі.
+
+II 
+Мій край не покорений ворогом ницим!..
+А як же збагнути оце:
+Закопуєм села, сади і криниці
+Своїми ж руками, живцем?!.
+
+Ну як тим, приреченим, глянути в вікна,
+Осліплені від самоти,
+Що стронцієм кожна щілина проникла
+і біль на порозі застиг?
+
+Бульдозери, наче важкі черепахи
+Трощили скелети осель.
+Мовчазно-покірно останнім на плаху
+Замулений став „журавель”.
+
+І тиша…
+Забути назавше, не знати
+Всією потугою сил?..
+Коли ж Україна – згорьована мати –
+Припала до свіжих могил.
+
+ІІІ 
+Губляться помалу в високості
+Дні, немов пір’їночки малі…
+Я ж усе вслухаюся не в простір,
+А у незахищеність ріллі.
+
+Ось вона, набрякла пасамуга,
+Тягнеться хвостато навпростець.
+А мене пройма тривога-туга:
+Що на ній весною проросте?..
+
+Правда, сонце не скупе і нині,
+Вигріє остуджений сувій,
+Тільки це травневе яровиння
+Вже заізотопилось навік.
+
+Думаю й журюся журавлино,
+Дивлячись, як дихає рілля:
+Порівну беззахисні людина
+І земля.`
+      },
+      {
+        title: "НАРОДЖЕНИМ НАВЕСНІ 1986-го",
+        untitled: false,
+        text: `Ви в січах кривавих не січені,
+Ви в ігрищах диких не топтані,
+Та атомом мирним вже мічені –
+Активними ізотопами.
+
+Кого в материнськім череві,
+В колисці й на стежечці клечаній
+Ніким не призначеній черзі ви
+Нуклідовим дощиком хрещені.
+
+Маленькими горобенятами
+Ви світ пізнаєте по крапельці.
+А він з вами бавиться атомом
+В пекельнім реакторі-кратері.
+
+Ще сонця весняного квіточка
+Вам щічки цілує і носики…
+Матусі ж наспівують діточкам
+Чаїними підголосками.`
+      },
+      {
+        title: "КОЛИСКА",
+        untitled: false,
+        text: `Серце прорізала блискавка
+і захиталась дорога:
+дядько рубає колиску –
+радість дитячу – на дрова.
+
+Шкірила зуба сокира ,
+Рвала на друзочки тесанку.
+Дядькова лисина впріла,
+Бо і рубав якось весело.
+
+Сонях здригнувсь і кашкета
+Зляку натяг на обличчя,
+Димом плює сигарета
+Бузькові межи вічі.
+
+Перешматовані тріски
+Руки в дровітню занесли…
+Тільки душа у колиски
+Плакала в небі Телесиком.`
+      },
+      {
+        title: "УДОВА",
+        untitled: false,
+        text: `Літо до літа нанизує час,
+Мов золотар добирає намисто…
+Наче живеться хоч бідно, та чисто,
+Тільки вже полиск в зіницях пригас.
+
+Пенсія наче не губить числа,
+Ліс ще не скупиться на дровенята,
+І не минається близькими хата,
+Тільки вже бракне в долонях тепла.
+
+Правда, все менше на грядці зела,
+Блякне світлиця, що призьбою в люди.
+Наче вона і не варта огуди,
+Тільки так пісно тут радість жила.
+
+Всіх перехожих бере дивина:
+Чом у цю стріху так горнуться птиці?
+Мужа й дітей потягли грозовиці,
+Хай хоч пташина летить до вікна.
+
+Цідиться з денця останній ковток,
+мо’, хоч у ньому є смак, а чи присмак…
+Перш ніж пройдеться під хатою присмерк,
+Погляд ковзне за село, на куток…
+
+Знижуться дні-намистини якраз
+Всі до одного, всі до разочка.
+Виблякне небо, краса і сорочка,
+Може, отак і життя вибляка.`
+      },
+      {
+        title: "Такі мої думки…",
+        untitled: true,
+        text: `Такі мої думки
+збурунені, мов хвилі,
+Знуртовують вночі
+глибинища душі…
+А що як розірвуть
+загати слабосилі –
+Й гряде дев’ятий вал
+у пристані чужій.
+Як можу, пінний герць
+вгамовую недремно,
+Хоч і мої давно
+розмиті береги,
+Однак, поки в очах
+не стане зовсім темно,
+Я втримаю в собі
+думок галопний гін.
+Коли ж на сотий день
+діждусь од бурі спину,
+(Ні, ще у напівсні
+ввижатиметься шал!)
+Хтось прийде і знайде
+малесеньку перлину,
+Що вивергла із дна
+знесилена душа.`
+      },
+      {
+        title: "Багатства мені треба…",
+        untitled: true,
+        text: `Багатства мені треба
+Не більше, ніж людям усім:
+Окраєць блакитного неба,
+Присолений щіпкою зір.`
+      },
+      {
+        title: "ЩЕДРИЙ ВЕЧІР",
+        untitled: false,
+        text: `Пахне пирогами із калиною,
+Пахне медом смачена кутя…
+Навпрошки знайомою стежиною
+Внуки до бабусі лопотять.
+
+Галасливо облюбують припічка
+І щебечуть рідній навмання,
+Поки перша розпашіла випічка
+Вигляне з паркого череня.
+
+Пироги, мов писані, холодають
+На святому покуті стола,
+Де завжди, пишаючися вродою,
+Пісня нерозхлюпана цвіла.
+
+Вже й онуки печивом натішились,
+Кличучи мороза до куті…
+Ну а бабця вигляне й притишено
+Слухає тужливу заметіль…
+
+Так живемо долею не пісною,
+Та гірчать чомусь терпкі жалі:
+Нікому почастувати піснею
+В празниковий вечір на селі.`
+      },
+      {
+        title: "ЗАСИПАНА КРИНИЦЯ",
+        untitled: false,
+        epigraph: "… її засипали трактором меліоратори, бо „заважала” проводити осушення.\n(Із райгазети)",
+        text: `Це тільки так здається, що дрібниця,
+Це тільки так здається, що дарма…
+Жила собі при шляхові криниця,
+Ну а тепер не знайдете, нема….
+
+Ні-ні, це не здається і не сниться,
+Була віки, при шляхові жила…
+Сюди любили падати зірниці
+Прямісько з неба в плесо джерела.
+
+Воно так довго – тяжко помирало
+В конвульсіях, присипане живцем…
+Стежина на в’язку ятриву рану
+Горнулась деревієм,чебрецем.
+
+Невидимо по краплі ще сочилось
+Оце розкаламучене життя,
+Останньою сукрівицею збігло,
+Лишивши накип спінений в житах…
+
+Ліниво ворон викаркнув на груші,
+Туман поплівся пастись у вівсі…
+Меліоруйте, братці… Тільки душі
+Зросить хоч краплю залишіть для всіх.`
+      },
+      {
+        title: "22 ЧЕРВНЯ",
+        untitled: false,
+        text: `Сни полонили село,
+Скупані в мирних зірницях…
+Ніч. Двадцять друге число.
+Чом мені знову не спиться?..`
+      },
+      {
+        title: "ПОСТОЛИ",
+        untitled: false,
+        text: `Вони тепер висять, мов оберіг
+Моєї посивілої хатини…
+У них віки проторував мій рід –
+Увесь від мого прадіда до сина.
+
+Тепер не модне, та й не до лиця
+Оте химерне плетиво в’язове.
+А в нім мій рід від сина і отця –
+Митець горнила, перевесла, слова.
+
+Так і жили: свитина й постоли,
+Та ще півшапки, витканої вітром…
+Не постоли із лика, а сто лих, –
+Казали незлобиво і нехитро.
+
+Вони тепер висять, мов оберіг
+І пам’яті, й любові, і скорботи.
+Хто тільки раз у них топтав моріг,
+Той землю не забуде вже на дотик.`
+      },
+      {
+        title: "БАЛАДА ПРО КОНЯ",
+        untitled: false,
+        text: `Раненько-вранці крізь завісу снів
+Я чую тупіт здичавілих коней…
+Вони приходять до моїх віконниць,
+Струсивши саду яблуневий німб.
+
+Здригнулась тиша…
+Крапельки роси
+Роями повсідались на суцвітті.
+Вогнями грив засліплюються вічі,
+Явившись із травневої яси.
+
+А я мов сплю…
+Не сон мені рідня,
+Оте іржання, злите воєдино…
+О, кляті сни взяли мене в вудила
+І не пускають до мого коня.
+
+Ну що робити?
+Вибухну?
+Згорю,
+Упавши на стривожене іржання?..
+Мій коник бив копитами стожари,
+Аж поки сам не викресав зорю.
+
+І зник за табуном, немов огонь,
+Потолочив світанок край віконниць…
+У мою долю стукається коник,
+Що загубив десь вершника свого.`
+      },
+      {
+        title: "МОЛОЧАР",
+        untitled: false,
+        text: `Діду Іване!...
+Діду Іване, діду…
+Далеко – не почує,
+близько – не прийде в гості
+із сумовитого острівка
+сільського цвинтаря,
+що ген за городами…
+Відходили його ноги,
+відтарабанило тіло
+на скрипучому возі
+між бідонів з молоком
+у голодні
+трудодневі літування.
+Діду Іване!
+Діду Іване, діду…
+Впізнаю свій далекий
+немічний голосок
+із-за вітряка на висілку,
+кудою тряслася
+пересувна молочарня
+до району на молокопоставку,
+дожидаю
+з квартою-бляшанкою
+дідову колісницю…
+„На, синку, смакуй!
+Хай тобі подовше
+не висихає на губах
+біле шумовиння,
+здоровшим будеш…”
+А сам,
+проковтнувши квасне,
+поганя далі круторогих.
+Діду Іване!..
+Діду Іване, діду…
+Не кличу,
+стою безшелесного вечорів’я
+у чебрецях пам’яті
+і проводжаю поглядом
+Молочний Шлях,
+що різко повертає
+понад сумовитим узгір’ям
+за городами….`
+      },
+      {
+        title: "ВІНКИ НА КУПАЛА",
+        untitled: false,
+        text: `Дівчина до парубка
+лебедино тулиться,
+Коли день натомлений
+вечір доганя …
+А на берег вічовий
+моя світла вулиця
+Поспіша на святечко,
+мов одна рідня.
+В фіолеті сутінок
+вогнище полощеться,
+Човен виціловує
+хвилю полохку…
+Кожному тут погляду
+відшукати хочеться
+Диво-цвіту
+папороть на віку.
+Сумно тільки бачити
+у вогненних сполохах
+Поміж вишиванками –
+ультрамодний знак.
+Й те, як пісню-страдницю,
+щемно переболену,
+Давить тісним зашморгом
+електроструна…
+Вже красуні ластівки
+спурхнули рядочками
+І кладуть вінки свої
+в тиху течію…
+Раптом різка моторош:
+чи село з віночками
+Душу не спроваджує свою.`
+      },
+      {
+        title: "ПТАХАМ",
+        untitled: false,
+        text: `Маленька грудочко землі –
+Маленька пташко безіменна,
+Не обминай сліпого мене,
+Не поспішай навстріч зимі.
+
+Маленький вузлику тепла,
+Що квітку вицілує кожну,
+Я жду тебе, пречисту й гожу,
+Щоб дорости хоч до крила.
+
+Маленький згусточку небес,
+Світанку ніжна намистина.
+Крила блакитного хустина
+Зове мене. Зове тебе…
+
+Я знаю, знаю, що за честь,
+Щоб мову птахів не збагнути…
+Вони на вічну нам покуту
+Не йдуть до рук і на плече.`
+      },
+      {
+        title: "ЧОРНЕ",
+        untitled: false,
+        text: `Стільки зелені, стільки цвіту,
+А краса яка, – честь весні!..
+Та чомусь солов’я зустріти
+Вже давно не вдається мені.
+
+Де ти, сонця жаданий вісник,
+За тобою скучив же край?..
+А над гаєм зловтішно висне,
+Тишу крає стозвуке „кар-р-р…”
+
+Похилили дерева віти,
+Мовчки терплять нахабну чернь,
+Що шугає тут чорним вітром,
+Навіває холодний щем.
+
+…Що мене ще чекає у світі:
+Чорний хліб, чорний дим, чорний день?
+Тільки б, доле моя, не чорніти
+Чорним вороном між людей.`
+      },
+      {
+        title: "ДРОВА",
+        untitled: false,
+        text: `Готуйтеся, дерева, на вогонь…
+Він вас чекає поглядом жрецевим,
+Іще здаля всміхається в лице вам,
+Пожадно потираючи долоні.
+
+Готуйтеся, дерева…Чорна ніч,
+Бо вже прийшли гаркаві й гострі гості.
+Он там, з кінця, тріщать в посестер кості,
+Що падають підкошеними ниць.
+
+Виходьте на галявину усі,
+За руки взявши молодят і хворих.
+Берізок затуляйте, осокори,
+Дуби, сховайте боязких осик…
+
+Ставайте тут, на роковій межі,
+Стіною, твердо, певно, воєдино…
+Мо’, не зачеплять, може, ще обминуть
+До блискоту нагострені ножі.
+
+… Стікають на траву живиця й сік.
+Були дерева, стали просто дрова…
+Я брат твій, лісе, по єству і крові, –
+Спаси тебе, спаси тебе, спаси…`
+      },
+      {
+        title: "Відчахнута гілка…",
+        untitled: true,
+        text: `Відчахнута гілка
+ще довго пульсує теплом…
+Відчахнута доля
+на цю рознещасницю схожа…
+Тріпочуть обоє
+надривно підбитим крилом.
+І падають ницьма
+під мокру ступню перехожим.
+Відчахнута гілка
+ще довго пульсує теплом,
+Силкується звестись
+навшпиньки на тонкий листочок…
+Відчахнута доля
+крізь густо заплакане скло
+Вдивляється тоскно
+в чиїсь незамулені очі…
+Відчахнута гілка…
+Цей помах останній услід
+Хай довго не в’яне,
+хай завше живе і не стигне,
+Аж поки неждано,
+спинивши нестримний політ,
+Впаде на листок
+холодна сльоза чи дощина.
+Відчахнута доля…
+На скільки живого тепла
+Їй вистачить серце
+чиєсь скрижаніле зігріти?..
+Аж поки торкнеться
+безмовно блідого чола
+Холодний цілунок
+липкого осіннього вітру.`
+      },
+      {
+        title: "Віками серед пахощів городу…",
+        untitled: true,
+        text: `Віками серед пахощів городу
+Гніздився мак, розкішні коноплі…
+В калинових співанках мого роду
+Цвіли й оці хрещеники землі.
+
+А нині – сорочок на кожну вроду
+І пирогів… Бо й доля на меду…
+Чого ж бо репресовані з городу,
+Немов вони посіяли біду?..`
+      },
+      {
+        title: "КОЛО",
+        untitled: false,
+        text: `Народилася дитина…
+Цей маленький чоловічок
+(Поки мама ще безсила)
+Заливається плачем.
+Але ж це не означає,
+Що його стезя довічно
+Буде всіяна бідою
+Чи нещастя потече.
+
+Полишає світ людина…
+Сива віхола на скронях
+Переповнилася світлом,
+Спалахнула – і згаса…
+Але раптом наостанок –
+Аж сахнувсь од вікон сонях! –
+Вийшла, дзенькнувши об вії,
+Холодіюча сльоза…`
+      },
+      {
+        title: "Латає зима в рудій талині…",
+        untitled: true,
+        text: `Латає зима в рудій талині
+Дірки,
+Хитають вітри в блідій далині
+Зірки…
+Застигли слова обвислим крилом
+В устах,
+Я вийшов один в холодний полон
+І став.
+Мій погляд вколовсь об пізню печаль, –
+Курли-и-и…
+І світ заховавсь за білу вуаль
+Імли,
+Останній мазок на графіці дня
+Погас,
+Мене не гука додому рідня, –
+Не час.
+Я мушу врости у гаснучий звук
+Вгорі,
+Щоб тиша зайчам пухнастим до рук,–
+Бери…
+Де, може, уперше всю гаму життя
+Збагну,
+Почувши свойого серцебиття
+Луну.`
+      },
+      {
+        title: "РОЗМОВА",
+        untitled: false,
+        text: `Просинь наповнюється ключами
+По самі вінчики стоголосся…
+– Чом це квиління сумне таке, мамо,
+Птахи ж людині щастя приносять?..
+
+Раптом зірвався розгнузданий вітер,
+Небо полоще, мов синю косинку…
+– Як же їм, бідним, щастя носити?
+Птахи від нас вже нещасніші, синку…`
+      },
+      {
+        title: "СВІТАНОК",
+        untitled: false,
+        text: `Сиві кошлаті тумани,
+Наче чумацькі воли,
+Нюхають сонний світанок,
+Мов поруділий полин.
+
+Чхають на ціле обійстя,
+В носі ж бо лоскіт дере…
+Солодко птахові спиться
+В теплих колисках дерев.
+
+Обрій, немов попелище,
+Губить іскринок джмелі…
+Хтось на світанок повищав,
+Хтось на світанок змалів.`
+      },
+      {
+        title: "Ти – пелюсточка, я – пелюстка…",
+        untitled: true,
+        text: `Ти – пелюсточка, я – пелюстка,
+Ще б до нас молоде стебельце –
+І оця березнева пустка
+Захитається й бризне в лице.
+
+Ти пелюсточка, я…
+І квітка
+Ніжно-трепетно забринить…
+І бджола лоскітливим свідком
+Перев’є нам медову нить.
+
+Повернися лицем до світла,
+Так, щоб холод усякий щез.
+І бджола, наче свіжу квітку,
+Зацілує – не обпече.`
+      },
+      {
+        title: "ПЕРШИЙ СНІГ",
+        untitled: false,
+        text: `Що за дивна пора,
+ця безмежна і чиста пороша!..
+Що за дивна пора –
+первозданний грудневий розмай!..
+На які пелюстки
+нагадала це свято ворожка?..
+На мої береги
+заступа її світлість зима.
+Це не просто зима…
+Це ще там, за вікном не хурделить,
+Лиш повітря тремке
+навздогін камертонно дзвенить.
+Обривається вниз
+білосніжний крилатий метелик,
+Обминаючи небо,
+летить, і летить, і летить…
+Дві долоні навстріч:
+п’ятірня з напівсонного клена
+І моя – аж пашить,
+дожидається мить палахку.
+І пливе, і пливе
+це створіння, таке незалежне,
+Загоряється враз
+на останнім живому листку.
+Мені біло стає
+в цім кружлянні, густім, невагомім,
+Мені світло стає,
+як вдихаю грудневу жагу…
+Підставляю себе
+під сніжинок розсипаний гомін,
+Наче день свій найперший
+на білому світі живу.`
+      },
+      {
+        title: "ВИШНЯ",
+        untitled: false,
+        text: `Така любов, така всевишня!..
+І відбула, і відцвіла…
+Виходить заміж скромна Вишня
+За Клена з іншого села.
+
+Така любов, така чарівна!..
+І на тобі: прощай, прости…
+Ждав Ясен на свою царівну,
+А на поріг зійшли свати.
+
+Така любов, така велична!..
+І жухне цвіт, і гасне цвіт…
+Земля-матуся журить вічі,
+І батько Сад умить поблід.
+
+Така любов, така поемна,
+Такого красеня - й звела!..
+Лише щаслива наречена
+Взяла і вдруге зацвіла.`
+      },
+      {
+        title: "РОЗЛУКА",
+        untitled: false,
+        text: `На коромислі крику
+онімілого серця
+Опинились два погляди –
+два полюси…
+І хлюпочеться сум
+на цямрині відерця,
+А на тому кінці -
+обікрадений син.
+Оповив, наче квітами,
+рученятами маму,
+Міцно-міцно за шию
+рідненьку трима…
+Полохливі очиці
+стріляють словами:
+– А чого це ще тата
+з роботи нема?..
+– Прийде, прийде, зажди,
+моя втіхо-пташино,
+Може, завтра, а може…
+Та й ринувся плач…
+Як повідать малому,
+що в образах фальшивих
+Ні в одному з сердець
+не знайшлося тепла?..
+Неповержена пишна
+холодна гординя
+Припадає пилюкою
+у розвалинах душ.
+Тільки що там
+зневіра дорослих дитині,
+Тата й маму своїх
+помирити чимдуж.
+Не вкладається спати
+зайчатко намучене,
+Все чекає, чекає…
+А у вікна – зима…
+І спросоння слова,
+наче дротом колючим:
+– А чого ще татуся
+з роботи нема?..`
+      },
+      {
+        title: "Горицвіте палахкий, горицвіте…",
+        untitled: true,
+        text: `Горицвіте палахкий, горицвіте,
+Освіти мені стезю жовтим світлом,
+Зблисни полум’ям живим, пломінцями,
+Щоб я довго не блукав манівцями.
+
+Горицвіте, золотий, горисвате,
+Поможи любов знайти, погукати…
+Я довірюся тобі, упокорюсь,
+Бо до неї тяжко йти тільки вгору.
+
+Горицвіте вогняний, горисвіте!..
+Проіскрився пелюстками на вітер…
+Обпекла мене мигцем і розтала
+Ще не вигасла жарина остання.
+
+Горицвіте, ясноок, горибрате…`
+      },
+      {
+        title: "Не розцвіла – і вже зов’яла…",
+        untitled: true,
+        text: `Не розцвіла – і вже зов’яла,
+Не розгорілась – і згаса
+Любові непокірна з’ява,
+Немов сльоза.
+
+Не брунька вже і не листочок,
+Упала крапля – а не дощ…
+Ніхто не звів і не наврочив,-
+Чому ж не вдвох?
+
+Не розлучались – розминулись,
+І бачили – не зберегли.
+На перехрестях спільних вулиць
+Образ вузли.
+
+Перекипіло все – і збігло,
+Було і наче не було…
+І стало раптом біло-біло –
+Чи біль, чи зло?
+
+Переболіло…Збігло…Біло…`
+      },
+      {
+        title: "Коли вертають з вирію лелеки…",
+        untitled: true,
+        text: `Коли вертають з вирію лелеки,
+Тепло зронивши в свіжій талині,
+Пульсуючи то важко, а то легко,
+Неспокій прокидається в мені.
+
+Коли здригнеться кожна деревина
+Й задихає на вічному посту,
+Мені здається: я обіч стежини
+Корінчиком тонесеньким зросту.
+
+Коли у світанкове суголосся
+Мене уже ніхто не дозове,
+Я вірю, що мою весну чи осінь
+Пташа або листочок доживе.`
+      }
+    ].map((item, idx) => ({
+      ...item,
+      chapter: "Вербниця",
+      badge: "Вербниця",
+      image: `${REPO_BASE}/verbnitsa/${53 + idx}.jpg`
+    }));
+
+    // =========================================================================
+    // РОЗДІЛИ 3 та 4: «СОНЯЧНИЙ ГОДИННИК» (с. 78–89) та «ЛАСТІВОЧА КАРУСЕЛЬ» (с. 90–110)
+    // =========================================================================
+    const doviraPart3And4 = [
+      // ЦИКЛ 3: СОНЯЧНИЙ ГОДИННИК
+      {
+        title: "ГАРБУЗ-ВЕРХОЛАЗ",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/117.jpg`,
+        text: `Розкрутивши зелен вус,
+На паркан заліз гарбуз.
+Репетує у саду:
+— Ой, рятуйте, упаду!..`
+      },
+      {
+        title: "СОНЯЧНИЙ ГОДИННИК",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/105.jpg`,
+        text: `Хлопчаків малих щоднини
+Будить сонячний годинник.
+Коли спиш і ти, і братик,
+Сходить сонця
+циферблатик,
+Посила у всі кінці
+Стрілки-теплі промінці.
+Доторкнуться до щоки:
+— Уставайте, парубки…`
+      },
+      {
+        title: "Стоїть він велично і гордо...",
+        badge: "Сонячний годинник • Акровірш",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "СОНЯХ",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/148.jpg`,
+        text: `Стоїть він велично і гордо
+Он там, на краєчку городу…
+Надів картуза, мов на свято,
+Я чув, що для сонця він братом, —
+Хто зна, як його величати?`
+      },
+      {
+        title: "КРІТ",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/139.jpg`,
+        text: `Крига скресла,
+Сніг розтав,
+Кріт прокинувся —
+І став
+Гірку рити,
+Рити, рити,
+Щоб на сонечку
+Погрітись.`
+      },
+      {
+        title: "МАТРОСИКИ",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/125.jpg`,
+        text: `Коло ставу,
+На горбочку,
+П’ять качат
+Водила… квочка.
+
+А качата,
+Мов клубочки,
+Покотилися
+З горбочка,
+
+І з розгону
+Стриб! — у воду,
+Наче плавали
+Там зроду.
+
+Миють лапки
+Й носики,
+Як малі матросики!`
+      },
+      {
+        title: "Живуть через воду Два добрі сусіди...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Береги",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/163.jpg`,
+        text: `Живуть через воду
+Два добрі сусіди,
+Та в гості від роду
+Не йдуть і не їдуть.`
+      },
+      {
+        title: "УРОК",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/129.jpg`,
+        text: `Чапля-мама, чапля-тато
+Вчать малих чаплят читати.
+А вони читці охочі,
+Ще й лічити вчитись хочуть.`
+      },
+      {
+        title: "ЛАТАТТЯ",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/130.jpg`,
+        text: `В ательє, що звуть «Підводним»,
+Сонячного ранку
+Рак з латаття дуже модні
+Кроїв одяганки.
+
+Постарався… Тільки зшити
+Нікому у пору…
+Ось тому ті одежини
+Поспливали вгору.`
+      },
+      {
+        title: "Рию, рию хвилями береги...",
+        badge: "Сонячний годинник • Акровірш",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "РІКА",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/144.jpg`,
+        text: `Рию, рию хвилями береги
+І петляю змійкою крізь луги.
+Кригою закутуюсь взимку я,
+А на весну плине знов течія.`
+      },
+      {
+        title: "Гуркоче грім удалині...",
+        badge: "Сонячний годинник • Акровірш",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "ГРАД",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/146.jpg`,
+        text: `Гуркоче грім удалині,
+Роняє блискавка вогні,
+А потім рясно до землі
+Дробинки котяться малі.`
+      },
+      {
+        title: "МИ",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/124.jpg`,
+        text: `Цілий день за хатою
+У ріці
+Ми ловили з братиком
+Окунці.
+
+А тоді порадились
+В осоці
+І спіймали райдуги
+Два кінці.`
+      },
+      {
+        title: "ХУСТИНА ДЛЯ СОНЕЧКА",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/113.jpg`,
+        text: `Вітри із хмари пряжу пряли,
+Дощі відбілювали, прали,
+Веселка ткала волоконця
+На білу хусточку для сонця.`
+      },
+      {
+        title: "Тихою ходою...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Тінь",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/167.jpg`,
+        text: `Тихою ходою
+Бродить за тобою.
+Сонечка не стане —
+І вона розтане.`
+      },
+      {
+        title: "РОДИНА",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/112.jpg`,
+        text: `Де розлога тополина,
+На вершечку серед гілля
+Оселилася родина:
+Двоє буслів і бусля.
+Так надворі парко, в’яло,
+Чути — репає земля.
+Бусли хмарку проклювали
+Й поять дощиком маля.`
+      },
+      {
+        title: "Він, той песик, не кусає...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Замок, ключ",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/160.jpg`,
+        text: `Він, той песик, не кусає,
+Та й у хату не пускає…
+Тільки трубочка уміла
+Двері — раз! — і відчинила.`
+      },
+      {
+        title: "Маю шапку, маю ніжку...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Парасолька",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/161.jpg`,
+        text: `Маю шапку, маю ніжку,
+Схожа я на сироїжку.
+Та стаю тоді в підмозі,
+Коли дощ сипне в дорозі.
+Розправляю свій картузик
+І під ним ховаю друзів.`
+      },
+      {
+        title: "Беручка і жвава тітка...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Мітла",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/160.jpg`,
+        text: `Беручка і жвава тітка
+Покружля у хаті швидко
+У веселому танку —
+Пил увесь на смітнику.`
+      },
+      {
+        title: "Рої, котрих не полічити...",
+        badge: "Сонячний годинник • Акровірш",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "РОСА",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/147.jpg`,
+        text: `Рої, котрих не полічити,
+Осіли в травах відпочити.
+Смакують білу конюшину,
+Аж поки сонце не зустрінуть.`
+      },
+      {
+        title: "У нього завше уважні вуха...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Телефон",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/161.jpg`,
+        text: `У нього завше
+Уважні вуха:
+В одне говорять,
+А друге — слуха.`
+      },
+      {
+        title: "За те, що я працюю справно...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Ложка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `За те, що я працюю справно,
+Мене людина любить кожна.
+Туди несу смачні я страви,
+Назад вертаюся порожня.`
+      },
+      {
+        title: "Де кінчається алейка...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Вулик, бджоли",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/160.jpg`,
+        text: `Де кінчається алейка,
+Стала хатка під дашком.
+І живе у ній сімейка,
+Що годує нас медком.`
+      },
+      {
+        title: "Вбігла дівчинка у хату ледь жива...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Сова",
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/153.jpg`,
+        text: `Вбігла дівчинка у хату ледь жива:
+На старезній груші диво чи дива.
+«Пугу, пугу!» — незнайомі їй слова.
+Підкажіть, як диво зветься це…`
+      },
+      {
+        title: "ЖОВТИЙ ЖУК",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/118.jpg`,
+        text: `Обережний жовтий жук
+З жита виліз на межу.
+Покружляв окруж, питає:
+— Хто з нас довші вуса має?`
+      },
+      {
+        title: "ЛІЧИЛКА (Лічу, лічу лічилку...)",
+        badge: "Сонячний годинник • Лічилка",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/159.jpg`,
+        text: `Лічу, лічу
+лічилку:
+кота,
+собачку,
+білку…
+Петько,
+Славко,
+Яринка, —
+а хто
+твоя
+жмуринка?`
+      },
+      {
+        title: "ЛАСУНКА",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        riddleAnswer: "Білка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/169.jpg`,
+        text: `Горішок до горішка,
+Грибочок до грибка
+Й маленька прудконіжка
+На дерево втіка.
+
+Ласунка відпочине —
+І знов донизу — скік!
+Та й тягне в комірчину
+Такенький боровик.
+
+Руденькому звіряті
+Морози не страшні…
+Ну як же його звати?
+Згадали ви чи ні?`
+      },
+      {
+        title: "ОСІНЬ",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/134.jpg`,
+        text: `Їжачок-коротконосик
+Свіжих яблук понаносив.
+Їжачисі-мамі діти
+Радять, що з плодів зробити:
+— Квашенини, соку, джему,
+Пиріжечків напечемо.
+Їжача шепнуло в вушко,
+Що на зиму хоче сушки.
+«А найбільшеньке оце
+Заховаймо у сінце.
+Як прийде зима до хати,
+День нам буде яблукатий».`
+      },
+      {
+        title: "ЛІЧИЛКА (Уродила горобина...)",
+        badge: "Сонячний годинник • Лічилка",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/151.jpg`,
+        text: `Уродила горобина
+Гронце ягідок-жаринок.
+Горобець на гілку сів,
+Дев’ять ягідок із’їв,
+Дві синиці, з ними щиглик —
+Ті по п’ять склювати встигли,
+Дятел виглянув з квартири,
+Проковтнув собі чотири…
+Кожен з них по ягодинці
+Снігурам лишив гостинці.
+Так і зникли горобинки,
+Полічи їх, спробуй, ниньки.`
+      },
+      {
+        title: "ЛІС",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/121.jpg`,
+        text: `Ліс липневий так заріс, —
+Заблукав у ньому лис.
+Тут малину діти рвали,
+Лису стежку показали.`
+      },
+      {
+        title: "Суцвіттям пахучим цвіте навесні...",
+        badge: "Сонячний годинник • Акровірш",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        acroAnswer: "САД",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/150.jpg`,
+        text: `Суцвіттям пахучим цвіте навесні,
+А осінню стиглі плоди медвяні
+Дарує він щедро тобі і мені.`
+      },
+      {
+        title: "ІНІЙ",
+        badge: "Сонячний годинник • Вірші",
+        chapter: "Сонячний годинник",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/136.jpg`,
+        text: `На дерева
+Спозаранку
+Хтось розлив
+Густу сметанку.
+
+Тільки вийшов
+Кіт з кімнати,
+Кинувся
+Її лизати.
+
+Був би з’їв її охоче…
+Ліг під грубку
+Та й муркоче.`
+      },
+      {
+        title: "Чорна мишка через лід...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Шайба, ключка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/162.jpg`,
+        text: `Чорна мишка через лід
+Бігла, полишивши слід,
+А за нею наозирці
+Дерев’яна лапа мчиться.`
+      },
+      {
+        title: "Маю гарні я конячки...",
+        badge: "Сонячний годинник • Загадка",
+        chapter: "Сонячний годинник",
+        untitled: true,
+        riddleAnswer: "Сани",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/162.jpg`,
+        text: `Маю гарні я конячки,
+З гірки цілу днину — скачки.
+Та під гору із поляни
+Я везу їх, неслухняних.`
+      },
+
+      // ЦИКЛ 4: ЛАСТІВОЧА КАРУСЕЛЬ
+      {
+        title: "ЛІЧИЛКА (Я — Журавка, Ти — Журавка...)",
+        badge: "Ластівоча карусель • Лічилка",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/152.jpg`,
+        text: `Я —
+Журавка,
+Ти —
+Журавка.
+Нас схова
+Висока травка.
+А журавличок
+Цибатий
+Жмуритись
+Піде за хату.`
+      },
+      {
+        title: "МОРОКА",
+        badge: "Ластівоча карусель • Вгадайка",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/155.jpg`,
+        text: `Жалілася чаплі сорока:
+«Яка мені, сестро, морока.
+Трійняток-пташаточок маю,
+Чи ж рідні мої, я не знаю.
+Напевно, хтось третю дитину
+В гніздо потаємно підкинув.
+Здається, усі мені милі,
+Найбільше — оті, чорно-білі.
+А третє, хоч гарне… Та горе,
+Повіриш, якесь біло-чорне…»
+Скажіть, чи насправді морока
+Гризе білобоку сороку?`
+      },
+      {
+        title: "СЛИВА",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/109.jpg`,
+        text: `Слава сливу посадив,
+Поливати сам ходив.
+Трохи — сам, а трохи — злива,
+Щоб росла велика слива.`
+      },
+      {
+        title: "СУМНИЙ ПАВУЧОК",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/133.jpg`,
+        text: `Йшов по стежці, йшов
+Дивний павучок.
+Загубив свій шовк —
+Й нитки не знайшов.
+Був у мурашок,
+Обпитав пташок,
+Геть принишк і змовк
+Тихий павучок.
+Став би на стіжок,
+Глянув: гай прижовк.
+Як він не збагне, —
+Літо ж бабине!`
+      },
+      {
+        title: "МАТЕМАТИК",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/128.jpg`,
+        text: `Міряв берег довго рак,
+Приступав і так, і сяк,
+Що аж клешні перетерпли
+Рахувати кроки в метри.
+Не прийде з нулями в лад,
+Бо поміряв все назад.`
+      },
+      {
+        title: "ПЕРЕПІЛОЧКА",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/119.jpg`,
+        text: `Перепілочка —
+Нив сопілочка…
+З нею дружить тут
+Кожна квіточка,
+Кожна рісочка
+Змочить горлечко,
+Щоб співала
+На ціле полечко…
+Хто цю пісню
+Оберігатиме, —
+Буде доля йому
+Багатою.
+Хто навчиться
+Її розуміти, —
+Найщасливішим
+Буде, діти.`
+      },
+      {
+        title: "КАЧЕНЯТА",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/126.jpg`,
+        text: `Кряче качка на горбочку:
+— Розгубилися клубочки, —
+Всі мої сини і дочки.
+Чули каччині печалі?
+— Ви качаток не стрічали?..
+Кудкудаче чинно квочка:
+— Там, за річкою, клубочки.`
+      },
+      {
+        title: "НЕ РИБАЛЦІ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/123.jpg`,
+        text: `А на річці сонце грає —
+Певно, риба загоряє:
+П’ять смугастих окунів
+Стали вряд на мілині.
+Стережись, смугаста зграє,
+Бо на юшку упіймаю!
+Вмить від наших окунців
+Тільки кола по ріці.`
+      },
+      {
+        title: "У САДУ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/138.jpg`,
+        text: `У саду синицям сала
+Я підвісив півкружала.
+І скубуть синиці сміло —
+Несолоне, свіже, біле.
+Їжте, їжте, друзі-птиці,
+Я підсиплю ще й пшениці.`
+      },
+      {
+        title: "МЛИНЦІ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/120.jpg`,
+        text: `Мельник ладнає млина,
+Мабуть, молотиме нам.
+Мливо посипалось біло,
+Нумо, йому пособімо.
+Ми ж не малі мельничата
+Діда Омелька внучата.
+— Ой, ви мої молодці,
+Будуть вам нині млинці.`
+      },
+      {
+        title: "ЛАСТІВОЧА КАРУСЕЛЬ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/111.jpg`,
+        text: `Горобці — співці веселі —
+Влаштували каруселі…
+У дроти електрощогли
+Вітер дме на повні щоки
+І хитає вправо-вліво
+Всю ораву галасливу.
+Мимо ластівки літають,
+Погойдатись не сідають,
+Ждуть, що вигляне веселка —
+Ластівоча каруселька,
+Розгойда прудких пташинок
+Від землі аж до хмаринок.`
+      },
+      {
+        title: "Це уже не осінь...",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/135.jpg`,
+        text: `Це уже не осінь,
+Це ще не зима…
+Листя на порозі,
+Снігу ще нема.
+
+За хмарину сонце
+Голову хова…
+Та дивіться: що це,
+Що це — раз і два…
+
+Із тії хмаринки —
+Три, чотири, п’ять —
+Біленькі сніжинки
+Тихо вниз летять…
+
+Я б навчивсь лічити
+Десь до десяти…
+Та схопився вітер,
+Став сніжок мести.`
+      },
+      {
+        title: "КОТИК",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/108.jpg`,
+        text: `Причесавши чуб за вуха,
+Котик міря капелюха.
+Походжає по стежині,
+Наче в справжнім магазині.
+Одягне один і стане,
+У люстеречко загляне.
+Переміряв мо’, із сім.
+А вони — малі усі…
+Розсміявся пес: «Хи-хи,
+Хай ростуть ще… лопухи».`
+      },
+      {
+        title: "НЕВИДИМКО",
+        badge: "Ластівоча карусель • Вгадайка",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        riddleAnswer: "Вітерець",
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/154.jpg`,
+        text: `Я — хлопчик-невидимко, —
+Таке моє ім’я…
+То стишено, то гінко
+Живу на світі я…
+
+Усім дбайливим птицям
+Гніздечка колишу,
+Як малюку не спиться —
+Нашіптую «шу-шу»…
+
+Кінчаю всі я справи,
+Як гасне промінець…
+Моє імення справжнє —
+Вгадали?..
+Вітерець.`
+      },
+      {
+        title: "ТРОХИ НЕВЕСЕЛА ОПОВІДКА ПРО ГРИБА БОРОВИКА, ЯКИЙ ШУКАВ СОБІ ДРУЗІВ",
+        badge: "Ластівоча карусель • Оповідка",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy2-borovyk/140.jpg`,
+        text: `Жив у лісі
+всенький вік
+повнощокий Боровик.
+Поміж сосен і беріз
+тихо-мирно собі ріс,
+уникав очей чужих,
+сам з собою
+він дружив…
+
+Раз прокинувся він рано,
+вмився сріберним туманом,
+набакирив капелюха
+і пішов шукати друга,
+бо набридло
+йому в лісі
+жити, наче у горісі.
+
+Через глицю,
+поміж моху
+довго брів
+і смішно охав, —
+наколовся на ожину,
+поки вийшов на стежину.
+Гульк! — на дубі,
+що навпроти,
+метушиться звір пишнотий:
+гострі зубки,
+жвавий ротик,
+хвіст,
+як віяло вогнисте…
+Тільки що це?
+Мов намисто,
+сохнуть на шнурку з лози
+із грибочків… картузи.
+— Ні, — подумав Боровик, —
+це й мені — короткий вік…
+Та й утік.
+Повернувся упівкруга —
+знов подавсь
+шукати друга.
+
+Довго йшов,
+а мо’, й не дуже,
+між дерев
+стрімких і дужих…
+Ще ступив би
+кілька кроків —
+і зустрівся б ненароком
+з тим,
+кого шукав ввесь ранок.
+
+Та дарма отак старанно
+готувався привітатись!..
+Ледве встиг
+за кущ сховатись,
+як Хтось вийшов
+з-за ялинки:
+вся спина
+в тонких дротинках,
+а на них — опеньків ніжки
+й капелюшок сироїжки…
+
+Аж грибу забило дух:
+— Ух!
+Краще я в оцій окрузі
+пошукаю інших друзів.
+Де поволі,
+де впідстриб
+на галяву
+вийшов гриб
+і спинивсь біля осики…
+
+Раптом де взялось і звідки
+стільки всяких голосів, —
+Боровик злякався
+й сів.
+Але вже було запізно:
+Хтось погладив
+його ніжно,
+блиснув проти сонця ножик —
+і гриба поглинув кошик,
+де на дні
+тулились в тузі
+його родичі і друзі.
+
+Так закінчив грибний вік
+непосида Боровик…
+Хоч і шкода бідолашку, —
+і на серці, може, тяжко, —
+не сумуйте ви, будь ласка,
+це ж бо лиш звичайна казка.`
+      },
+      {
+        title: "СНІГУР",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/137.jpg`,
+        text: `Вибіг я сьогодні рано
+Прогулятися у дворик,
+А до мене враз багряно
+Засвітився світлофорик.
+
+Так яскраво палахкоче
+Своїм вогником іскристим,
+Мов мені сказати хоче
+Про такі пташині вісті:
+
+Що зима не забарилась.
+Що снігів нащедрувала,
+Що родина срібнокрила
+Бідувати дуже стала.
+
+— Зрозумів твою тривогу,
+Світлофоре — люба птице…
+Друзів кличу на підмогу
+Майструвати годівниці.`
+      },
+      {
+        title: "ЛІДА",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/110.jpg`,
+        text: `Ліда — дівчинка мала,
+Та до літа підросла…
+Просить в лійку воду влити,
+Буде квітам дощ робити.`
+      },
+      {
+        title: "ГРЕЧКА",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/115.jpg`,
+        text: `Гуси в гречці ґелґотіли,
+Гуси пастися хотіли…
+Гиля-гиля, гетьте, гуси,
+Не топчіть город Ганнусі.
+Пахне медом гречка-квітка, —
+Буде каша гарним діткам.`
+      },
+      {
+        title: "ВИШИВАЛЬНИЦЯ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/106.jpg`,
+        text: `Василинка наша зранку
+Вишивала вишиванку…
+Шила синіми шовками, —
+Іменини скоро в мами.`
+      },
+      {
+        title: "ХВИЛЯ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/127.jpg`,
+        text: `Хвалилась захвалена хвиля:
+— Я силою, знайте, всесильна.
+Захочу — й немов хворостину,
+Хиткий корабель перекину.
+І довго ще б хвиля хвалилась,
+Та хутко об берег розбилась.`
+      },
+      {
+        title: "ПОМІЧНИЦЯ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/114.jpg`,
+        text: `Полуниці окрай поля
+Ополола наша Поля.
+Потира від втоми спину:
+— Мам, хай сапа відпочине!?`
+      },
+      {
+        title: "ТУМАН",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/132.jpg`,
+        text: `Туман в траві стеріг отару,
+Не дасть отару на поталу.
+А тут над ставом засвітало,
+Отара — є, туман — розтанув.`
+      },
+      {
+        title: "ЛИН",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/131.jpg`,
+        text: `Лин лінивий ласий спати
+У своїй линовій хаті.
+Восени не забарився —
+З головою в мул зарився,
+Булькнув-вибулькнув повітря
+І заснув, либонь, до літа.`
+      },
+      {
+        title: "ХОМА",
+        badge: "Ластівоча карусель • Скоромовка",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/160.jpg`,
+        text: `Хитрунець, яких нема,
+Цей малий хом’як Хома.
+Вуха чують кожен порух,
+Хто зайде — Хома у нору.
+Сміх — та годі, ну й дивак…
+Хомо, хвостика сховай!..`
+      },
+      {
+        title: "НА БАШТАНІ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/116.jpg`,
+        text: `Діна з дідом на баштані
+Вибирали дині ранні.
+І для Діни-господині
+Дід віддав найбільші дині.`
+      },
+      {
+        title: "Вибіг Петрик за поріг...",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/107.jpg`,
+        text: `Вибіг Петрик за поріг,
+У руці — пухкий пиріг.
+Півник — стриб! — із моріжка,
+Хапнув в Петі пиріжка.
+Півник, правда, не скупився,
+З курочками поділився.`
+      },
+      {
+        title: "Грав у бубон ґречний грак...",
+        badge: "Ластівоча карусель • Скоромовка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/157.jpg`,
+        text: `Грав у бубон ґречний грак,
+Грів у груди бубна всяк.
+А вгорі ворона сіла
+Чорні крила розпустила:
+— Перестань гриміти, брате,
+Буду я диригувати.`
+      },
+      {
+        title: "Ліниві лежибоки...",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Гарбузи",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/160.jpg`,
+        text: `Ліниві лежибоки
+На сонці гріють боки.
+Їх кожен упізнає,
+Хто урожай збирає.`
+      },
+      {
+        title: "Заболів у зубра зуб...",
+        badge: "Ластівоча карусель • Скоромовка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/156.jpg`,
+        text: `Заболів
+У зубра зуб —
+В лузі зубр
+Обгриз лозу.
+Звір збагнув
+Вже зовсім
+Пізно:
+В зубра зуби
+Не залізні.`
+      },
+      {
+        title: "Гуляв ув озері на дні...",
+        badge: "Ластівоча карусель • Шарада",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Рак — сак",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/163.jpg`,
+        text: `Гуляв ув озері на дні
+І опинився в западні.
+Та ножиці розправив швидко
+І перерізав спритно сітку.`
+      },
+      {
+        title: "ЛОСЕНЯ",
+        badge: "Ластівоча карусель • Вірші",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        image: `${REPO_BASE}/sonyachnyy1-godynnyk/122.jpg`,
+        text: `У лосихи й лося
+Лосеня знайшлося.
+Насторожить вуха —
+Шум листочків слуха.
+Стане на горбочок —
+Хмару з’їсти хоче.
+Лиш в ріці копитця
+Мити ще боїться —
+Там щось волохате
+Ще за ногу хапне!`
+      },
+      {
+        title: "Слова ці легко відшукати...",
+        badge: "Ластівоча карусель • Шарада",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Сіни — сіно",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/164.jpg`,
+        text: `Слова ці легко відшукати,
+Те — в множині, те — в однині.
+Одне з них тулиться до хати,
+А друге — гірка на стерні.`
+      },
+      {
+        title: "Голубі віконечка, двері сині...",
+        badge: "Ластівоча карусель • Шарада",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Дім — дим",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `Голубі віконечка, двері сині,
+Як живеться весело тут родині.
+А коли лиш літеру змінити,
+Буде він клубочки в небо вити.`
+      },
+      {
+        title: "Сто дерев на повен зріст...",
+        badge: "Ластівоча карусель • Шарада",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Ліс — лис",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/165.jpg`,
+        text: `Сто дерев на повен зріст
+Одяглось у жовтий лист.
+Це туди, зачувши свист,
+Утікав рудючий хвіст.`
+      },
+      {
+        title: "Обох несуть Їх із діброви...",
+        badge: "Ластівоча карусель • Шарада",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Гриб — граб",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/165.jpg`,
+        text: `Обох несуть
+Їх із діброви:
+Цього — на суп,
+Того — на дрова.`
+      },
+      {
+        title: "Вправо — вліво, вліво — вправо...",
+        badge: "Ластівоча карусель • Шарада",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Коса — роса",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/164.jpg`,
+        text: `Вправо — вліво, вліво — вправо,
+І вляглись рядочком трави.
+Тільки блискітки-іскринки
+Мов розсипались із скриньки.`
+      },
+      {
+        title: "Без упину ходять пішки...",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Стрілки годинника",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `Без упину ходять пішки
+Дві сестрички-тонконіжки:
+Менша більшу доганя
+І щоночі, і щодня.`
+      },
+      {
+        title: "Малесенькі дробинки...",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Ноти",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/161.jpg`,
+        text: `Малесенькі дробинки,
+Ну хто їх ще не знає,
+Присядуть на драбинку
+І пісню зачинають.`
+      },
+      {
+        title: "Поки шию сорочину...",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Голка, нитка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `Поки шию сорочину,
+То мені не до спочину,
+Бо тягну я безупину
+Із клубочка павутину.`
+      },
+      {
+        title: "ПОВІТРЯНИЙ ГІМНАСТ",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: false,
+        riddleAnswer: "Павучок",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/168.jpg`,
+        text: `Берізки тут і тута,
+Між їхніх верховіть
+Малий атлет заплутав
+Міцну шовкову нить.
+
+Тоді донизу зиркнув, —
+Стрімка хитлива вись!..
+Сюди, немов до цирку,
+Сусіди всі зійшлись.
+
+Мурахи в коло стали,
+Сім тисяч комарів…
+Оце була вистава
+Спортивних номерів!..
+
+Доносив цирк зелений
+Лиш оплески до нас.
+Знайомий вам цей, певно,
+Повітряний гімнаст…`
+      },
+      {
+        title: "Він — не кіт...",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Місяць, Земля",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/167.jpg`,
+        text: `Він — не кіт,
+Вона — не мишка.
+Він круг неї
+Біга нишком.`
+      },
+      {
+        title: "На ялицю густокосу...",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Шишки",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/166.jpg`,
+        text: `На ялицю густокосу,
+На гілки її гнучкі
+Примостилось кирпоносих
+Вісімнадцять їжачків.
+
+Настовбурчили щетину,
+Дуже схожу на луску,
+Й розглядають цілу днину
+Перехожих у ліску.
+
+Де взялися верхолази,
+Верхолази-смільчаки?..
+Ну, гукнімо, друзі, разом:
+— Не звірята це — ...`
+      },
+      {
+        title: "Незнайомий чарівник...",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Мороз",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/159.jpg`,
+        text: `Незнайомий чарівник —
+Відгадайте: хто це?
+Нам насіяв осяйних
+Квітів на віконце.`
+      },
+      {
+        title: "Швидкохідний срібен плуг...",
+        badge: "Ластівоча карусель • Вгадайка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Літак",
+        image: `${REPO_BASE}/sonyachnyy4-lichylky/158.jpg`,
+        text: `Швидкохідний срібен плуг
+Поорав небесний луг.
+А хлоп’я гука: — Не так,
+То не плуг, а то…`
+      },
+      {
+        title: "У півнеба в два кінці...",
+        badge: "Ластівоча карусель • Загадка",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        riddleAnswer: "Веселка",
+        image: `${REPO_BASE}/sonyachnyy5-zagadky/163.jpg`,
+        text: `У півнеба в два кінці
+Виріс мостик-семицвіт.
+Зводили його без дощок
+Літнє сонце й теплий дощик.`
+      },
+      {
+        title: "Буде літерам навчати...",
+        badge: "Ластівоча карусель • Акровірш",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "БУКВАР",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/141.jpg`,
+        text: `Буде літерам навчати
+Усіх хлопчиків й дівчаток.
+Кличе їх, малят, якраз
+Восени у перший клас.
+А найперш по ньому діти
+Радо мову будуть вчити.`
+      },
+      {
+        title: "Хутко, жваво біле-біле...",
+        badge: "Ластівоча карусель • Акровірш",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "ХМАРКА",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/145.jpg`,
+        text: `Хутко, жваво біле-біле
+Мимо козенятко бігло.
+А тоді раптово стало,
+Ріжки в сонечко наставило.
+Кликав козенятко вітер
+Аж на луг, де трави й квіти.`
+      },
+      {
+        title: "М’яко-м’якенько скачу...",
+        badge: "Ластівоча карусель • Акровірш",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "М’ЯЧ",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/142.jpg`,
+        text: `М’яко-м’якенько скачу
+Я з дітками досхочу,
+Часто б’ють, а я мовчу.`
+      },
+      {
+        title: "Хитаються жита чубаті...",
+        badge: "Ластівоча карусель • Акровірш",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "ХЛІБ",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/149.jpg`,
+        text: `Хитаються жита чубаті,
+Ланами котяться за обрій…
+І світиться у кожній хаті
+Багатого врожаю образ.`
+      },
+      {
+        title: "Красуються палаци превеличні...",
+        badge: "Ластівоча карусель • Акровірш",
+        chapter: "Ластівоча карусель",
+        untitled: true,
+        acroAnswer: "КРАН",
+        image: `${REPO_BASE}/sonyachnyy3-akrovirshi/143.jpg`,
+        text: `Красуються палаци превеличні,
+Ростуть нові будівлі край дороги…
+А тільки без моєї допомоги
+Не обійдеться жоден будівничий.`
+      }
+    ];
+
+    const poemsData = [
+      ...doviraPart1,
+      ...doviraPart2,
+      ...doviraPart3And4
+    ];
+
+    let activeChapter = 'ALL';
+    const listEl = document.getElementById('poemList');
+    const searchInput = document.getElementById('searchInput');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const counterEl = document.getElementById('poemCounter');
+    const appEl = document.getElementById('readerApp');
+
+    function updateTabCounts() {
+      const c1 = poemsData.filter(p => p.chapter === 'Хай вам буде на пам’ять світло!..').length;
+      const c2 = poemsData.filter(p => p.chapter === 'Вербниця').length;
+      const c3 = poemsData.filter(p => p.chapter === 'Сонячний годинник').length;
+      const c4 = poemsData.filter(p => p.chapter === 'Ластівоча карусель').length;
+
+      document.getElementById('tabAll').innerText = `Уся збірка (${poemsData.length})`;
+      document.getElementById('tabCh1').innerText = `✨ Хай вам буде на пам’ять світло!.. (${c1})`;
+      document.getElementById('tabCh2').innerText = `🌿 Вербниця (${c2})`;
+      document.getElementById('tabCh3').innerText = `☀️ Сонячний годинник (${c3})`;
+      document.getElementById('tabCh4').innerText = `🕊 Ластівоча карусель (${c4})`;
+    }
+
+    function formatAcrosticHTML(text) {
+      return text.split('\n').map(line => {
+        if (!line.trim()) return line;
+        return line.replace(/^([А-ЯІЇЄҐа-яіїєґ])/, '<span class="acro-first">$1</span>');
+      }).join('\n');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderPoems() {
+      const query = searchInput.value.toLowerCase().trim();
+      listEl.innerHTML = '';
+      let count = 0;
+
+      poemsData.forEach((poem, index) => {
+        if (activeChapter !== 'ALL' && poem.chapter !== activeChapter) {
+          return;
+        }
+
+        const searchable = `${poem.title} ${poem.badge || ''} ${poem.chapter} ${poem.epigraph || ''} ${poem.text} ${poem.acroAnswer || ''} ${poem.riddleAnswer || ''}`.toLowerCase();
+        if (query && !searchable.includes(query)) {
+          return;
+        }
+        count++;
+
+        const item = document.createElement('div');
+        item.className = 'poem-item';
+        const hasImage = Boolean(poem.image && poem.image.trim());
+        const formattedText = poem.acroAnswer ? formatAcrosticHTML(poem.text) : poem.text;
+        const answerText = poem.acroAnswer || poem.riddleAnswer || '';
+        const safeTitle = escapeAttr(poem.title);
+
+        item.innerHTML = `
+          <button class="poem-header" onclick="togglePoem(this)">
+            <span class="poem-title-row">
+              <span class="poem-num">${index + 1}.</span>
+              <span>${poem.title}</span>
+              <span class="badge">${poem.badge}</span>
+            </span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="poem-body">
+            <div class="poem-grid ${!hasImage ? 'no-art' : ''}">
+              ${hasImage ? `<div class="poem-art"><img src="${poem.image}" alt="${safeTitle}" loading="lazy" onclick="openLightbox(this.src, this.alt)"></div>` : ''}
+              <div>
+                ${!poem.untitled ? `<div class="poem-inner-title">${poem.title}</div>` : ''}
+                ${poem.epigraph ? `<div class="poem-epigraph">${poem.epigraph}</div>` : ''}
+                <div class="poem-text">${formattedText}</div>
+                ${answerText ? `<div class="answer-box" id="ans-${index}"><strong>Відгадка:</strong> ${answerText}</div>` : ''}
+                ${poem.footnote ? `<div class="poem-footnote">${poem.footnote}</div>` : ''}
+                <div class="poem-actions">
+                  ${poem.acroAnswer ? `<button class="action-btn hint-btn" onclick="toggleAcro(${index}, this)">🔍 Підсвітити відгадку</button>` : ''}
+                  ${poem.riddleAnswer ? `<button class="action-btn hint-btn" onclick="toggleRiddle(${index}, this)">💡 Показати відгадку</button>` : ''}
+                  <button class="action-btn" onclick="copyPoem(${index}, this)">📋 Копіювати твір</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      counterEl.innerText = `Творів: ${count} із ${poemsData.length}`;
+      emptyMsg.style.display = count === 0 ? 'block' : 'none';
+    }
+
+    function setChapter(chap, btn) {
+      activeChapter = chap;
+      document.querySelectorAll('.sec-tab').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderPoems();
+    }
+
+    function togglePoem(btn) {
+      const currentItem = btn.parentElement;
+      const wasOpen = currentItem.classList.contains('open');
+      document.querySelectorAll('.poem-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) currentItem.classList.add('open');
+    }
+
+    function toggleAcro(idx, btn) {
+      const body = btn.closest('.poem-body');
+      const ansBox = document.getElementById(`ans-${idx}`);
+      const isShown = body.classList.toggle('show-acro');
+      if (ansBox) ansBox.classList.toggle('visible', isShown);
+      btn.innerText = isShown ? '🙈 Сховати відгадку' : '🔍 Підсвітити відгадку';
+    }
+
+    function toggleRiddle(idx, btn) {
+      const ansBox = document.getElementById(`ans-${idx}`);
+      if (!ansBox) return;
+      const isShown = ansBox.classList.toggle('visible');
+      btn.innerText = isShown ? '🙈 Сховати відгадку' : '💡 Показати відгадку';
+    }
+
+    function setMode(mode) {
+      if (mode === 'text') {
+        appEl.classList.add('text-only');
+        document.getElementById('btnTextOnly').classList.add('active');
+        document.getElementById('btnWithArt').classList.remove('active');
+      } else {
+        appEl.classList.remove('text-only');
+        document.getElementById('btnWithArt').classList.add('active');
+        document.getElementById('btnTextOnly').classList.remove('active');
+      }
+    }
+
+    function copyPoem(idx, btn) {
+      const poem = poemsData[idx];
+      const header = poem.untitled ? '***' : poem.title;
+      const fullText = `${header}\n\n${poem.text}\n\n— Михайло Дубов (зі збірки «Довіра», 1998)`;
+      const oldText = btn.innerText;
+
+      function showSuccess() {
+        btn.innerText = '✅ Скопійовано!';
+        setTimeout(() => { btn.innerText = oldText; }, 1800);
+      }
+
+      function fallbackCopy() {
+        const textarea = document.createElement('textarea');
+        textarea.value = fullText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showSuccess();
+        } catch (e) {
+          btn.innerText = '❌ Не вдалося';
+          setTimeout(() => { btn.innerText = oldText; }, 1800);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullText).then(showSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // Лайтбокс
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('artLightbox');
+      const img = document.getElementById('lightboxImg');
+      const cap = document.getElementById('lightboxCaption');
+      img.src = src;
+      img.alt = caption || '';
+      cap.innerText = caption || '';
+      lb.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target && e.target.id === 'lightboxImg') return;
+      const lb = document.getElementById('artLightbox');
+      lb.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    searchInput.addEventListener('input', renderPoems);
+    updateTabCounts();
+    renderPoems();
+  </script>
+</body>
+</html>
