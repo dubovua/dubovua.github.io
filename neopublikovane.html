@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>З неопублікованого — Михайло Дубов</title>
+  <meta name="description" content="Вірші Михайла Дубова, що не ввійшли до основних збірок: архівні публікації, віднайдені в періодиці 1998 року.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    .book-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 26px 30px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+    }
+
+    /* ВЕРХНЯ НАВІГАЦІЯ */
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #6B5738;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 6px 14px;
+      border-radius: 18px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .nav-pill.active {
+      background: #8D7248;
+      border-color: #8D7248;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    /* КАРТКА ЗБІРКИ У ШАПЦІ */
+    .book-header-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 185px 185px 1fr;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .cover-box {
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 8px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .cover-box img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .cover-caption {
+      font-size: 12px;
+      color: #6E6A5F;
+      margin-top: 8px;
+      display: block;
+    }
+    .scan-thumb {
+      cursor: pointer;
+    }
+    .scan-thumb:hover {
+      border-color: #9E8256;
+      box-shadow: 0 4px 12px rgba(60, 48, 28, 0.08);
+    }
+
+    .book-meta-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .meta-tag {
+      align-self: flex-start;
+      font-size: 12px;
+      color: #7D643E;
+      background: #F4EFE4;
+      border: 1px solid #E5DEC9;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .book-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #7D643E;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .biblio-box {
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #4A473F;
+      line-height: 1.5;
+    }
+    .biblio-box strong {
+      color: #2F2E2A;
+    }
+    .desc-text {
+      font-size: 15px;
+      color: #2F2E2A;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn-primary-brown {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #8D7248;
+      color: #FFFFFF;
+      border: 1px solid #8D7248;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary-brown:hover {
+      background: #755D38;
+    }
+    .btn-secondary-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #4A473F;
+      border: 1px solid #D8CEBC;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-secondary-light:hover {
+      background: #F4EFE4;
+      border-color: #9E8256;
+    }
+
+    /* ПАНЕЛЬ ПОШУКУ ТА РЕЖИМІВ */
+    .controls-bar {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .search-input-wrap {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid #D8CEBC;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #2F2E2A;
+      background: #FAF7F0;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-input:focus {
+      border-color: #8D7248;
+      background: #FFFFFF;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: #8D7248;
+      pointer-events: none;
+    }
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .poems-counter {
+      font-size: 13.5px;
+      color: #6E6A5F;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #FAF7F0;
+      border: 1px solid #D8CEBC;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #6E6A5F;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: #8D7248;
+      color: #FFFFFF;
+    }
+
+    /* СПИСОК-АКОРДЕОН ВІРШІВ */
+    .poems-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .poem-item {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .poem-item.open {
+      border-color: #B8A37E;
+    }
+    .poem-header {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .poem-header:hover {
+      background: #FAF7F0;
+    }
+    .poem-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .poem-num {
+      font-size: 13px;
+      color: #8D7248;
+      min-width: 20px;
+    }
+    .poem-name {
+      font-family: 'Georgia', serif;
+      font-size: 16.5px;
+      font-weight: bold;
+      color: #2F2E2A;
+    }
+    .poem-arrow {
+      font-size: 12px;
+      color: #8D7248;
+      transition: transform 0.2s;
+    }
+    .poem-item.open .poem-arrow {
+      transform: rotate(180deg);
+    }
+
+    .poem-body {
+      display: none;
+      padding: 20px 24px 24px;
+      border-top: 1px solid #EDE4D3;
+      background: #FFFFFF;
+    }
+    .poem-item.open .poem-body {
+      display: block;
+    }
+    .poem-content-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 28px;
+      align-items: flex-start;
+    }
+    .poem-content-grid.text-only {
+      grid-template-columns: 1fr;
+    }
+    .poem-illus {
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FAF7F0;
+      box-shadow: 0 3px 10px rgba(60, 48, 28, 0.05);
+      cursor: pointer;
+    }
+    .poem-illus img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .poem-content-grid.text-only .poem-illus {
+      display: none;
+    }
+    .poem-text-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .poem-verses {
+      font-family: 'Georgia', serif;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #2F2E2A;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .poem-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #7D643E;
+      font-style: italic;
+    }
+    .poem-divider {
+      border: 0;
+      border-top: 1px dashed #E2D9C8;
+      margin: 18px 0 14px;
+    }
+    .poem-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid #D8CEBC;
+      background: #FAF7F0;
+      color: #4A473F;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover {
+      background: #8D7248;
+      border-color: #8D7248;
+      color: #FFFFFF;
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 28px;
+      background: #FFFFFF;
+      border: 1px dashed #D8CEBC;
+      border-radius: 10px;
+      color: #6E6A5F;
+      font-size: 14.5px;
+    }
+
+    /* ЛАЙТБОКС */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 22, 18, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-box {
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .lb-img-wrap {
+      background: #1E1C19;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 75vh;
+      display: block;
+    }
+    .lb-caption {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2F2E2A;
+    }
+    .lb-btn {
+      margin-top: 12px;
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 7px;
+      border: 1px solid #D8CEBC;
+      background: #FFFFFF;
+      color: #2F2E2A;
+      cursor: pointer;
+    }
+    .lb-btn:hover {
+      border-color: #8D7248;
+      background: #F0E9DC;
+    }
+
+    @media (max-width: 860px) {
+      .book-header-card {
+        grid-template-columns: 1fr 1fr;
+      }
+      .book-meta-info {
+        grid-column: span 2;
+      }
+      .poem-content-grid {
+        grid-template-columns: 240px 1fr;
+        gap: 20px;
+      }
+    }
+    @media (max-width: 640px) {
+      .book-wrapper {
+        padding: 16px;
+      }
+      .book-header-card {
+        grid-template-columns: 1fr;
+      }
+      .book-meta-info {
+        grid-column: span 1;
+      }
+      .poem-content-grid {
+        grid-template-columns: 1fr;
+      }
+      .poem-illus {
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="book-wrapper">
+
+      <!-- ВЕРХНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
+      <div class="hero-top">
+        <a class="nav-pill" href="index.html">← На головну</a>
+        <div class="nav-group">
+          <a class="nav-pill" href="verbytsya.html">Вербниця</a>
+          <a class="nav-pill" href="sonyachnyy-hodynnyk.html">Сонячний годинник</a>
+          <a class="nav-pill" href="dovira.html">Довіра</a>
+          <a class="nav-pill" href="svitankove-suholossya.html">Світанкове суголосся</a>
+          <a class="nav-pill active" href="neopublikovane.html">З неопублікованого</a>
+        </div>
+      </div>
+
+      <!-- КАРТКА ЗБІРКИ -->
+      <div class="book-header-card">
+        <div class="cover-box scan-thumb" onclick="openLightbox('assets/img/scan_neopubl.jpg', 'Газетний першодрук у рубриці «З неопублікованого» («Володимирецький вісник», листопад 1998 р.)')">
+          <img src="assets/img/scan_neopubl.jpg" alt="Газетна вирізка 1998">
+          <span class="cover-caption">Першодрук у пресі (1998)</span>
+        </div>
+
+        <div class="cover-box scan-thumb" onclick="openLightbox('assets/img/neopublikovane_cover.jpg', 'Ілюстрація порталу до розділу «З неопублікованого»')">
+          <img src="assets/img/neopublikovane_cover.jpg" alt="Ілюстрація порталу">
+          <span class="cover-caption">Ілюстрація порталу</span>
+        </div>
+
+        <div class="book-meta-info">
+          <span class="meta-tag">1998 • Архівні публікації поза збірками</span>
+          <h1 class="book-title">«З неопублікованого»</h1>
+          <div class="biblio-box">
+            <strong>Джерело публікації:</strong> Дубов М. А. З неопублікованого: [Добірка поезій] // Володимирецький вісник. — 1998. — Листопад. — (До 40-річчя від дня народження поета).
+          </div>
+          <p class="desc-text">
+            Ліричні поезії Михайла Дубова, що не ввійшли до основних книжкових видань і були вперше оприлюднені з домашнього архіву на сторінках районної газети восени 1998 року.
+          </p>
+          <div class="header-actions">
+            <button class="btn-primary-brown" onclick="openLightbox('assets/img/scan_neopubl.jpg', 'Газетний першодрук у рубриці «З неопублікованого» (1998)')">
+              🔍 Переглянути скан газети
+            </button>
+            <a class="btn-secondary-light" href="index.html#books">
+              📖 Усі збірки читальної зали
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПАНЕЛЬ ПОШУКУ ТА ПЕРЕМИКАЧ РЕЖИМУ -->
+      <div class="controls-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="poemSearch" class="search-input" placeholder="Пошук за назвою або рядком із вірша...">
+        </div>
+        <div class="controls-right">
+          <span class="poems-counter" id="poemsCounter">Віршів: 3 із 3</span>
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnWithIllus" onclick="setViewMode('illus')">🖼 З ілюстраціями</button>
+            <button class="mode-btn" id="btnTextOnly" onclick="setViewMode('text')">📄 Тільки текст</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- СПИСОК ВІРШІВ -->
+      <div class="poems-list" id="poemsList">
+
+        <!-- Вірш 1 -->
+        <div class="poem-item open" data-search="І на коротку мить вагання Мені не удалося ще Здолати притягання Ходи твоєї і очей">
+          <div class="poem-header" onclick="togglePoem(this)">
+            <div class="poem-title-row">
+              <span class="poem-num">1.</span>
+              <span class="poem-name">І на коротку мить вагання…</span>
+            </div>
+            <span class="poem-arrow">▼</span>
+          </div>
+          <div class="poem-body">
+            <div class="poem-content-grid">
+              <div class="poem-illus" onclick="openLightbox('assets/img/neopublikovane/1.jpg', 'Ілюстрація до вірша «І на коротку мить вагання…»')">
+                <img src="assets/img/neopublikovane/1.jpg" alt="І на коротку мить вагання">
+              </div>
+              <div class="poem-text-col">
+                <pre class="poem-verses">І на коротку мить вагання
+Мені не удалося ще
+Здолати […] притягання
+Ходи твоєї і очей.
+
+О вже не бачить твої губи!
+Того шаленства — цілувать.
+Вони життя моє і згуба.
+Схилилась нижче голова.
+
+Я перестав думать навіть
+Про інші очі і про дні.
+Із тою дівчина поставою
+Не сходить з погляду мені.</pre>
+                <div class="poem-note">* У газетному першодруку 1998 року в третьому рядку першої строфи є типографський непродрук на місці одного двоскладового слова.</div>
+                <hr class="poem-divider">
+                <div class="poem-actions">
+                  <button class="btn-copy" onclick="copyPoem(this, 'І на коротку мить вагання…')">📋 Копіювати вірш</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вірш 2 -->
+        <div class="poem-item" data-search="З шляхів життя невдача не зіб’є Того хто проходив по них немало Дивак я думав відаю себе">
+          <div class="poem-header" onclick="togglePoem(this)">
+            <div class="poem-title-row">
+              <span class="poem-num">2.</span>
+              <span class="poem-name">З шляхів життя невдача не зіб’є…</span>
+            </div>
+            <span class="poem-arrow">▼</span>
+          </div>
+          <div class="poem-body">
+            <div class="poem-content-grid">
+              <div class="poem-illus" onclick="openLightbox('assets/img/neopublikovane/2.jpg', 'Ілюстрація до вірша «З шляхів життя невдача не зіб’є…»')">
+                <img src="assets/img/neopublikovane/2.jpg" alt="З шляхів життя невдача не зіб’є">
+              </div>
+              <div class="poem-text-col">
+                <pre class="poem-verses">З шляхів життя невдача не зіб’є
+Того, хто проходив по них немало.
+Дивак, я думав — відаю себе,
+А вийшло, що мене ти більше знала.
+
+І коли впав, ти руку подала,
+Не тільки подала — зняла на ноги.
+Не просто поруч ти завжди була —
+Ділила разом болі і тривоги.
+
+Між нами наче й не було межі.
+Дививсь у вічі — а тебе не бачив.
+Я тільки радістю своєю жив
+Чи новою нежданою невдачею.</pre>
+                <hr class="poem-divider">
+                <div class="poem-actions">
+                  <button class="btn-copy" onclick="copyPoem(this, 'З шляхів життя невдача не зіб’є…')">📋 Копіювати вірш</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вірш 3 -->
+        <div class="poem-item" data-search="ЗУСТРІЧ Чого я жду не буде А що було не вернеш Ховаєшся за кривдою Немов за паранджою">
+          <div class="poem-header" onclick="togglePoem(this)">
+            <div class="poem-title-row">
+              <span class="poem-num">3.</span>
+              <span class="poem-name">ЗУСТРІЧ</span>
+            </div>
+            <span class="poem-arrow">▼</span>
+          </div>
+          <div class="poem-body">
+            <div class="poem-content-grid">
+              <div class="poem-illus" onclick="openLightbox('assets/img/neopublikovane/3.jpg', 'Ілюстрація до вірша «ЗУСТРІЧ»')">
+                <img src="assets/img/neopublikovane/3.jpg" alt="ЗУСТРІЧ">
+              </div>
+              <div class="poem-text-col">
+                <pre class="poem-verses">«Чого я жду — не буде,
+А що було — не вернеш?»
+Давно собі і людям
+Не віриш ти, не віриш.
+
+Ховаєшся за кривдою,
+Немов за паранджою.
+Душу тобі відкрити б,
+Та стала ти чужою.
+
+Скажи, хто покалічив
+Такий твій образ гожий?
+Хто не по-чоловічи
+Красу убить так може?
+
+Невже добра він зичить,
+Той вірний і єдиний,
+З яким була щасливою
+Ти кожну мить-годину?
+
+Не плачеш ти? Що мають…
+Сміються твої очі.
+Колись я закричав би,
+А зараз просто змовчу.</pre>
+                <hr class="poem-divider">
+                <div class="poem-actions">
+                  <button class="btn-copy" onclick="copyPoem(this, 'ЗУСТРІЧ')">📋 Копіювати вірш</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="empty-search" id="emptySearch">
+        За вашим запитом віршів не знайдено. Спробуйте змінити пошукове слово.
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- ЛАЙТБОКС -->
+  <div class="lightbox" id="portalLightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lb-box">
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <div class="lb-caption" id="lbCap"></div>
+      <button class="lb-btn" onclick="closeLightbox()">✕ Закрити</button>
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    // Розкриття/згортання вірша
+    function togglePoem(headerEl) {
+      const item = headerEl.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // Перемикач "З ілюстраціями" / "Тільки текст"
+    function setViewMode(mode) {
+      const grids = document.querySelectorAll('.poem-content-grid');
+      const btnIllus = document.getElementById('btnWithIllus');
+      const btnText = document.getElementById('btnTextOnly');
+
+      if (mode === 'text') {
+        grids.forEach(g => g.classList.add('text-only'));
+        btnText.classList.add('active');
+        btnIllus.classList.remove('active');
+      } else {
+        grids.forEach(g => g.classList.remove('text-only'));
+        btnIllus.classList.add('active');
+        btnText.classList.remove('active');
+      }
+    }
+
+    // Живий пошук по віршах
+    const searchInput = document.getElementById('poemSearch');
+    const poemItems = document.querySelectorAll('.poem-item');
+    const counterEl = document.getElementById('poemsCounter');
+    const emptyEl = document.getElementById('emptySearch');
+
+    searchInput.addEventListener('input', function () {
+      const query = this.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      poemItems.forEach(item => {
+        const title = item.querySelector('.poem-name').innerText.toLowerCase();
+        const text = item.querySelector('.poem-verses').innerText.toLowerCase();
+        const match = !query || title.includes(query) || text.includes(query);
+
+        item.style.display = match ? 'block' : 'none';
+        if (match) {
+          visibleCount++;
+          if (query) item.classList.add('open');
+        }
+      });
+
+      counterEl.innerText = `Віршів: ${visibleCount} із ${poemItems.length}`;
+      emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+
+    // Копіювання вірша
+    function copyPoem(btn, title) {
+      const col = btn.closest('.poem-text-col');
+      const verses = col.querySelector('.poem-verses').innerText;
+      const headerTitle = title.endsWith('…') ? '' : title + '\n\n';
+      const fullText = `${headerTitle}${verses}\n\n— Михайло Дубов (З неопублікованого)`;
+
+      navigator.clipboard.writeText(fullText).then(() => {
+        const prevText = btn.innerHTML;
+        btn.innerHTML = '✅ Скопійовано';
+        setTimeout(() => { btn.innerHTML = prevText; }, 1500);
+      });
+    }
+
+    // Лайтбокс
+    function openLightbox(src, caption) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').innerText = caption;
+      document.getElementById('portalLightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('portalLightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
