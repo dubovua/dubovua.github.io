@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Публіцистика та літературна критика — Михайло Дубов</title>
+  <meta name="description" content="Публіцистичні статті та літературна критика Михайла Дубова: педагогічно-краєзнавча праця «Біля замулених джерел» (1988) та рецензія «Світло минувших віків» (1989).">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    .articles-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 28px 30px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.7;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .section-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .page-header {
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .page-subtitle {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: #4A473F;
+      margin-bottom: 14px;
+    }
+
+    /* Швидка навігація між статтями */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .quick-link {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .quick-link:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+
+    /* Картки статей */
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .article-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
+      border-radius: 10px;
+      padding: 24px 26px;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
+      scroll-margin-top: 24px;
+    }
+    .article-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #EFE8DA;
+    }
+    .article-header-info {
+      flex: 1 1 500px;
+    }
+    .article-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .article-date {
+      display: inline-block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #7D643E;
+      background: #F0E9DC;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .article-genre {
+      display: inline-block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: #5C574E;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .article-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #2F2E2A;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .article-lead {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      font-style: italic;
+      color: #5A554C;
+    }
+
+    /* Мініатюра газетного скану праворуч у шапці статті */
+    .article-scan-box {
+      flex: 0 0 180px;
+      border: 1px solid #E2D9C8;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FAF7F0;
+      cursor: zoom-in;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .article-scan-box:hover {
+      border-color: #9E8256;
+    }
+    .article-scan-box img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .article-scan-box:hover img {
+      transform: scale(1.03);
+    }
+    .article-scan-label {
+      display: block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11.5px;
+      color: #7D643E;
+      padding: 5px 8px;
+      background: #F0E9DC;
+      border-top: 1px solid #E2D9C8;
+    }
+
+    /* Текст статті */
+    .article-body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.8px;
+      color: #2F2E2A;
+      line-height: 1.75;
+    }
+    .article-body p {
+      margin-bottom: 13px;
+      text-indent: 1.5em;
+    }
+    .article-body p:last-of-type {
+      margin-bottom: 0;
+    }
+    .article-source {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #E2D9C8;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #6B655B;
+    }
+
+    /* Нижній блок переходу */
+    .bottom-box {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .bottom-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      color: #2F2E2A;
+      flex: 1 1 420px;
+    }
+    .bottom-text strong {
+      color: #7D643E;
+    }
+    .bottom-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: #FAF7F0;
+      border: 1px solid #9E8256;
+      color: #7D643E;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      transition: all 0.2s;
+    }
+    .btn-link:hover {
+      background: #F0E9DC;
+    }
+
+    /* Лайтбокс для перегляду сканів */
+    .photo-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 22, 18, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .photo-lightbox.open {
+      display: flex;
+    }
+    .photo-lightbox-inner {
+      max-width: 92vw;
+      max-height: 90vh;
+      text-align: center;
+      cursor: default;
+    }
+    .photo-lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 8px;
+      border: 2px solid #E2D9C8;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      display: block;
+      margin: 0 auto;
+    }
+    .photo-lightbox-caption {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      color: #FAF7F0;
+      margin-top: 10px;
+    }
+    .photo-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: #FAF7F0;
+      color: #2F2E2A;
+      border: 1px solid #9E8256;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 780px) {
+      .articles-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
+      .article-card { padding: 18px 16px; }
+      .article-scan-box { flex: 1 1 100%; }
+      .article-scan-box img { height: 150px; }
+      .page-title { font-size: 24px; }
+      .article-title { font-size: 21px; }
+      .article-body { font-size: 15px; }
+      .bottom-buttons { width: 100%; }
+      .btn-link { flex: 1 1 auto; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="articles-wrapper">
+      <div class="hero-top">
+        <a class="nav-pill" href="index.html">← На головну</a>
+        <span class="section-badge">Спадщина • Статті та критика</span>
+      </div>
+
+      <div class="page-header">
+        <h1 class="page-title">Публіцистика та літературна критика</h1>
+        <p class="page-subtitle">Окрім поетичної творчості, Михайло Дубов працював учителем-словесником, заступником директора Зеленівської школи та журналістом. У цьому розділі зібрано його збережені статті на захист рідної мови й культури Полісся та літературно-критичні роздуми.</p>
+      </div>
+
+      <nav class="quick-nav" aria-label="Перехід до статей">
+        <a class="quick-link" href="#bilya-zamulenykh-dzherel">1. «Біля замулених джерел» (1988)</a>
+        <a class="quick-link" href="#svitlo-mynuvshykh-vikiv">2. «Світло минувших віків» (1989)</a>
+      </nav>
+
+      <div class="articles-list">
+
+        <!-- Стаття 1 -->
+        <article class="article-card" id="bilya-zamulenykh-dzherel">
+          <div class="article-header">
+            <div class="article-header-info">
+              <div class="article-meta-row">
+                <span class="article-date">1988 рік</span>
+                <span class="article-genre">Педагогічна публіцистика</span>
+              </div>
+              <h2 class="article-title">Біля замулених джерел</h2>
+              <p class="article-lead">Роздуми вчителя-словесника про становище української мови в школах Полісся, мовну культуру педагогів та необхідність збереження народного фольклору.</p>
+            </div>
+            <div class="article-scan-box">
+              <img src="assets/img/press/press-1993-11-20-narodnyj-uchytel-2.jpg" alt="Газетна публікація статті Михайла Дубова «Біля замулених джерел» («Народний учитель», № 4, 20 листопада 1993 р., с. 2)" loading="lazy">
+              <span class="article-scan-label">🔍 Газетний скан (1993)</span>
+            </div>
+          </div>
+
+          <div class="article-body">
+            <p>Не можу мовчати. Хочеться висловити і власну тривогу за долю рідної мови, культури, історії. Хоч би тому, що сам певною мірою до того причетний.</p>
+            <p>Зрештою, хто-небудь закине докір: мовляв, нічого хвилюватися, бо ж українських шкіл на Поліссі не меншає і функціонування рідної мови у нашому краї не знижується. На перший погляд усе так. Однак маю міркування, що не все гаразд по цьому питанню і в нас.</p>
+            <p>Розпочну з того, з чим добре обізнаний. За останні п’ять років я особисто не пам’ятаю жодного районного педагогічного зібрання (конференції, семінару), яке б наважилося висвітлити невідкладні питання патріотичного виховання засобами рідного слова, народної пісні тощо.</p>
+            <p>А між тим, поліпшення викладання української мови і в нас потребує невідкладності хоч би тому, що випускники шкіл з такою легкістю цураються рідного слова десь у міському середовищі або миттєво стають поборниками західної масової культури.</p>
+            <p>Звичайно, батьки у нас ще не пишуть заяв на звільнення своїх дітей від вивчення рідної мови. Але до того могло б дійти. Адже наші випускники вчаться у багатьох вищих та середніх спеціальних закладах республіки, де практично усі предмети викладаються російською мовою. Виконуючи функції заступника директора школи, не можу не помічати й того, у які нерівноправні умови поставлена робота усіх трьох словесників: українського, російського і німецького. З повною відповідальністю можу стверджувати, що поділ класів на групи при викладанні російської і німецької мов, трудового навчання в корені несправедливий. Так само, як і надбавка до ставки російським словесникам. Не зичу зла моїм колегам, однак часто спостерігав, що результативність викладання російської мови значною мірою залежить від ефективності роботи вчителя рідної (української) мови. Тому надмірне перевантаження в роботі (аж на 15 процентів) ще ні в кого не відчув.</p>
+            <p>Не повинні стояти осторонь назрілих проблем і вчителі історії, географії, образотворчого мистецтва, музики. Чули б ви, що за пісенні «шедеври» лунають на уроках музики і шкільних концертах, починаючи від «Старой мельницы» і кінчаючи тим, що окрім псування естетичних смаків для дітей, нічого не приносять.</p>
+            <p>Такі ж негаразди є і у викладанні образотворчого мистецтва. Предмет взагалі, я переконаний, у більшості шкіл для вчителів є довантаженням до основної роботи (тобто додаток до зарплати). Про яке естетичне виховання може йти мова, коли не тільки учні, а й педагоги роками не бувають на виставках живопису чи скульптури?.. Будьмо відвертими: хто з нас, буваючи на ярмарках у великих містах, завертав до картинної галереї чи літературно-меморіального музею? То ж нема чого дивуватись від учнівських відповідей, що Ван Гог — нападаючий голландської футбольної збірної, а слово «Ермітаж» мало хто з них правильно вимовляє й пише.</p>
+            <p>Ще одне, вкрай важливе питання, хотілося порушити. Це культура мови, культура спілкування у вчительському середовищі. Саме так, я не помилюсь. Вчитель на селі здавна був зразком інтелігентності у всіх відношеннях. Нині ж нерідко яких тільки словесних бур’янів не почуєш з уст наставників, особливо у позаурочний час. А між тим саме від нас має йти висока мовна культура.</p>
+            <p>Накінець хочу поділитись конкретними пропозиціями: знехтувати у цьому навчальному році практичним розподілом годин на гурткову роботу у школах з ухилом гуманітарно-естетичним; відкрити гуртки поглибленого вивчення рідної мови, фольклорні, історії рідного краю, народних промислів; періодично проводити районні учнівські фестивалі народної пісні, виставки робіт місцевих умільців.</p>
+            <p>Хочеться побажати, щоб у практику роботи шкіл міцно ввійшли тижні рідної і російської мов, фольклорні та діалектологічні експедиції по району з метою запису багатих перлин народної творчості. Переконаний, що у нас є про що співати, що досліджувати, чим гордитися і що шанувати. Ми, вчителі, найбільшою мірою причетні до того, щоб тривога за долю рідної мови, культури назавжди відійшла в небуття.</p>
+          </div>
+
+          <div class="article-source">
+            <strong>Джерело:</strong> Михайло Дубов. «Біля замулених джерел» (1988 р., скорочено). Опубліковано у спецвипуску газети відділу освіти Володимирецької райдержадміністрації «Народний учитель», № 4, 20 листопада 1993 р., с. 2.
+          </div>
+        </article>
+
+        <!-- Стаття 2 -->
+        <article class="article-card" id="svitlo-mynuvshykh-vikiv">
+          <div class="article-header">
+            <div class="article-header-info">
+              <div class="article-meta-row">
+                <span class="article-date">1989 рік</span>
+                <span class="article-genre">Літературна критика • Рецензія</span>
+              </div>
+              <h2 class="article-title">Світло минувших віків</h2>
+              <p class="article-lead">Відгук на історичну повість рівненського письменника Євгена Шморгуна «Дорога до Іліона» (журнал «Жовтень», № 11, 1988 р.).</p>
+            </div>
+            <div class="article-scan-box">
+              <img src="assets/img/press/press-1993-11-20-narodnyj-uchytel-3.jpg" alt="Газетна публікація рецензії Михайла Дубова «Світло минувших віків» («Народний учитель», № 4, 20 листопада 1993 р., с. 3)" loading="lazy">
+              <span class="article-scan-label">🔍 Газетний скан (1993)</span>
+            </div>
+          </div>
+
+          <div class="article-body">
+            <p>Чим далі людство відходить від свого пракореня, тим більшою загадковістю окутуються древні часи, тим глибшає наш природний потяг ще і ще раз повернутися в сиву давнину. Для чого? Хоч би для того, щоб не забувати про свої витоки, адже без знання їх чи й можливий активний поступ у майбутнє.</p>
+            <p>Важко без авторських коментарів гадати над творчим задумом письменника, однак Євген Шморгун у щойно опублікованій повісті «Дорога до Іліона» (журнал «Жовтень», № 11, 1988 рік) намагався, очевидно, із пагорба сучасності ще раз «заглянути» в минувшину.</p>
+            <p>Стародавня Греція — Еллада — завжди притягала своєю загадковістю багатьох людей, зокрема митців слова, хоч би тому, що це одна з найперших і найрозвиненіших у всіх відношеннях держава Європи. Особливо багатий внесок древніх греків у скарбницю світової культури. Тим-то й сучасні письменники прагнуть по-своєму відтворити давнину так, щоб живі враження розуму і серця ставали зрозумілими всім нам.</p>
+            <p>Думається, Є. Шморгун не претендував на всеосяжність теми, хоч та епоха, хай і загальними штрихами, таки проступає у повісті. Письменницьким завданням у даному разі було перш за все відкрити світ людини, наділеної глибинною душею, огненним талантом, людину-митця. Мова йде за легендарного давньогрецького поета Гомера; саме він — центральний персонаж твору, з чиїм ім’ям пов’язують існування епічних поем «Іліада» та «Одіссея». Хтось, можливо, скептично заусміхається. Знайшли, мовляв, об’єкт дослідження! Чи варто витрачати талант на невдячну справу, якщо й мужі історичної науки не вирішать: Гомер — то красива легенда чи, все ж, реальна особа Еллади?</p>
+            <p>Гадаю, варто. Це хай археологи ставлять на кін наукових гіпотез матеріальні докази. Завдання письменника — на основі власного світовідчуття «побачити» людину, відкрити для нас її незглибимий духовний світ.</p>
+            <p>Проблематика повісті окреслена чітко: людина — людина, людина — люди, людина — народ. І весь сюжет тою чи іншою мірою підпорядкований вирішенню окресленого кола художнього дослідження автора. Нехай у «Дорозі до Іліона» більше — людина, а менше — народ, однак саме останній в усі часи лише тоді здобував власну велич, коли серед його синів були не тільки лицарі меча, а більшою мірою лицарі слова, різця, пензля.</p>
+            <p>Я, як читач, познайомившись із повістю, ще більше повірив у те, що давньогрецький співець — історична особа, що він — людина, гідна вічного подиву. Що він жив, саме таким, яким виступає в творі, зміг залишити для прийдешніх поколінь оті нетлінні зразки людського розуму і духу. Можна ще багато роздумувати над стилем письма, композиційним складом, лексичним багатством, зрештою, займатися пошуками слабких сторін твору (а їх уникнути вдається не відразу). Хай це краще зроблять літературні критики. Однак твір письменника освітив його майстерність значною мірою. Тому чекатимемо від нього нових звершень.</p>
+            <p>За одним, на мою думку, доводиться пожалкувати: журнальний варіант повісті (а він дещо скорочений) не дозволив, мабуть, авторові вплести у сюжетну канву хоч би окремі строфи Гомерового гекзаметра.</p>
+            <p>Почекаємо книги. А поки що треба поспішити розшукати потрібний журнал усім, кого приваблює чтиво для розуму і серця.</p>
+          </div>
+
+          <div class="article-source">
+            <strong>Джерело:</strong> Михайло Дубов. «Світло минувших віків» (1989 р.). Опубліковано у спецвипуску газети «Народний учитель», № 4, 20 листопада 1993 р., с. 3.
+          </div>
+        </article>
+
+      </div>
+
+      <div class="bottom-box">
+        <div class="bottom-text">
+          <strong>Більше матеріалів про поета:</strong> статті колег-літераторів, рецензії на посмертні збірки та газетні публікації різних років зібрано у розділі періодики та архівних вирізок.
+        </div>
+        <div class="bottom-buttons">
+          <a class="btn-link" href="presa.html">📰 Преса та публікації</a>
+          <a class="btn-link" href="memories.html">🕯️ Спогади про поета</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Лайтбокс для перегляду газетних сканів -->
+  <div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
+    <button class="photo-lightbox-close" id="lightboxClose" aria-label="Закрити">×</button>
+    <div class="photo-lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <div class="photo-lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const lightbox = document.getElementById("photoLightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      document.querySelectorAll(".article-scan-box img").forEach((img) => {
+        img.addEventListener("click", () => {
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt;
+          lightboxCaption.textContent = img.alt;
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+        });
+      });
+
+      const closeLightbox = () => {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImg.src = "";
+      };
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+      });
+    });
+  </script>
+</body>
+</html>
