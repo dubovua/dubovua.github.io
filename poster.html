@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Майстерня постерів та плакатів — Михайло Дубов</title>
+  <meta name="description" content="Інтерактивний конструктор музейних та навчальних постерів А3/А2 та дитячих плакатів «Сонячний годинник» із поезіями та ілюстраціями Михайла Дубова.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    .poster-studio {
+      max-width: 1260px;
+      margin: 26px auto 44px;
+      padding: 0 20px;
+    }
+
+    .studio-top {
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.05);
+    }
+
+    .studio-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #7D643E;
+      margin: 0 0 2px;
+    }
+
+    .studio-sub {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13.5px;
+      color: #5C584F;
+      margin: 0;
+    }
+
+    .nav-pill {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 6px 14px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* =========================================
+       ЛІВА ПАНЕЛЬ НАЛАШТУВАНЬ
+       ========================================= */
+    .controls-panel {
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.05);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .template-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tpl-btn {
+      text-align: left;
+      padding: 10px 11px;
+      border: 1px solid #D8CEBC;
+      border-radius: 8px;
+      background: #FFFFFF;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #4A463E;
+      cursor: pointer;
+      transition: all 0.2s;
+      line-height: 1.3;
+    }
+    .tpl-btn:hover {
+      border-color: #9E8256;
+      background: #FDFBF7;
+    }
+    .tpl-btn.active {
+      background: #9E8256;
+      border-color: #9E8256;
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(125, 100, 62, 0.25);
+    }
+    .tpl-btn small {
+      display: block;
+      font-size: 10.5px;
+      opacity: 0.88;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .ctrl-group {
+      margin-bottom: 14px;
+    }
+
+    .ctrl-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #7D643E;
+      margin-bottom: 5px;
+    }
+
+    .ctrl-select, .ctrl-input, .ctrl-textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #D8CEBC;
+      border-radius: 8px;
+      background: #FFFFFF;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13px;
+      color: #2F2E2A;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .ctrl-select:focus, .ctrl-input:focus, .ctrl-textarea:focus {
+      border-color: #9E8256;
+    }
+
+    .ctrl-textarea {
+      min-height: 120px;
+      resize: vertical;
+      font-family: 'Georgia', serif;
+      line-height: 1.5;
+    }
+
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .range-wrap input[type="range"] {
+      flex: 1;
+      accent-color: #9E8256;
+    }
+    .range-val {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7D643E;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: #6E6A5F;
+      background: #F0E9DC;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #3E3B34;
+      cursor: pointer;
+    }
+    .check-row input {
+      accent-color: #9E8256;
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 12px 16px;
+      background: #9E8256;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+      margin-top: 10px;
+    }
+    .btn-print:hover {
+      background: #7D643E;
+    }
+
+    .print-hint {
+      font-size: 11.5px;
+      color: #6E6A5F;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    /* =========================================
+       ПРАВА ЗОНА ПОПЕРЕДНЬОГО ПЕРЕГЛЯДУ
+       ========================================= */
+    .preview-stage {
+      background: #EAE3D5;
+      border: 1px solid #D8CEBC;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .sheet-container {
+      display: none;
+    }
+    .sheet-container.active {
+      display: block;
+    }
+
+    /* =========================================
+       МАКЕТ 1: ПОЕТИЧНИЙ ПОСТЕР «ВІРШ НА СТІНУ» (A3/A2)
+       ========================================= */
+    .a3-sheet {
+      width: 594px;
+      min-height: 840px;
+      background: #FCF9F2;
+      border: 1px solid #D8CEBC;
+      box-shadow: 0 12px 34px rgba(45, 36, 20, 0.16);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      color: #2A2823;
+    }
+
+    .a3-inner-frame {
+      border: 2px solid #9E8256;
+      outline: 1px solid #D8CEBC;
+      outline-offset: -6px;
+      flex: 1;
+      padding: 22px 30px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at top, #FFFDF9 0%, #FAF5EA 100%);
+    }
+
+    .poster-header {
+      text-align: center;
+      border-bottom: 1px solid #DFD4C0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .poster-author {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7D643E;
+      line-height: 1.15;
+    }
+
+    .poster-dates {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      color: #8C7A5B;
+      margin-top: 2px;
+    }
+
+    .poster-art-wrap {
+      width: 245px;
+      height: 245px;
+      margin: 0 auto 16px;
+      border-radius: 8px;
+      padding: 5px;
+      background: #FFFFFF;
+      border: 1px solid #D5C8B2;
+      box-shadow: 0 4px 14px rgba(60, 48, 28, 0.08);
+      flex-shrink: 0;
+    }
+    .poster-art-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+    }
+    .poster-art-wrap.hidden {
+      display: none;
+    }
+
+    .poster-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .poster-poem-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .poster-work-author {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12px;
+      font-style: italic;
+      color: #6E6A5F;
+      margin-bottom: 10px;
+    }
+
+    .poster-epigraph {
+      font-family: 'Georgia', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: #6E6A5F;
+      margin-bottom: 11px;
+      max-width: 88%;
+      white-space: pre-line;
+      line-height: 1.4;
+    }
+
+    .poster-poem-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: #262420;
+      white-space: pre-wrap;
+      text-align: left;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .poster-footer-rich {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #DFD4C0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .facsimile-sig {
+      font-family: 'Bad Script', cursive;
+      font-size: 17px;
+      color: #7D643E;
+      line-height: 1.1;
+    }
+
+    .poster-book-tag {
+      font-style: italic;
+      font-family: 'Georgia', serif;
+      font-size: 11px;
+      color: #6E6A5F;
+    }
+
+    .footer-qr-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 6px;
+      padding: 4px 7px;
+    }
+    .footer-qr-box.hidden {
+      display: none;
+    }
+
+    .qr-caption {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 8.5px;
+      line-height: 1.25;
+      color: #6E6A5F;
+      max-width: 115px;
+      text-align: right;
+    }
+    .qr-caption strong {
+      display: block;
+      color: #7D643E;
+      font-size: 9px;
+    }
+
+    .qr-canvas-holder img, .qr-canvas-holder canvas {
+      display: block;
+      width: 44px !important;
+      height: 44px !important;
+    }
+
+    /* =========================================
+       МАКЕТ 2: ДИТЯЧИЙ ПЛАКАТ «СОНЯЧНИЙ ГОДИННИК» (A2)
+       ========================================= */
+    .kids-sheet {
+      width: 640px;
+      min-height: 904px;
+      background: linear-gradient(180deg, #FFFDF5 0%, #FDF6E2 52%, #F5F8EC 100%);
+      border: 1px solid #DFC99B;
+      box-shadow: 0 12px 34px rgba(60, 48, 28, 0.16);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      color: #2F2B22;
+    }
+
+    .kids-frame {
+      border: 2.5px solid #D99B26;
+      outline: 1.5px dashed #8BA86E;
+      outline-offset: -7px;
+      border-radius: 14px;
+      flex: 1;
+      padding: 20px 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 232, 163, 0.35) 0%, rgba(255, 253, 245, 0) 68%);
+    }
+
+    .kids-header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .kids-kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #6B8E4E;
+    }
+
+    .kids-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #B57314;
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+
+    .kids-sub {
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-size: 12.5px;
+      color: #6E624D;
+    }
+
+    .kids-arena {
+      display: grid;
+      grid-template-columns: 1fr 206px 1fr;
+      grid-template-rows: auto auto;
+      gap: 11px;
+      align-items: stretch;
+      margin: 6px 0;
+    }
+
+    .riddle-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #E5CFA2;
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(140, 105, 40, 0.07);
+    }
+
+    .riddle-card.accent-green {
+      border-color: #B4CCA0;
+      background: rgba(251, 254, 248, 0.94);
+    }
+
+    .riddle-card.accent-sky {
+      border-color: #A8CBE0;
+      background: rgba(248, 252, 255, 0.94);
+    }
+
+    .riddle-top {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .riddle-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid #DFD2B8;
+      flex-shrink: 0;
+    }
+
+    .riddle-tag {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #B57314;
+      margin-bottom: 2px;
+    }
+    .accent-green .riddle-tag { color: #587D3E; }
+    .accent-sky .riddle-tag { color: #3D7396; }
+
+    .riddle-verse {
+      font-family: 'Georgia', serif;
+      font-size: 11.2px;
+      line-height: 1.38;
+      color: #2B2821;
+      white-space: pre-line;
+    }
+
+    .upside-down-answer {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed #DFCFAF;
+      text-align: center;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 9.5px;
+      color: #8A7654;
+      transform: rotate(180deg);
+      user-select: none;
+    }
+
+    .sundial-center {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .sundial-svg {
+      width: 198px;
+      height: 198px;
+      filter: drop-shadow(0 4px 12px rgba(181, 115, 20, 0.18));
+    }
+
+    .sundial-poem-mini {
+      margin-top: 8px;
+      background: #FFF9E6;
+      border: 1px solid #E5C882;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-family: 'Georgia', serif;
+      font-size: 10.5px;
+      line-height: 1.36;
+      text-align: center;
+      color: #4D3D22;
+    }
+
+    .kids-bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 2px;
+    }
+
+    .kids-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #E2D1AC;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kids-book-badge {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .kids-book-badge img {
+      width: 34px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #D5C29B;
+    }
+    .kids-book-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 10px;
+      color: #5E5544;
+      line-height: 1.35;
+    }
+    .kids-book-info strong {
+      display: block;
+      color: #7D643E;
+      font-size: 11px;
+    }
+
+    @media (max-width: 980px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      .a3-sheet, .kids-sheet { width: 100%; min-height: auto; }
+      .kids-arena { grid-template-columns: 1fr; }
+      .sundial-center { grid-column: 1; grid-row: auto; }
+    }
+
+    /* =========================================
+       СТИЛІ ДЛЯ ДРУКУ / ЗБЕРЕЖЕННЯ У PDF
+       ========================================= */
+    @page {
+      margin: 0;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      header, footer, #site-header, #site-footer, .studio-top, .controls-panel {
+        display: none !important;
+      }
+      .poster-studio, .studio-grid, .preview-stage, .sheet-container.active, .sheet-container.active * {
+        visibility: visible;
+      }
+      .poster-studio {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .preview-stage {
+        background: none;
+        border: none;
+        padding: 0;
+        display: block;
+      }
+      .sheet-container.active > div {
+        position: fixed;
+        inset: 0;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="poster-studio">
+      <div class="studio-top">
+        <div>
+          <h1 class="studio-title">Майстерня постерів та дитячих плакатів</h1>
+          <p class="studio-sub">Єдиний книжково-музейний формат для друку у форматах А3 та А2.</p>
+        </div>
+        <a class="nav-pill" href="arkhiv.html">← До розділу «Архів»</a>
+      </div>
+
+      <div class="studio-grid">
+        <!-- ЛІВА ПАНЕЛЬ НАЛАШТУВАНЬ -->
+        <aside class="controls-panel">
+          <div class="ctrl-group">
+            <label class="ctrl-label">Оберіть формат макета</label>
+            <div class="template-switcher">
+              <button class="tpl-btn active" data-tpl="poem" onclick="switchTemplate('poem', this)">
+                📜 Вірш на стіну
+                <small>Постер А3 / А2 + QR</small>
+              </button>
+              <button class="tpl-btn" data-tpl="kids" onclick="switchTemplate('kids', this)">
+                ☀️ Сонячний годинник
+                <small>Дитячий плакат А2</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- НАЛАШТУВАННЯ ДЛЯ ПОСТЕРА «ВІРШ НА СТІНУ» -->
+          <div id="poemControls">
+            <div class="status-note" id="loadStatus">Завантаження збірки...</div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="bookSelect">Збірка або розділ</label>
+              <select class="ctrl-select" id="bookSelect">
+                <option value="dovira.html">Збірка «Довіра» (1998)</option>
+                <option value="verbytsya.html">Збірка «Вербниця» (1991)</option>
+                <option value="sonyachnyy-hodynnyk.html">«Сонячний годинник» (1994)</option>
+                <option value="svitankove-suholossya.html">«Світанкове суголосся» (2013)</option>
+                <option value="neopublikovane.html">З неопублікованого</option>
+                <option value="CUSTOM">✍️ Власний / довільний текст</option>
+              </select>
+            </div>
+
+            <div class="ctrl-group" id="poemSelectGroup">
+              <label class="ctrl-label" for="poemSelect">Оберіть твір</label>
+              <select class="ctrl-select" id="poemSelect"></select>
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="customTitle">Заголовок на постері</label>
+              <input type="text" class="ctrl-input" id="customTitle" placeholder="Назва вірша або ***">
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="customText">Текст поезії</label>
+              <textarea class="ctrl-textarea" id="customText"></textarea>
+            </div>
+
+            <div class="ctrl-row ctrl-group">
+              <div>
+                <label class="ctrl-label" for="fontSizeRange">Розмір шрифту</label>
+                <div class="range-wrap">
+                  <input type="range" id="fontSizeRange" min="10" max="24" step="0.5" value="15.5">
+                  <span class="range-val" id="fontSizeVal">15.5</span>
+                </div>
+              </div>
+              <div>
+                <label class="ctrl-label" for="artSizeRange">Ілюстрація</label>
+                <div class="range-wrap">
+                  <input type="range" id="artSizeRange" min="0" max="290" step="10" value="240">
+                  <span class="range-val" id="artSizeVal">240px</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="customImgUrl">Посилання на ілюстрацію</label>
+              <input type="text" class="ctrl-input" id="customImgUrl" placeholder="https://...">
+            </div>
+
+            <div class="ctrl-group">
+              <label class="check-row">
+                <input type="checkbox" id="toggleQrCheck" checked onchange="togglePoemQr()">
+                Показувати QR-код порталу в кутку
+              </label>
+            </div>
+          </div>
+
+          <!-- ОПИС ДЛЯ ДИТЯЧОГО ПЛАКАТА -->
+          <div id="kidsControls" style="display:none;">
+            <div class="status-note">
+              ☀️ <strong>Дитячий плакат «Сонячний годинник» (формат А2):</strong> містить циферблат пір року з поліськими звірятами, віршовані загадки з відгадками догори дриґом, акровірш, скоромовку, лічилку та QR-код на сторінку збірки.
+            </div>
+          </div>
+
+          <button class="btn-print" onclick="window.print()">🖨️ Роздрукувати / Зберегти PDF</button>
+          <p class="print-hint" id="printSizeHint">Рекомендований формат друку: <strong>A3 або A2 (книжкова)</strong>, поля — <strong>Немає</strong>, увімкніть <strong>Фонову графіку</strong>.</p>
+        </aside>
+
+        <!-- ПРАВА ЧАСТИНА: ПОПЕРЕДНІЙ ПЕРЕГЛЯД -->
+        <section class="preview-stage">
+
+          <!-- 1. ПОЕТИЧНИЙ ПОСТЕР «ВІРШ НА СТІНУ» (A3 / A2) -->
+          <div class="sheet-container active" id="tpl-poem">
+            <div class="a3-sheet">
+              <div class="a3-inner-frame">
+                <header class="poster-header">
+                  <div class="poster-author">Михайло Дубов</div>
+                  <div class="poster-dates">1958 — 1991</div>
+                </header>
+
+                <div class="poster-art-wrap" id="posterArtWrap">
+                  <img id="posterImg" src="" alt="Ілюстрація до твору">
+                </div>
+
+                <div class="poster-content">
+                  <div class="poster-poem-title" id="posterTitle">ДОВІРА</div>
+                  <div class="poster-work-author" id="posterWorkAuthor"></div>
+                  <div class="poster-epigraph" id="posterEpigraph"></div>
+                  <div class="poster-poem-text" id="posterText"></div>
+                </div>
+
+                <footer class="poster-footer-rich">
+                  <div class="footer-left-col">
+                    <div class="facsimile-sig">Михайло Дубов</div>
+                    <span class="poster-book-tag" id="posterBookTag">Зі збірки «Довіра» (1998)</span>
+                  </div>
+                  <div class="footer-qr-box" id="poemQrBox">
+                    <div class="qr-caption">
+                      <strong>dubovua.github.io</strong>
+                      Слухати аудіо та читати більше на сайті-архіві
+                    </div>
+                    <div class="qr-canvas-holder" id="poemQrCanvas"></div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. ДИТЯЧИЙ ПЛАКАТ «СОНЯЧНИЙ ГОДИННИК» (A2) -->
+          <div class="sheet-container" id="tpl-kids">
+            <div class="kids-sheet">
+              <div class="kids-frame">
+                <header class="kids-header">
+                  <div class="kids-kicker">Михайло Дубов • Для читачів молодшого шкільного віку</div>
+                  <h2 class="kids-title">«СОНЯЧНИЙ ГОДИННИК»</h2>
+                  <div class="kids-sub">Віршовані загадки, акровірші, скоромовки та лічилки рідного Полісся</div>
+                </header>
+
+                <div class="kids-arena">
+                  <div class="riddle-card">
+                    <div>
+                      <div class="riddle-tag">☀️ Загадка</div>
+                      <div class="riddle-top">
+                        <img class="riddle-thumb" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/sonyachnyy5-zagadky/167.jpg" alt="Тінь">
+                        <div class="riddle-verse">Тихою ходою
+Бродить за тобою.
+Сонечка не стане —
+І вона розтане.</div>
+                      </div>
+                    </div>
+                    <div class="upside-down-answer">Відгадка: Тінь</div>
+                  </div>
+
+                  <div class="sundial-center">
+                    <svg class="sundial-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stop-color="#FFE07D"/>
+                          <stop offset="100%" stop-color="#E59A24"/>
+                        </radialGradient>
+                      </defs>
+                      <g stroke="#E09F24" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="110" y1="6" x2="110" y2="24"/>
+                        <line x1="110" y1="196" x2="110" y2="214"/>
+                        <line x1="6" y1="110" x2="24" y2="110"/>
+                        <line x1="196" y1="110" x2="214" y2="110"/>
+                        <line x1="36" y1="36" x2="49" y2="49"/>
+                        <line x1="171" y1="171" x2="184" y2="184"/>
+                        <line x1="184" y1="36" x2="171" y2="49"/>
+                        <line x1="49" y1="171" x2="36" y2="184"/>
+                      </g>
+                      <circle cx="110" cy="110" r="82" fill="#FFFDF5" stroke="#D99B26" stroke-width="3"/>
+                      <circle cx="110" cy="110" r="74" fill="none" stroke="#8BA86E" stroke-width="1" stroke-dasharray="4 3"/>
+                      <text x="110" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#587D3E">🌸 ВЕСНА • Сойка</text>
+                      <text x="166" y="113" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#B57314">☀️ ЛІТО • Зайчик</text>
+                      <text x="110" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#A65319">🍂 ОСІНЬ • Їжак</text>
+                      <text x="54" y="113" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#3D7396">❄️ ЗИМА • Білка</text>
+                      <circle cx="110" cy="110" r="24" fill="url(#sunCore)" stroke="#B57314" stroke-width="1.5"/>
+                      <polygon points="110,110 144,64 116,115" fill="#7D643E" opacity="0.85"/>
+                      <circle cx="110" cy="110" r="5" fill="#7D643E"/>
+                    </svg>
+
+                    <div class="sundial-poem-mini">
+                      Хлопчаків малих щоднини<br>
+                      Будить сонячний годинник.<br>
+                      Сходить сонця циферблатик,<br>
+                      Посила у всі кінці<br>
+                      Стрілки — теплі промінці!
+                    </div>
+                  </div>
+
+                  <div class="riddle-card accent-green">
+                    <div>
+                      <div class="riddle-tag">🌿 Акровірш</div>
+                      <div class="riddle-top">
+                        <img class="riddle-thumb" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/sonyachnyy3-akrovirshi/148.jpg" alt="Сонях">
+                        <div class="riddle-verse"><strong>С</strong>тоїть він велично і гордо
+<strong>О</strong>н там, на краєчку городу…
+<strong>Н</strong>адів картуза, мов на свято,
+<strong>Я</strong> чув, що для сонця він братом, —
+<strong>Х</strong>то зна, як його величати?</div>
+                      </div>
+                    </div>
+                    <div class="upside-down-answer">Відгадка: Сонях</div>
+                  </div>
+
+                  <div class="riddle-card accent-sky">
+                    <div>
+                      <div class="riddle-tag">☔ Загадка</div>
+                      <div class="riddle-top">
+                        <img class="riddle-thumb" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/sonyachnyy5-zagadky/161.jpg" alt="Парасолька">
+                        <div class="riddle-verse">Маю шапку, маю ніжку,
+Схожа я на сироїжку.
+Та стаю тоді в підмозі,
+Коли дощ сипне в дорозі.</div>
+                      </div>
+                    </div>
+                    <div class="upside-down-answer">Відгадка: Парасолька</div>
+                  </div>
+
+                  <div class="riddle-card">
+                    <div>
+                      <div class="riddle-tag">🐿️ Загадка-ласунка</div>
+                      <div class="riddle-top">
+                        <img class="riddle-thumb" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/sonyachnyy5-zagadky/169.jpg" alt="Білка">
+                        <div class="riddle-verse">Горішок до горішка,
+Грибочок до грибка
+Й маленька прудконіжка
+На дерево втіка.</div>
+                      </div>
+                    </div>
+                    <div class="upside-down-answer">Відгадка: Білка</div>
+                  </div>
+                </div>
+
+                <div class="kids-bottom-row">
+                  <div class="riddle-card accent-green">
+                    <div class="riddle-tag">🗣️ Скоромовка для вправного язичка</div>
+                    <div class="riddle-top">
+                      <img class="riddle-thumb" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/sonyachnyy4-lichylky/157.jpg" alt="Грак">
+                      <div class="riddle-verse">Грав у бубон ґречний грак,
+Грів у груди бубна всяк.
+А вгорі ворона сіла,
+Чорні крила розпустила:
+— Перестань гриміти, брате,
+Буду я диригувати!</div>
+                    </div>
+                  </div>
+
+                  <div class="riddle-card accent-sky">
+                    <div class="riddle-tag">🔢 Весела лічилка</div>
+                    <div class="riddle-top">
+                      <img class="riddle-thumb" src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/sonyachnyy4-lichylky/159.jpg" alt="Лічилка">
+                      <div class="riddle-verse">Лічу, лічу лічилку:
+кота, собачку, білку…
+Петько, Славко, Яринка, —
+а хто твоя жмуринка?</div>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="kids-footer">
+                  <div class="kids-book-badge">
+                    <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/sonyachnyy-orig.jpg" alt="Збірка Сонячний годинник">
+                    <div class="kids-book-info">
+                      <strong>Книжка «Сонячний годинник» (1991 / 1994)</strong>
+                      Михайло Дубов • Читайте більше загадок, акровіршів та казок онлайн
+                    </div>
+                  </div>
+                  <div class="footer-qr-box">
+                    <div class="qr-caption">
+                      <strong>Читальна зала</strong>
+                      Відскануй, щоб пограти у відгадки на сайті
+                    </div>
+                    <div class="qr-canvas-holder" id="kidsQrCanvas"></div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    const SITE_URL = "https://dubovua.github.io";
+
+    const BOOK_LABELS = {
+      "dovira.html": "Зі збірки «Довіра» (1998)",
+      "verbytsya.html": "Зі збірки «Вербниця» (1991)",
+      "sonyachnyy-hodynnyk.html": "Зі збірки «Сонячний годинник» (1994)",
+      "svitankove-suholossya.html": "Збірка «Світанкове суголосся» (2013)",
+      "neopublikovane.html": "З неопублікованої спадщини",
+      "CUSTOM": "Поетична спадщина Михайла Дубова"
+    };
+
+    const bookSelect = document.getElementById("bookSelect");
+    const poemSelect = document.getElementById("poemSelect");
+    const poemSelectGroup = document.getElementById("poemSelectGroup");
+    const loadStatus = document.getElementById("loadStatus");
+
+    const customTitle = document.getElementById("customTitle");
+    const customText = document.getElementById("customText");
+    const customImgUrl = document.getElementById("customImgUrl");
+    const fontSizeRange = document.getElementById("fontSizeRange");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    const artSizeRange = document.getElementById("artSizeRange");
+    const artSizeVal = document.getElementById("artSizeVal");
+
+    const posterTitle = document.getElementById("posterTitle");
+    const posterWorkAuthor = document.getElementById("posterWorkAuthor");
+    const posterEpigraph = document.getElementById("posterEpigraph");
+    const posterText = document.getElementById("posterText");
+    const posterImg = document.getElementById("posterImg");
+    const posterArtWrap = document.getElementById("posterArtWrap");
+    const posterBookTag = document.getElementById("posterBookTag");
+
+    let loadedPoems = [];
+    let currentEpigraph = "";
+    let currentWorkAuthor = "";
+
+    function renderQR(elementId, url) {
+      const container = document.getElementById(elementId);
+      if (!container || typeof QRCode === "undefined") return;
+      container.innerHTML = "";
+      new QRCode(container, {
+        text: url,
+        width: 88,
+        height: 88,
+        colorDark: "#5C492B",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function togglePoemQr() {
+      const checked = document.getElementById("toggleQrCheck").checked;
+      document.getElementById("poemQrBox").classList.toggle("hidden", !checked);
+    }
+
+    function switchTemplate(tplKey, btn) {
+      document.querySelectorAll(".tpl-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll(".sheet-container").forEach(s => s.classList.remove("active"));
+      document.getElementById(`tpl-${tplKey}`).classList.add("active");
+
+      const isPoem = tplKey === "poem";
+      document.getElementById("poemControls").style.display = isPoem ? "block" : "none";
+      document.getElementById("kidsControls").style.display = isPoem ? "none" : "block";
+      document.getElementById("printSizeHint").innerHTML = isPoem
+        ? "Рекомендований формат друку: <strong>A3 або A2 (книжкова)</strong>, поля — <strong>Немає</strong>, увімкніть <strong>Фонову графіку</strong>."
+        : "Рекомендований формат друку: <strong>A2 або A3 (книжкова)</strong>, поля — <strong>Немає</strong>, увімкніть <strong>Фонову графіку</strong>.";
+    }
+
+    async function fetchBookPoems(pageFile) {
+      if (pageFile === "CUSTOM") {
+        loadedPoems = [];
+        poemSelectGroup.style.display = "none";
+        loadStatus.innerText = "Режим вільного редагування тексту та ілюстрації.";
+        posterBookTag.innerText = BOOK_LABELS["CUSTOM"];
+        currentWorkAuthor = "";
+        renderQR("poemQrCanvas", `${SITE_URL}/`);
+        updatePreview();
+        return;
+      }
+
+      poemSelectGroup.style.display = "block";
+      loadStatus.innerText = "⏳ Зчитуємо вірші та ілюстрації зі збірки...";
+      poemSelect.innerHTML = "<option>Завантаження...</option>";
+      renderQR("poemQrCanvas", `${SITE_URL}/${pageFile}`);
+
+      try {
+        const res = await fetch(pageFile);
+        if (!res.ok) throw new Error("Не вдалося відкрити файл збірки");
+        const html = await res.text();
+
+        const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+          .map(m => m[1])
+          .filter(code => code.includes("poemsData") || code.includes("worksData"));
+
+        if (!scripts.length) throw new Error("Дані віршів не знайдено");
+
+        const dataCode = scripts[0].split("let activeChapter")[0].split("const listEl")[0];
+        const extractFn = new Function(`
+          ${dataCode};
+          const rawList = typeof poemsData !== 'undefined' ? poemsData : (typeof worksData !== 'undefined' ? worksData : []);
+          const base = typeof IMG_BASE_URL !== 'undefined' ? IMG_BASE_URL : null;
+          const startNum = typeof IMG_START_NUM !== 'undefined' ? IMG_START_NUM : null;
+          return rawList.map((item, idx) => {
+            let resolvedImg = item.image || item.img || '';
+            if (!resolvedImg && base && startNum !== null) {
+              resolvedImg = base + '/' + (startNum + idx) + '.jpg';
+            }
+            return { ...item, resolvedImg };
+          });
+        `);
+        loadedPoems = extractFn();
+
+        if (!loadedPoems.length) throw new Error("Список віршів порожній");
+
+        poemSelect.innerHTML = "";
+        loadedPoems.forEach((p, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = `${idx + 1}. ${p.title}`;
+          poemSelect.appendChild(opt);
+        });
+
+        loadStatus.innerText = `✅ Завантажено творів: ${loadedPoems.length}. Усі ілюстрації та QR-код прив’язані точно.`;
+        posterBookTag.innerText = BOOK_LABELS[pageFile] || "";
+
+        const params = new URLSearchParams(window.location.search);
+        const poemIdxParam = parseInt(params.get("poem"), 10);
+        if (!isNaN(poemIdxParam) && loadedPoems[poemIdxParam]) {
+          poemSelect.value = poemIdxParam;
+          applyPoem(poemIdxParam);
+        } else {
+          applyPoem(0);
+        }
+      } catch (err) {
+        loadStatus.innerText = "⚠️ Відкрийте сторінку через сайт dubovua.github.io, щоб підтягнулися збірки.";
+        poemSelect.innerHTML = "<option>— Недоступно локально без сервера —</option>";
+      }
+    }
+
+    function autoFitTypography(text) {
+      const lines = text.split("\n").length;
+      const maxLineLen = Math.max(...text.split("\n").map(l => l.length), 1);
+
+      let fontSize = 16;
+      let artSize = 245;
+
+      if (lines > 42 || text.length > 1400) {
+        fontSize = 10.5;
+        artSize = 130;
+      } else if (lines > 34 || text.length > 1050) {
+        fontSize = 11.5;
+        artSize = 150;
+      } else if (lines > 25 || text.length > 780) {
+        fontSize = 13;
+        artSize = 185;
+      } else if (lines > 18 || text.length > 520) {
+        fontSize = 14.5;
+        artSize = 215;
+      } else if (lines <= 8 && maxLineLen < 38) {
+        fontSize = 18.5;
+        artSize = 265;
+      }
+
+      fontSizeRange.value = fontSize;
+      fontSizeVal.innerText = fontSize;
+      artSizeRange.value = artSize;
+      artSizeVal.innerText = artSize + "px";
+      updatePreview();
+    }
+
+    function applyPoem(idx) {
+      const poem = loadedPoems[idx];
+      if (!poem) return;
+
+      customTitle.value = poem.untitled ? "***" : poem.title;
+      customText.value = poem.text;
+      customImgUrl.value = poem.resolvedImg || "";
+      currentEpigraph = poem.epigraph || "";
+      currentWorkAuthor = poem.author ? `${poem.author}${poem.school ? ', ' + poem.school : ''}` : "";
+
+      if (poem.chapter && bookSelect.value === "dovira.html") {
+        posterBookTag.innerText = `Зі збірки «Довіра» (розділ «${poem.chapter}»)`;
+      } else if (poem.year && bookSelect.value === "neopublikovane.html") {
+        posterBookTag.innerText = `З неопублікованого (${poem.year})`;
+      } else {
+        posterBookTag.innerText = BOOK_LABELS[bookSelect.value] || "";
+      }
+
+      autoFitTypography(poem.text);
+    }
+
+    function updatePreview() {
+      const titleVal = customTitle.value.trim();
+      posterTitle.innerText = titleVal;
+      posterTitle.style.display = titleVal ? "block" : "none";
+
+      posterWorkAuthor.innerText = currentWorkAuthor;
+      posterWorkAuthor.style.display = currentWorkAuthor ? "block" : "none";
+
+      posterEpigraph.innerText = currentEpigraph;
+      posterEpigraph.style.display = currentEpigraph ? "block" : "none";
+
+      posterText.innerText = customText.value;
+      posterText.style.fontSize = fontSizeRange.value + "px";
+      fontSizeVal.innerText = fontSizeRange.value;
+
+      const artPx = parseInt(artSizeRange.value, 10);
+      artSizeVal.innerText = artPx + "px";
+
+      const imgSrc = customImgUrl.value.trim();
+      if (imgSrc && artPx > 0) {
+        posterArtWrap.classList.remove("hidden");
+        posterArtWrap.style.width = artPx + "px";
+        posterArtWrap.style.height = artPx + "px";
+        if (posterImg.getAttribute("src") !== imgSrc) {
+          posterImg.src = imgSrc;
+        }
+      } else {
+        posterArtWrap.classList.add("hidden");
+      }
+    }
+
+    bookSelect.addEventListener("change", () => fetchBookPoems(bookSelect.value));
+    poemSelect.addEventListener("change", () => applyPoem(parseInt(poemSelect.value, 10)));
+    customTitle.addEventListener("input", updatePreview);
+    customText.addEventListener("input", updatePreview);
+    customImgUrl.addEventListener("input", updatePreview);
+    fontSizeRange.addEventListener("input", updatePreview);
+    artSizeRange.addEventListener("input", updatePreview);
+
+    renderQR("kidsQrCanvas", `${SITE_URL}/sonyachnyy-hodynnyk.html`);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const tplParam = urlParams.get("tpl");
+    if (tplParam && document.querySelector(`.tpl-btn[data-tpl="${tplParam}"]`)) {
+      switchTemplate(tplParam, document.querySelector(`.tpl-btn[data-tpl="${tplParam}"]`));
+    }
+
+    const initialBook = urlParams.get("book") || "dovira.html";
+    if ([...bookSelect.options].some(o => o.value === initialBook)) {
+      bookSelect.value = initialBook;
+    }
+    fetchBookPoems(bookSelect.value);
+  </script>
+</body>
+</html>
