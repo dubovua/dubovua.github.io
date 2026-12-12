@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фотоархів — Михайло Дубов</title>
+  <meta name="description" content="Фотоархів Михайла Дубова: прижиттєві портрети, відреставровані світлини, родинний альбом, обкладинки збірок, музейна експозиція, пам’ятні місця та хроніка вечорів пам’яті.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    .photos-wrapper {
+      max-width: 1140px;
+      margin: 26px auto 40px;
+      padding: 24px 28px 30px;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60, 48, 28, 0.06);
+      line-height: 1.65;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-pill {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #7D643E;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      padding: 5px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+    .section-badge {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .page-header {
+      margin-bottom: 18px;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .page-subtitle {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15.5px;
+      color: #4A473F;
+    }
+
+    /* Швидка навігація по альбомах */
+    .album-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      margin-bottom: 26px;
+    }
+    .album-link {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #5C5549;
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .album-link:hover {
+      background: #F0E9DC;
+      border-color: #9E8256;
+      color: #7D643E;
+    }
+    .album-link.external-tab {
+      background: #F0E9DC;
+      border-color: #9E8256;
+      color: #7D643E;
+      font-weight: 500;
+    }
+
+    /* Секції галереї */
+    .gallery-section {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #E2D9C8;
+      scroll-margin-top: 84px;
+    }
+    .gallery-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 6px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #7D643E;
+      border-left: 3.5px solid #9E8256;
+      padding-left: 11px;
+    }
+    .section-count {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: #8C7F6A;
+    }
+    .section-desc {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      color: #5C5549;
+      margin-bottom: 14px;
+      padding-left: 14px;
+    }
+
+    /* Інтерактивний слайдер порівняння До / Після */
+    .compare-box {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .compare-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .compare-tab {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid #E2D9C8;
+      background: #FAF7F0;
+      color: #5C5549;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .compare-tab:hover {
+      border-color: #9E8256;
+      color: #7D643E;
+    }
+    .compare-tab.active {
+      background: #7D643E;
+      border-color: #7D643E;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+    .compare-stage-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      background: #EDE6D6;
+      border: 1px solid #E2D9C8;
+      border-radius: 8px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .compare-stage.landscape {
+      aspect-ratio: 4 / 3;
+    }
+    .compare-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #F4EFE4;
+      pointer-events: none;
+      display: block;
+    }
+    .compare-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 50% 0 0);
+      pointer-events: none;
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #7D643E;
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .compare-badge {
+      position: absolute;
+      top: 10px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(30, 28, 25, 0.72);
+      color: #FAF7F0;
+      pointer-events: none;
+    }
+    .compare-badge.left { left: 10px; }
+    .compare-badge.right { right: 10px; }
+
+    .compare-range-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-range-row span {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11.5px;
+      color: #7D643E;
+      white-space: nowrap;
+    }
+    .compare-range {
+      width: 100%;
+      accent-color: #7D643E;
+      cursor: ew-resize;
+    }
+    .compare-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14.5px;
+      color: #2F2E2A;
+    }
+    .compare-credit {
+      margin-top: 4px;
+      text-align: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11.5px;
+      color: #8C7F6A;
+    }
+
+    /* Сітки фотографій */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .photo-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .photo-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+    .photo-card:hover {
+      border-color: #9E8256;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(60, 48, 28, 0.08);
+    }
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #F4EFE4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .photo-thumb.tall {
+      aspect-ratio: 3 / 4;
+    }
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-thumb.contain img {
+      object-fit: contain;
+      padding: 4px;
+    }
+    .photo-cap {
+      padding: 8px 10px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: #5C5549;
+      line-height: 1.4;
+      border-top: 1px solid #F0E9DC;
+    }
+
+    /* Інфо-блоки переходу (Преса та Facebook) */
+    .cross-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .info-banner {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .info-banner-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      color: #7D643E;
+      margin-bottom: 4px;
+    }
+    .info-banner-text p {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 14px;
+      color: #4A473F;
+    }
+    .btn-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: #FAF7F0;
+      border: 1px solid #9E8256;
+      color: #7D643E;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 7px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-banner:hover {
+      background: #F0E9DC;
+    }
+
+    /* Центрований лайтбокс у книжковому стилі */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 22, 18, 0.88);
+      z-index: 9999;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-box {
+      background: #FAF7F0;
+      border: 1px solid #E2D9C8;
+      border-radius: 12px;
+      max-width: 820px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .lb-img-wrap {
+      background: #1E1C19;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .lb-caption {
+      margin-top: 12px;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      font-weight: bold;
+      color: #2F2E2A;
+      line-height: 1.45;
+    }
+    .lb-controls {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .lb-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid #E2D9C8;
+      background: #FFFFFF;
+      color: #2F2E2A;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lb-btn:hover {
+      border-color: #9E8256;
+      background: #F0E9DC;
+    }
+
+    @media (max-width: 780px) {
+      .photos-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .photo-grid.cols-3, .photo-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .page-title { font-size: 24px; }
+      .section-head h2 { font-size: 20px; }
+      .lb-box { padding: 10px; }
+      .lb-img-wrap img { max-height: 58vh; }
+      .lb-caption { font-size: 13.5px; margin-top: 8px; }
+      .lb-controls { margin-top: 8px; flex-wrap: wrap; justify-content: center; }
+      .lb-btn { padding: 6px 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="photos-wrapper">
+
+      <div class="hero-top">
+        <div class="nav-group">
+          <a class="nav-pill" href="index.html">← На головну</a>
+          <a class="nav-pill" href="arkhiv.html">Огляд архіву</a>
+        </div>
+        <span class="section-badge">Фотоархів • Натисніть на світлину для збільшення</span>
+      </div>
+
+      <div class="page-header">
+        <h1 class="page-title">Фотоархів</h1>
+        <p class="page-subtitle">Прижиттєві портрети Михайла Дубова, відновлені архівні світлини, родинний альбом, обкладинки збірок, музейна експозиція, пам’ятні місця та хроніка вечорів пам’яті.</p>
+      </div>
+
+      <!-- Навігація по розділах -->
+      <nav class="album-nav" aria-label="Розділи фотоархіву">
+        <a class="album-link" href="#compare">До / Після: реставрація (6)</a>
+        <a class="album-link" href="#portraits">Портрети (4)</a>
+        <a class="album-link" href="#family">Особистий архів (12)</a>
+        <a class="album-link" href="#cards">Листівки (2)</a>
+        <a class="album-link" href="#covers">Обкладинки збірок (4)</a>
+        <a class="album-link" href="#museum">Музей та пам’ятні місця (4)</a>
+        <a class="album-link" href="#events-2008">Відкриття меморіальної дошки (10)</a>
+        <a class="album-link" href="#events-2013">55-річчя поета, 2013 (12)</a>
+        <a class="album-link" href="#lyceum">Читання в Красносільському ліцеї (12)</a>
+        <a class="album-link external-tab" href="presa.html">Газетні публікації та скани →</a>
+      </nav>
+
+      <!-- 0. Інтерактивне порівняння До / Після -->
+      <section class="gallery-section" id="compare">
+        <div class="section-head">
+          <h2>Відновлення архівних світлин (Оригінал / Реставрація)</h2>
+          <span class="section-count">6 пар • Потягніть повзунок для порівняння</span>
+        </div>
+        <p class="section-desc">Порівняння друкарських та газетних відбитків із цифровими реставраціями, виконаними для збереження чітких рис обличчя й деталей епохи.</p>
+
+        <div class="compare-box">
+          <div class="compare-tabs" id="compare-tabs"></div>
+
+          <div class="compare-stage-wrap">
+            <div class="compare-stage" id="compare-stage">
+              <img id="compare-img-restored" src="" alt="Відреставрована світлина">
+              <div class="compare-overlay" id="compare-overlay">
+                <img id="compare-img-orig" src="" alt="Оригінал світлини">
+              </div>
+              <span class="compare-badge left">Оригінал</span>
+              <span class="compare-badge right">Реставрація</span>
+              <div class="compare-divider" id="compare-divider">
+                <div class="compare-handle">↔</div>
+              </div>
+            </div>
+
+            <div class="compare-range-row">
+              <span>Оригінал</span>
+              <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Повзунок порівняння оригіналу та реставрації">
+              <span>Реставрація</span>
+            </div>
+
+            <div class="compare-caption" id="compare-caption"></div>
+            <div class="compare-credit" id="compare-credit"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Портрети -->
+      <section class="gallery-section" id="portraits">
+        <div class="section-head">
+          <h2>Прижиттєві портрети та графіка</h2>
+          <span class="section-count">4 світлини</span>
+        </div>
+        <p class="section-desc">Біографічні сторінки зі збірок, офіційний портрет поета та книжкова графіка.</p>
+        <div class="photo-grid" id="grid-portraits"></div>
+      </section>
+
+      <!-- 2. Особистий архів -->
+      <section class="gallery-section" id="family">
+        <div class="section-head">
+          <h2>Особистий та родинний архів</h2>
+          <span class="section-count">12 світлин</span>
+        </div>
+        <p class="section-desc">Батьківська хата в селі Красносілля, дитячі та студентські роки, весільні фото, родина, поїздка до Канева та літературні зустрічі.</p>
+        <div class="photo-grid" id="grid-family"></div>
+      </section>
+
+      <!-- 3. Пам'ятні листівки -->
+      <section class="gallery-section" id="cards">
+        <div class="section-head">
+          <h2>Пам’ятні листівки та ілюстрації</h2>
+          <span class="section-count">2 світлини</span>
+        </div>
+        <div class="photo-grid cols-2" id="grid-cards"></div>
+      </section>
+
+      <!-- 4. Обкладинки збірок -->
+      <section class="gallery-section" id="covers">
+        <div class="section-head">
+          <h2>Книжкові видання (обкладинки)</h2>
+          <span class="section-count">4 збірки</span>
+        </div>
+        <div class="photo-grid" id="grid-covers"></div>
+      </section>
+
+      <!-- 5. Музейна експозиція та пам'ятні місця -->
+      <section class="gallery-section" id="museum">
+        <div class="section-head">
+          <h2>Музейна експозиція та пам’ятні місця</h2>
+          <span class="section-count">4 світлини</span>
+        </div>
+        <p class="section-desc">Експозиція шкільного літературно-меморіального музею, батьківська оселя та меморіальна дошка в селі Красносілля.</p>
+        <div class="photo-grid" id="grid-museum"></div>
+      </section>
+
+      <!-- 6. Подія 2008 -->
+      <section class="gallery-section" id="events-2008">
+        <div class="section-head">
+          <h2>Відкриття меморіальної дошки та вечір пам’яті</h2>
+          <span class="section-count">10 світлин</span>
+        </div>
+        <p class="section-desc">Вшанування пам’яті Михайла Дубова в рідному селі Красносілля, відкриття меморіальної дошки на батьківській хаті та літературний вечір.</p>
+        <div class="photo-grid" id="grid-events-2008"></div>
+      </section>
+
+      <!-- 7. Подія 2013 -->
+      <section class="gallery-section" id="events-2013">
+        <div class="section-head">
+          <h2>55-річчя від дня народження Михайла Дубова (2013 р.)</h2>
+          <span class="section-count">12 світлин</span>
+        </div>
+        <p class="section-desc">Ювілейні заходи, покладання квітів до меморіальної дошки, виступи письменників, родини та виконання пісень на слова поета.</p>
+        <div class="photo-grid" id="grid-events-2013"></div>
+      </section>
+
+      <!-- 8. Красносільський ліцей -->
+      <section class="gallery-section" id="lyceum">
+        <div class="section-head">
+          <h2>Традиційні вечори пам’яті та читання у Красносільському ліцеї</h2>
+          <span class="section-count">12 світлин</span>
+        </div>
+        <p class="section-desc">Щорічні листопадові літературно-мистецькі заходи до дня народження поета-земляка за участю учнів та вчителів ліцею.</p>
+        <div class="photo-grid" id="grid-lyceum"></div>
+      </section>
+
+      <!-- Нижні переходи: Преса та Facebook -->
+      <div class="cross-links">
+        <div class="info-banner">
+          <div class="info-banner-text">
+            <strong>Газетні публікації, рукописи та архівні скани</strong>
+            <p>Оцифровані газетні вирізки, рецензії на збірки, репортажі з літературних вечорів та машинописні документи (1984–2013 рр.) зібрані в окремому розділі.</p>
+          </div>
+          <a class="btn-banner" href="presa.html">Переглянути пресу (25 сканів) →</a>
+        </div>
+
+        <div class="info-banner">
+          <div class="info-banner-text">
+            <strong>Більше архівних світлин та спогадів</strong>
+            <p>Рідкісні фотографії, спогади сучасників і нові знахідки регулярно публікуються на сторінці проєкту у Facebook. Приєднуйтеся та діліться власними світлинами!</p>
+          </div>
+          <a class="btn-banner" href="https://www.facebook.com/dubovua" target="_blank" rel="noopener noreferrer">↗ Відкрити сторінку у Facebook</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Переглядач у єдиному книжковому стилі -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lb-box" id="lb-box">
+      <div class="lb-img-wrap">
+        <img id="lb-img" src="" alt="">
+      </div>
+      <div class="lb-caption" id="lb-caption"></div>
+      <div class="lb-controls">
+        <div>
+          <button class="lb-btn" type="button" onclick="navLightbox(-1)">← Попереднє</button>
+          <button class="lb-btn" type="button" onclick="navLightbox(1)">Наступне →</button>
+        </div>
+        <button class="lb-btn" type="button" onclick="closeLightbox()">✕ Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    const BASE = 'https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/';
+    const allPhotos = [];
+    let currentIndex = 0;
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function loadWithFallback(img, pathsQueue) {
+      function tryPaths(pIdx = 0) {
+        if (pIdx >= pathsQueue.length) return;
+        const exts = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+        let eIdx = 0;
+        function tryExt() {
+          if (eIdx >= exts.length) {
+            tryPaths(pIdx + 1);
+            return;
+          }
+          img.onerror = () => { eIdx++; tryExt(); };
+          img.src = `${pathsQueue[pIdx]}.${exts[eIdx]}`;
+        }
+        tryExt();
+      }
+      tryPaths();
+    }
+
+    // 0. Слайдер порівняння До / Після (6 пар)
+    const comparePairs = [
+      {
+        tab: 'Портрет (обкладинка)',
+        orig: `${BASE}photos/compare/01-orig`,
+        restored: `${BASE}photos/compare/01-restored`,
+        caption: 'Прижиттєвий портрет Михайла Дубова (з обкладинки збірки поезій)',
+        credit: 'Архівне видання та цифрова реставрація'
+      },
+      {
+        tab: 'Портрет (стор. 1)',
+        orig: `${BASE}photos/compare/02-orig`,
+        restored: `${BASE}photos/compare/02-restored`,
+        caption: 'Портрет Михайла Дубова (зі сторінки 1 збірки поезій 1993 р.)',
+        credit: 'Зі збірки поезій (упоряд. О. О. Городній, 1993 р.) • Фото С. А. Дуляницького, Б. А. Берещака та з сімейного архіву'
+      },
+      {
+        tab: 'Рівненський педінститут',
+        orig: `${BASE}photos/compare/03-orig`,
+        restored: `${BASE}photos/compare/03-restored`,
+        caption: 'Михайло Дубов під час навчання в Рівненському педінституті (стор. 13 збірки 1993 р.)',
+        credit: 'Зі збірки поезій (упоряд. О. О. Городній, 1993 р.) • Фото С. А. Дуляницького, Б. А. Берещака та з сімейного архіву'
+      },
+      {
+        tab: 'Із сестричками',
+        orig: `${BASE}photos/compare/04-orig`,
+        restored: `${BASE}photos/compare/04-restored`,
+        caption: 'Дитячий знімок Михайла Дубова з сестричками Вірою та Валею (стор. 6 збірки)',
+        credit: 'Зі збірки поезій (1993 р.) та сімейного архіву'
+      },
+      {
+        tab: 'Один з останніх знімків',
+        orig: `${BASE}photos/compare/05-orig`,
+        restored: `${BASE}photos/compare/05-restored`,
+        caption: 'Один з останніх знімків Михайла Дубова (біля «Сільгосптехніки», стор. 16 збірки 1993 р.)',
+        credit: 'Зі збірки поезій (упоряд. О. О. Городній, 1993 р.) • Фото С. А. Дуляницького, Б. А. Берещака та з сімейного архіву'
+      },
+      {
+        tab: 'Батьківська хата',
+        orig: `${BASE}photos/compare/06-orig`,
+        restored: `${BASE}photos/compare/06-restored`,
+        caption: 'Хата в селі Красносілля, в якій народився й виростав Михайло Дубов (стор. 19 збірки)',
+        credit: 'Зі збірки поезій (1993 р.) та сімейного архіву',
+        landscape: true
+      }
+    ];
+
+    const compareTabsEl = document.getElementById('compare-tabs');
+    const compareStageEl = document.getElementById('compare-stage');
+    const compareImgOrig = document.getElementById('compare-img-orig');
+    const compareImgRestored = document.getElementById('compare-img-restored');
+    const compareOverlay = document.getElementById('compare-overlay');
+    const compareDivider = document.getElementById('compare-divider');
+    const compareRange = document.getElementById('compare-range');
+    const compareCaption = document.getElementById('compare-caption');
+    const compareCredit = document.getElementById('compare-credit');
+
+    function setComparePos(percent) {
+      const clamped = Math.max(0, Math.min(100, percent));
+      compareOverlay.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      compareDivider.style.left = `${clamped}%`;
+      compareRange.value = clamped;
+    }
+
+    function selectComparePair(idx) {
+      const pair = comparePairs[idx];
+      document.querySelectorAll('.compare-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+      compareStageEl.classList.toggle('landscape', Boolean(pair.landscape));
+      loadWithFallback(compareImgOrig, [pair.orig]);
+      loadWithFallback(compareImgRestored, [pair.restored]);
+      compareCaption.textContent = pair.caption;
+      compareCredit.textContent = pair.credit;
+      setComparePos(50);
+    }
+
+    comparePairs.forEach((pair, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'compare-tab';
+      btn.textContent = `${idx + 1}. ${pair.tab}`;
+      btn.onclick = () => selectComparePair(idx);
+      compareTabsEl.appendChild(btn);
+    });
+
+    compareRange.addEventListener('input', (e) => {
+      setComparePos(Number(e.target.value));
+    });
+
+    let isDraggingCompare = false;
+    function updateFromPointer(clientX) {
+      const rect = compareStageEl.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setComparePos(pct);
+    }
+    compareStageEl.addEventListener('pointerdown', (e) => {
+      isDraggingCompare = true;
+      compareStageEl.setPointerCapture(e.pointerId);
+      updateFromPointer(e.clientX);
+    });
+    compareStageEl.addEventListener('pointermove', (e) => {
+      if (!isDraggingCompare) return;
+      updateFromPointer(e.clientX);
+    });
+    compareStageEl.addEventListener('pointerup', () => { isDraggingCompare = false; });
+    compareStageEl.addEventListener('pointercancel', () => { isDraggingCompare = false; });
+
+    selectComparePair(0);
+
+    function createCard({ basePath, caption, aspect = '', fit = '', fallbackPaths = [] }) {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+
+      const thumb = document.createElement('div');
+      thumb.className = `photo-thumb ${aspect} ${fit}`.trim();
+
+      const img = document.createElement('img');
+      img.alt = caption;
+      img.loading = 'lazy';
+
+      loadWithFallback(img, [basePath, ...fallbackPaths]);
+
+      const photoIndex = allPhotos.length;
+      allPhotos.push({ imgEl: img, caption });
+
+      card.onclick = () => openLightbox(photoIndex);
+
+      thumb.appendChild(img);
+      card.appendChild(thumb);
+
+      if (caption) {
+        const cap = document.createElement('div');
+        cap.className = 'photo-cap';
+        cap.textContent = caption;
+        card.appendChild(cap);
+      }
+
+      return card;
+    }
+
+    // 1. Портрети (4)
+    const portraitCaptions = [
+      'Біографічна сторінка зі збірки «Довіра» (1998 р.)',
+      'Офіційний прижиттєвий портрет Михайла Дубова',
+      'Біографічна картка зі збірки «Сонячний годинник» (1992 р.)',
+      'Графічний портрет поета (тонований варіант)'
+    ];
+    const gridPortraits = document.getElementById('grid-portraits');
+    for (let i = 1; i <= 4; i++) {
+      gridPortraits.appendChild(createCard({
+        basePath: `${BASE}photos/portraits/${pad(i)}`,
+        caption: portraitCaptions[i - 1],
+        aspect: 'tall',
+        fit: 'contain'
+      }));
+    }
+
+    // 2. Особистий та родинний архів (12)
+    const familyCaptions = [
+      'Батьківська хата в селі Красносілля, в якій народився Михайло Дубов',
+      'Весільна світлина Михайла та Галини Дубових',
+      'Мати Михайла Дубова з онуком',
+      'Михайло Дубов у м. Рівне на будівництві',
+      'Михайло Дубов на могилі Т. Г. Шевченка (Канів)',
+      'Михайло Дубов із друзями по перу на літературній зустрічі',
+      'Дружина поета Галина Дубова з синочком Славіком',
+      'Дитячий знімок Михайла Дубова з сестричками Вірою та Валею',
+      'Один з останніх прижиттєвих знімків Михайла Дубова (біля «Сільгосптехніки»)',
+      'Весілля Михайла Дубова — родинна світлина з близькими',
+      'Михайло Дубов з мамою, сестрами Вірою і Валею та племінниками',
+      'Літератори Володимиреччини на засіданні літстудії (середина 1980-х рр.). Зліва направо: Петро Міхеєв, Іван Сидорчик, Іван Катрук, Іван Жидрук, Олександр Городній та Михайло Дубов (фото Д. Коновалова)'
+    ];
+    const gridFamily = document.getElementById('grid-family');
+    for (let i = 1; i <= 12; i++) {
+      gridFamily.appendChild(createCard({
+        basePath: `${BASE}photos/family/${pad(i)}`,
+        caption: familyCaptions[i - 1]
+      }));
+    }
+
+    // 3. Пам'ятні листівки (2)
+    const cardsCaptions = [
+      'Пам’ятна листівка до дня народження поета Михайла Дубова (23 листопада)',
+      'Поліський осінній пейзаж (ілюстрація до поезії Михайла Дубова)'
+    ];
+    const gridCards = document.getElementById('grid-cards');
+    for (let i = 1; i <= 2; i++) {
+      gridCards.appendChild(createCard({
+        basePath: `${BASE}photos/cards/${pad(i)}`,
+        caption: cardsCaptions[i - 1],
+        fit: 'contain'
+      }));
+    }
+
+    // 4. Обкладинки збірок (4)
+    const coversData = [
+      {
+        basePath: `${BASE}covers/verbnitsya-orig`,
+        fallbackPaths: [`${BASE}covers/verbnitsya`],
+        caption: '«Вербниця» (1991 р.) — перша поетична збірка'
+      },
+      {
+        basePath: `${BASE}covers/sonyachnyy-orig`,
+        fallbackPaths: [`${BASE}covers/sonyachnyy`],
+        caption: '«Сонячний годинник» (1992 р.)'
+      },
+      {
+        basePath: `${BASE}covers/dovira-orig`,
+        fallbackPaths: [`${BASE}covers/dovira`],
+        caption: '«Довіра» (1998 р.)'
+      },
+      {
+        basePath: `${BASE}covers/svitankove-orig`,
+        fallbackPaths: [`${BASE}covers/svitankove`],
+        caption: '«Світанкове суголосся» (2008 р.)'
+      }
+    ];
+    const gridCovers = document.getElementById('grid-covers');
+    coversData.forEach(item => {
+      gridCovers.appendChild(createCard({
+        basePath: item.basePath,
+        fallbackPaths: item.fallbackPaths,
+        caption: item.caption,
+        aspect: 'tall',
+        fit: 'contain'
+      }));
+    });
+
+    // 5. Музейна експозиція та пам'ятні місця (4)
+    const museumCaptions = [
+      'Особиста друкарська машинка Михайла Дубова («Optima»), архівні альбоми та світлина батьківської хати в с. Красносілля',
+      'Тематичний музейний стенд, присвячений життєвому і творчому шляху поета, його збіркам та літературній премії',
+      'Батьківська хата Михайла Дубова в селі Красносілля (сучасний вигляд із меморіальною дошкою)',
+      'Меморіальна дошка на батьківській хаті поета в с. Красносілля'
+    ];
+    const gridMuseum = document.getElementById('grid-museum');
+    for (let i = 1; i <= 4; i++) {
+      gridMuseum.appendChild(createCard({
+        basePath: `${BASE}photos/museum/${pad(i)}`,
+        caption: museumCaptions[i - 1]
+      }));
+    }
+
+    // 6. Подія 2008 (10)
+    const gridEvents2008 = document.getElementById('grid-events-2008');
+    for (let i = 1; i <= 10; i++) {
+      gridEvents2008.appendChild(createCard({
+        basePath: `${BASE}photos/events/2008/${pad(i)}`,
+        caption: `Відкриття меморіальної дошки та вечір пам’яті в Красносіллі • фото ${i}`
+      }));
+    }
+
+    // 7. Подія 2013 (12)
+    const gridEvents2013 = document.getElementById('grid-events-2013');
+    for (let i = 1; i <= 12; i++) {
+      gridEvents2013.appendChild(createCard({
+        basePath: `${BASE}photos/events/2013/${pad(i)}`,
+        caption: `55-річчя від дня народження Михайла Дубова (2013 р.) • фото ${i}`
+      }));
+    }
+
+    // 8. Красносільський ліцей (12)
+    const gridLyceum = document.getElementById('grid-lyceum');
+    for (let i = 1; i <= 12; i++) {
+      gridLyceum.appendChild(createCard({
+        basePath: `${BASE}photos/lyceum/${pad(i)}`,
+        caption: `Вечір пам’яті та літературні читання у Красносільському ліцеї • фото ${i}`
+      }));
+    }
+
+    // Логіка центрованого лайтбоксу
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function navLightbox(step) {
+      currentIndex = (currentIndex + step + allPhotos.length) % allPhotos.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const item = allPhotos[currentIndex];
+      lbImg.src = item.imgEl.src;
+      lbCaption.textContent = `${item.caption} (${currentIndex + 1} з ${allPhotos.length})`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navLightbox(-1);
+      if (e.key === 'ArrowRight') navLightbox(1);
+    });
+  </script>
+</body>
+</html>
