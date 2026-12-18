@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Контакти — Михайло Дубов</title>
-  <meta name="description" content="Контакти упорядників цифрового архіву поета Михайла Дубова (1958–1991), форма зворотного зв’язку та офіційні сторінки проєкту в соцмережах.">
+  <meta name="description" content="Контакти упорядників цифрового архіву поета Михайла Дубова (1958–1991), електронна пошта для зворотного зв’язку та офіційні сторінки проєкту в соцмережах.">
   <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
       color: #4A473F;
     }
 
-    /* Блок зворотного зв'язку (ілюстрація + опис форми) */
+    /* Блок зворотного зв'язку (ілюстрація + пошта) */
     .feedback-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -122,6 +122,12 @@
       color: #2F2E2A;
       line-height: 1.65;
     }
+    .email-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -136,11 +142,45 @@
       padding: 11px 20px;
       border-radius: 8px;
       transition: background 0.2s;
-      align-self: flex-start;
     }
     .btn-primary:hover {
       background: #7D643E;
       color: #FFFFFF;
+    }
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: #FAF7F0;
+      color: #7D643E;
+      border: 1px solid #D5C5A9;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover {
+      background: #F0E9DC;
+      border-color: #9E8256;
+    }
+    .feedback-note {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #5C5549;
+      margin-top: 2px;
+    }
+    .feedback-note a {
+      color: #7D643E;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed #9E8256;
+    }
+    .feedback-note a:hover {
+      color: #5C492C;
     }
 
     /* Заголовки секцій */
@@ -255,7 +295,7 @@
       .feedback-grid { grid-template-columns: 1fr; }
       .socials-grid { grid-template-columns: repeat(2, 1fr); }
       .page-title { font-size: 24px; }
-      .btn-primary { width: 100%; }
+      .btn-primary, .btn-copy { width: 100%; }
     }
   </style>
 </head>
@@ -283,9 +323,15 @@
         <div class="feedback-card">
           <div>
             <h2>✉️ Зворотний зв’язок — архів Михайла Дубова</h2>
-            <p>Ця форма створена для зв’язку з упорядниками цифрового архіву поета Михайла Дубова (1958–1991). Напишіть нам, якщо у вас збереглися спогади про поета, старі світлини, газетні вирізки, листи чи аудіозаписи, або якщо ви маєте пропозиції щодо літературних заходів, публікацій чи уточнення біографічних відомостей. Ми обов’язково відповімо за вказаними контактами.</p>
+            <p>Напишіть нам на електронну пошту, якщо у вас збереглися спогади про поета, старі світлини, газетні вирізки, листи чи аудіозаписи (підійдуть навіть фото на телефон), або якщо ви маєте пропозиції щодо літературних заходів, публікацій чи уточнення біографічних відомостей. Ми обов’язково відповімо.</p>
           </div>
-          <a class="btn-primary" href="https://forms.gle/5hqhNBfxP72Fa3XW9" target="_blank" rel="noopener noreferrer">Відкрити форму зворотного зв’язку →</a>
+          <div>
+            <div class="email-actions">
+              <a class="btn-primary" href="mailto:dubov.archive@ukr.net">✉️ dubov.archive@ukr.net</a>
+              <button class="btn-copy" type="button" id="copyEmailBtn" onclick="copyEmail()">📋 Скопіювати</button>
+            </div>
+            <p class="feedback-note">Або пишіть у приватні повідомлення нашої сторінки у <a href="https://www.facebook.com/dubovua" target="_blank" rel="noopener noreferrer">Facebook</a>.</p>
+          </div>
         </div>
       </div>
 
@@ -311,7 +357,7 @@
           <li><strong>Мартинюк Віктор Васильович</strong> — вчитель інформатики Красносільського ліцею</li>
           <li><strong>Мартинюк Василь Данилович</strong> — вчитель зарубіжної літератури Красносільського ліцею</li>
         </ul>
-        <p class="thanks-text">Особлива подяка родині поета, землякам та бібліотеці за збережені матеріали, світлини й архівні записи.</p>
+        <p class="thanks-text">Особлива подяка родині поета, бібліотеці та землякам за збережені матеріали, світлини й архівні записи.</p>
         <div class="copyright-note">
           При використанні текстів, фото чи аудіоматеріалів просимо зазначати авторство Михайла Дубова та посилання на цей ресурс.
         </div>
@@ -322,5 +368,18 @@
   <div id="site-footer"></div>
 
   <script src="assets/js/layout.js"></script>
+  <script>
+    function copyEmail() {
+      const email = "dubov.archive@ukr.net";
+      const btn = document.getElementById("copyEmailBtn");
+      navigator.clipboard.writeText(email).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "✅ Скопійовано";
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      }).catch(() => {
+        prompt("Скопіюйте адресу вручну:", email);
+      });
+    }
+  </script>
 </body>
 </html>
