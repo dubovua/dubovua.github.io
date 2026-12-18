@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const footerHTML = `
     <footer>
       <div class="container">
-        <p>© Меморіальний сайт-архів Михайла Дубова (1958–1991) • <a href="kontakty.html">Зворотній зв’язок та контакти</a></p>
+        <p>© Меморіальний сайт-архів Михайла Дубова (1958–1991) • <a href="kontakty.html">Зворотний зв’язок та контакти</a></p>
       </div>
     </footer>
   `;
