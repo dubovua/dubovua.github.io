@@ -155,155 +155,6 @@
       padding-left: 14px;
     }
 
-    /* Інтерактивний слайдер порівняння До / Після */
-    .compare-box {
-      background: #FFFFFF;
-      border: 1px solid #E2D9C8;
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .compare-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .compare-tab {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 12px;
-      padding: 6px 11px;
-      border-radius: 6px;
-      border: 1px solid #E2D9C8;
-      background: #FAF7F0;
-      color: #5C5549;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .compare-tab:hover {
-      border-color: #9E8256;
-      color: #7D643E;
-    }
-    .compare-tab.active {
-      background: #7D643E;
-      border-color: #7D643E;
-      color: #FFFFFF;
-      font-weight: 500;
-    }
-    .compare-stage-wrap {
-      max-width: 560px;
-      margin: 0 auto;
-    }
-    .compare-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.4;
-      background: #EDE6D6;
-      border: 1px solid #E2D9C8;
-      border-radius: 8px;
-      overflow: hidden;
-      user-select: none;
-      touch-action: pan-y;
-      cursor: ew-resize;
-    }
-    .compare-stage.landscape {
-      aspect-ratio: 4 / 3;
-    }
-    .compare-stage img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #F4EFE4;
-      pointer-events: none;
-      display: block;
-    }
-    .compare-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      clip-path: inset(0 50% 0 0);
-      pointer-events: none;
-    }
-    .compare-divider {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: #FFFFFF;
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
-      pointer-events: none;
-      transform: translateX(-50%);
-    }
-    .compare-handle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #7D643E;
-      border: 2px solid #FFFFFF;
-      color: #FFFFFF;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-      pointer-events: none;
-    }
-    .compare-badge {
-      position: absolute;
-      top: 10px;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: rgba(30, 28, 25, 0.72);
-      color: #FAF7F0;
-      pointer-events: none;
-    }
-    .compare-badge.left { left: 10px; }
-    .compare-badge.right { right: 10px; }
-
-    .compare-range-row {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .compare-range-row span {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 11.5px;
-      color: #7D643E;
-      white-space: nowrap;
-    }
-    .compare-range {
-      width: 100%;
-      accent-color: #7D643E;
-      cursor: ew-resize;
-    }
-    .compare-caption {
-      margin-top: 12px;
-      text-align: center;
-      font-family: 'Georgia', 'Times New Roman', serif;
-      font-size: 14.5px;
-      color: #2F2E2A;
-    }
-    .compare-credit {
-      margin-top: 4px;
-      text-align: center;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 11.5px;
-      color: #8C7F6A;
-    }
-
     /* Сітки фотографій */
     .photo-grid {
       display: grid;
@@ -315,6 +166,24 @@
     }
     .photo-grid.cols-2 {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .photo-grid.cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    /* Для виставкових банерів порівняння */
+    .photo-card.compare-card {
+      background: #FFFFFF;
+    }
+    .photo-thumb.wide {
+      aspect-ratio: 16 / 9;
+      background: #FAF8F4;
+    }
+    .photo-card.featured-full {
+      grid-column: 1 / -1;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
     }
 
     .photo-card {
@@ -432,7 +301,7 @@
       background: #FAF7F0;
       border: 1px solid #E2D9C8;
       border-radius: 12px;
-      max-width: 820px;
+      max-width: 960px;
       width: 100%;
       padding: 16px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
@@ -448,7 +317,7 @@
     }
     .lb-img-wrap img {
       max-width: 100%;
-      max-height: 70vh;
+      max-height: 72vh;
       width: auto;
       height: auto;
       display: block;
@@ -487,7 +356,7 @@
     @media (max-width: 780px) {
       .photos-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
       .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .photo-grid.cols-3, .photo-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .photo-grid.cols-3, .photo-grid.cols-2 { grid-template-columns: 1fr; }
       .page-title { font-size: 24px; }
       .section-head h2 { font-size: 20px; }
       .lb-box { padding: 10px; }
@@ -520,8 +389,8 @@
 
       <!-- Навігація по розділах -->
       <nav class="album-nav" aria-label="Розділи фотоархіву">
-        <a class="album-link" href="#compare">До / Після: реставрація (4)</a>
-        <a class="album-link" href="#portraits">Портрети (4)</a>
+        <a class="album-link" href="#compare">Оригінал / Реставрація (5)</a>
+        <a class="album-link" href="#portraits">Книжкові сторінки та графіка (1)</a>
         <a class="album-link" href="#family">Особистий архів (12)</a>
         <a class="album-link" href="#cards">Листівки (2)</a>
         <a class="album-link" href="#covers">Обкладинки збірок (4)</a>
@@ -532,50 +401,24 @@
         <a class="album-link external-tab" href="presa.html">Газетні публікації та скани →</a>
       </nav>
 
-      <!-- 0. Інтерактивне порівняння До / Після -->
+      <!-- 0. Відновлення архівних світлин (готові виставкові пари 1–5) -->
       <section class="gallery-section" id="compare">
         <div class="section-head">
           <h2>Відновлення архівних світлин (Оригінал / Реставрація)</h2>
-          <span class="section-count">4 пари • Потягніть повзунок для порівняння</span>
+          <span class="section-count">5 пар • Натисніть для збільшення</span>
         </div>
         <p class="section-desc">Порівняння друкарських та газетних відбитків із цифровими реставраціями, виконаними для збереження чітких рис обличчя й деталей епохи.</p>
-
-        <div class="compare-box">
-          <div class="compare-tabs" id="compare-tabs"></div>
-
-          <div class="compare-stage-wrap">
-            <div class="compare-stage" id="compare-stage">
-              <img id="compare-img-restored" src="" alt="Відреставрована світлина">
-              <div class="compare-overlay" id="compare-overlay">
-                <img id="compare-img-orig" src="" alt="Оригінал світлини">
-              </div>
-              <span class="compare-badge left">Оригінал</span>
-              <span class="compare-badge right">Реставрація</span>
-              <div class="compare-divider" id="compare-divider">
-                <div class="compare-handle">↔</div>
-              </div>
-            </div>
-
-            <div class="compare-range-row">
-              <span>Оригінал</span>
-              <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Повзунок порівняння оригіналу та реставрації">
-              <span>Реставрація</span>
-            </div>
-
-            <div class="compare-caption" id="compare-caption"></div>
-            <div class="compare-credit" id="compare-credit"></div>
-          </div>
-        </div>
+        <div class="photo-grid cols-2" id="grid-compare"></div>
       </section>
 
-      <!-- 1. Портрети -->
+      <!-- 1. Книжкові сторінки та графіка (банер 6: три в одному) -->
       <section class="gallery-section" id="portraits">
         <div class="section-head">
-          <h2>Прижиттєві портрети та графіка</h2>
-          <span class="section-count">4 світлини</span>
+          <h2>Прижиттєві видання та графіка</h2>
+          <span class="section-count">3 артефакти</span>
         </div>
-        <p class="section-desc">Біографічні сторінки зі збірок, офіційний портрет поета та книжкова графіка.</p>
-        <div class="photo-grid" id="grid-portraits"></div>
+        <p class="section-desc">Біографічні сторінки зі збірок «Довіра» (1998 р.) та «Сонячний годинник» (1992 р.), а також художній графічний портрет поета.</p>
+        <div class="photo-grid cols-1" id="grid-portraits"></div>
       </section>
 
       <!-- 2. Особистий архів -->
@@ -715,105 +558,9 @@
       tryPaths();
     }
 
-    // 0. Слайдер порівняння До / Після (4 пари)
-    const comparePairs = [
-      {
-        tab: 'Портрет (стор. 1)',
-        orig: `${BASE}photos/compare/02-orig`,
-        restored: `${BASE}photos/compare/02-restored`,
-        caption: 'Портрет Михайла Дубова (зі сторінки 1 збірки поезій 1993 р.)',
-        credit: 'Зі збірки поезій (упоряд. О. О. Городній, 1993 р.) • Фото С. А. Дуляницького, Б. А. Берещака та з сімейного архіву'
-      },
-      {
-        tab: 'Із сестричками',
-        orig: `${BASE}photos/compare/04-orig`,
-        restored: `${BASE}photos/compare/04-restored`,
-        caption: 'Дитячий знімок Михайла Дубова з сестричками Вірою та Валею (стор. 6 збірки)',
-        credit: 'Зі збірки поезій (1993 р.) та сімейного архіву'
-      },
-      {
-        tab: 'Рівненський педінститут',
-        orig: `${BASE}photos/compare/03-orig`,
-        restored: `${BASE}photos/compare/03-restored`,
-        caption: 'Михайло Дубов під час навчання в Рівненському педінституті (стор. 13 збірки 1993 р.)',
-        credit: 'Зі збірки поезій (упоряд. О. О. Городній, 1993 р.) • Фото С. А. Дуляницького, Б. А. Берещака та з сімейного архіву'
-      },
-      {
-        tab: 'Батьківська хата',
-        orig: `${BASE}photos/compare/06-orig`,
-        restored: `${BASE}photos/compare/06-restored`,
-        caption: 'Хата в селі Красносілля, в якій народився й виростав Михайло Дубов (стор. 19 збірки)',
-        credit: 'Зі збірки поезій (1993 р.) та сімейного архіву',
-        landscape: true
-      }
-    ];
-
-    const compareTabsEl = document.getElementById('compare-tabs');
-    const compareStageEl = document.getElementById('compare-stage');
-    const compareImgOrig = document.getElementById('compare-img-orig');
-    const compareImgRestored = document.getElementById('compare-img-restored');
-    const compareOverlay = document.getElementById('compare-overlay');
-    const compareDivider = document.getElementById('compare-divider');
-    const compareRange = document.getElementById('compare-range');
-    const compareCaption = document.getElementById('compare-caption');
-    const compareCredit = document.getElementById('compare-credit');
-
-    function setComparePos(percent) {
-      const clamped = Math.max(0, Math.min(100, percent));
-      compareOverlay.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
-      compareDivider.style.left = `${clamped}%`;
-      compareRange.value = clamped;
-    }
-
-    function selectComparePair(idx) {
-      const pair = comparePairs[idx];
-      document.querySelectorAll('.compare-tab').forEach((btn, i) => {
-        btn.classList.toggle('active', i === idx);
-      });
-      compareStageEl.classList.toggle('landscape', Boolean(pair.landscape));
-      loadWithFallback(compareImgOrig, [pair.orig]);
-      loadWithFallback(compareImgRestored, [pair.restored]);
-      compareCaption.textContent = pair.caption;
-      compareCredit.textContent = pair.credit;
-      setComparePos(50);
-    }
-
-    comparePairs.forEach((pair, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'compare-tab';
-      btn.textContent = `${idx + 1}. ${pair.tab}`;
-      btn.onclick = () => selectComparePair(idx);
-      compareTabsEl.appendChild(btn);
-    });
-
-    compareRange.addEventListener('input', (e) => {
-      setComparePos(Number(e.target.value));
-    });
-
-    let isDraggingCompare = false;
-    function updateFromPointer(clientX) {
-      const rect = compareStageEl.getBoundingClientRect();
-      const pct = ((clientX - rect.left) / rect.width) * 100;
-      setComparePos(pct);
-    }
-    compareStageEl.addEventListener('pointerdown', (e) => {
-      isDraggingCompare = true;
-      compareStageEl.setPointerCapture(e.pointerId);
-      updateFromPointer(e.clientX);
-    });
-    compareStageEl.addEventListener('pointermove', (e) => {
-      if (!isDraggingCompare) return;
-      updateFromPointer(e.clientX);
-    });
-    compareStageEl.addEventListener('pointerup', () => { isDraggingCompare = false; });
-    compareStageEl.addEventListener('pointercancel', () => { isDraggingCompare = false; });
-
-    selectComparePair(0);
-
-    function createCard({ basePath, caption, aspect = '', fit = '', fallbackPaths = [] }) {
+    function createCard({ basePath, caption, aspect = '', fit = '', extraClass = '', fallbackPaths = [] }) {
       const card = document.createElement('div');
-      card.className = 'photo-card';
+      card.className = `photo-card ${extraClass}`.trim();
 
       const thumb = document.createElement('div');
       thumb.className = `photo-thumb ${aspect} ${fit}`.trim();
@@ -842,22 +589,34 @@
       return card;
     }
 
-    // 1. Портрети (4)
-    const portraitCaptions = [
-      'Біографічна сторінка зі збірки «Довіра» (1998 р.)',
-      'Офіційний прижиттєвий портрет Михайла Дубова',
-      'Біографічна картка зі збірки «Сонячний годинник» (1992 р.)',
-      'Графічний портрет поета (тонований варіант)'
+    // 0. Оригінал / Реставрація — 5 готових колажів (1–5)
+    const compareData = [
+      { file: '1', caption: 'Портрет Михайла Дубова — порівняння архівного відбитка та цифрової реставрації' },
+      { file: '2', caption: 'Портрет Михайла Дубова (зі збірки поезій 1993 р.) — оригінал та реставрація' },
+      { file: '3', caption: 'Михайло Дубов під час навчання в Рівненському педінституті — оригінал та реставрація' },
+      { file: '4', caption: 'Дитячий знімок Михайла Дубова з сестричками Вірою та Валею — оригінал та реставрація' },
+      { file: '5', caption: 'Батьківська хата в селі Красносілля — оригінал та реставрація', extraClass: 'featured-full' }
     ];
-    const gridPortraits = document.getElementById('grid-portraits');
-    for (let i = 1; i <= 4; i++) {
-      gridPortraits.appendChild(createCard({
-        basePath: `${BASE}photos/portraits/${pad(i)}`,
-        caption: portraitCaptions[i - 1],
-        aspect: 'tall',
-        fit: 'contain'
+    const gridCompare = document.getElementById('grid-compare');
+    compareData.forEach(item => {
+      gridCompare.appendChild(createCard({
+        basePath: `${BASE}photos/compare/${item.file}`,
+        caption: item.caption,
+        aspect: 'wide',
+        fit: 'contain',
+        extraClass: `compare-card ${item.extraClass || ''}`.trim()
       }));
-    }
+    });
+
+    // 1. Прижиттєві видання та графіка — три в одному (6)
+    const gridPortraits = document.getElementById('grid-portraits');
+    gridPortraits.appendChild(createCard({
+      basePath: `${BASE}photos/compare/6`,
+      caption: 'Біографічна сторінка зі збірки «Довіра» (1998 р.), біографічна картка зі збірки «Сонячний годинник» (1992 р.) та графічний портрет поета',
+      aspect: 'wide',
+      fit: 'contain',
+      extraClass: 'compare-card'
+    }));
 
     // 2. Особистий та родинний архів (12)
     const familyCaptions = [
