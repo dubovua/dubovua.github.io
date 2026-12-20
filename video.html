@@ -483,6 +483,8 @@
 
   <script src="assets/js/layout.js"></script>
   <script>
+    const VIDEO_BASE = 'https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/';
+
     const VIDEOS = [
       // --- НОВІ YOUTUBE ВІДЕО ---
       {
@@ -526,11 +528,11 @@
         desc: 'Репортаж журналістки з Володимирця в день народження поета.'
       },
 
-      // --- ЛОКАЛЬНІ MP4 (ДЕКЛАМАЦІЇ З FACEBOOK) ---
+      // --- ЛОКАЛЬНІ MP4 (З РЕПОЗИТОРІЮ dubov-art/videos/) ---
       {
         type: 'local',
         id: 'local-chuhai-albina',
-        src: 'videos/chuhai-albina.mp4',
+        src: VIDEO_BASE + 'videos/chuhai-albina.mp4',
         cat: 'poetry',
         tag: 'Декламація · Красносільський ліцей',
         title: 'Чугай Альбіна — «Причесавши чуб за вуха...»',
@@ -539,7 +541,7 @@
       {
         type: 'local',
         id: 'local-shepel-yuliia',
-        src: 'videos/shepel-yuliia.mp4',
+        src: VIDEO_BASE + 'videos/shepel-yuliia.mp4',
         cat: 'poetry',
         tag: 'Декламація · Красносільський ліцей',
         title: 'Шепель Юлія — «Міряв берег довго рак...»',
@@ -548,7 +550,7 @@
       {
         type: 'local',
         id: 'local-syrotiuk-oleh',
-        src: 'videos/syrotiuk-oleh.mp4',
+        src: VIDEO_BASE + 'videos/syrotiuk-oleh.mp4',
         cat: 'poetry',
         tag: 'Декламація · Красносільський ліцей',
         title: 'Сиротюк Олег — «Кряче качка на горбочку...»',
@@ -557,7 +559,7 @@
       {
         type: 'local',
         id: 'local-tetiana-liashuk',
-        src: 'videos/tetiana-liashuk.mp4',
+        src: VIDEO_BASE + 'videos/tetiana-liashuk.mp4',
         cat: 'poetry',
         tag: 'Декламація · Публічно-шкільна бібліотека',
         title: 'Тетяна Ляшук та Христина Безушко — «Їжачок коротконогий...» та «Горобці — співці веселі...»',
@@ -566,7 +568,7 @@
       {
         type: 'local',
         id: 'local-bazaka-oksana',
-        src: 'videos/bazaka-oksana.mp4',
+        src: VIDEO_BASE + 'videos/bazaka-oksana.mp4',
         cat: 'poetry',
         tag: 'Декламація · Красносільський ліцей',
         title: 'Базака Оксана — «Засипана криниця»',
@@ -575,7 +577,7 @@
       {
         type: 'local',
         id: 'local-chaban-nazar',
-        src: 'videos/chaban-nazar.mp4',
+        src: VIDEO_BASE + 'videos/chaban-nazar.mp4',
         cat: 'poetry',
         tag: 'Декламація · Красносільський ліцей',
         title: 'Чабан Назар — «Вже подалися журавлі...»',
@@ -584,7 +586,7 @@
       {
         type: 'local',
         id: 'local-liashuk-sergi',
-        src: 'videos/liashuk-sergi.mp4',
+        src: VIDEO_BASE + 'videos/liashuk-sergi.mp4',
         cat: 'poetry',
         tag: 'Декламація · Красносільський ліцей',
         title: 'Ляшук Сергій — «Постоли»',
@@ -593,7 +595,7 @@
       {
         type: 'local',
         id: 'local-saska-daryna',
-        src: 'videos/saska-daryna.mp4',
+        src: VIDEO_BASE + 'videos/saska-daryna.mp4',
         cat: 'poetry',
         tag: 'Декламація · Публічно-шкільна бібліотека',
         title: 'Сяська Дарина — «Уродила горобина...»',
