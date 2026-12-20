@@ -75,6 +75,92 @@
       color: #4A473F;
     }
 
+    /* ВБУДОВАНИЙ ПЛЕЄР (ЯК НА СТОРІНЦІ ВІДЕО) */
+    .player-stage {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(60, 48, 28, 0.08);
+    }
+    .player-stage.open {
+      display: block;
+    }
+    .player-ratio {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #1C1A17;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .player-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #1C1A17;
+    }
+    .player-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .player-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #7D643E;
+      line-height: 1.35;
+    }
+    .player-note {
+      font-size: 13px;
+      color: #6E6A5F;
+      margin-top: 2px;
+    }
+    .player-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-gold {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: #9E8256;
+      border: 1px solid #9E8256;
+      color: #FFFFFF;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-gold:hover {
+      background: #7D643E;
+      border-color: #7D643E;
+      color: #FFFFFF;
+    }
+    .btn-close {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid #E2D9C8;
+      background: #FFFFFF;
+      color: #2F2E2A;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-close:hover {
+      background: #F0E9DC;
+      border-color: #9E8256;
+    }
+
     /* Секції */
     .music-section {
       background: #FFFFFF;
@@ -112,40 +198,119 @@
       margin-bottom: 16px;
     }
 
-    /* Сітка відео */
-    .videos-grid {
+    /* СІТКА КАРТОК ВІДЕО (ЯК НА СТОРІНЦІ ВІДЕО) */
+    .video-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
-    .video-card {
-      background: #FAF7F0;
+    .v-card {
+      background: #FFFFFF;
       border: 1px solid #E2D9C8;
-      border-radius: 8px;
-      padding: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: pointer;
     }
-    .video-frame {
+    .v-card:hover {
+      transform: translateY(-2px);
+      border-color: #9E8256;
+      box-shadow: 0 6px 16px rgba(60, 48, 28, 0.08);
+    }
+    .v-card.playing {
+      border: 2px solid #9E8256;
+    }
+    .v-thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 6px;
-      overflow: hidden;
       background: #1C1A17;
+      overflow: hidden;
     }
-    .video-frame iframe {
-      position: absolute;
-      inset: 0;
+    .v-thumb img {
       width: 100%;
       height: 100%;
-      border: 0;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
     }
-    .video-caption {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
+    .v-card:hover .v-thumb img {
+      transform: scale(1.03);
+    }
+    .play-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(28, 24, 18, 0.24);
+      transition: background 0.2s;
+    }
+    .v-card:hover .play-badge {
+      background: rgba(28, 24, 18, 0.12);
+    }
+    .play-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(158, 130, 86, 0.94);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      padding-left: 3px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .v-body {
+      padding: 14px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .v-tag {
+      align-self: flex-start;
+      font-size: 11.5px;
+      background: #F0E9DC;
       color: #7D643E;
-      margin-top: 8px;
-      line-height: 1.35;
+      padding: 3px 9px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .v-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2F2E2A;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .v-desc {
+      font-size: 12.5px;
+      color: #6E6A5F;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .v-watch-btn {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid #E2D9C8;
+      background: #FAF7F0;
+      color: #7D643E;
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.3;
+      transition: all 0.2s;
+    }
+    .v-card:hover .v-watch-btn,
+    .v-card.playing .v-watch-btn {
+      background: #9E8256;
+      border-color: #9E8256;
+      color: #FFFFFF;
     }
 
     /* Блок мініальбому */
@@ -206,24 +371,6 @@
       color: #7C6D58;
     }
 
-    /* Спільний YouTube-плеєр */
-    .album-player-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #1C1A17;
-      margin-bottom: 14px;
-    }
-    .album-player-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
     /* Трекліст */
     .tracklist {
       list-style: none;
@@ -251,7 +398,7 @@
       background: #F0E9DC;
       border-color: #9E8256;
     }
-    .track-item.active {
+    .track-item.playing {
       background: #9E8256;
       border-color: #9E8256;
       color: #FFFFFF;
@@ -294,11 +441,17 @@
       color: #4A473F;
       margin-bottom: 12px;
     }
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
     .demo-timecodes {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
     }
     .timecode-btn {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -390,20 +543,20 @@
     @media (max-width: 780px) {
       .audio-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
       .music-section { padding: 14px; }
-      .videos-grid { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: 1fr; }
       .album-feature { grid-template-columns: 1fr; gap: 14px; text-align: center; }
       .album-cover { max-width: 220px; margin: 0 auto; }
       .page-title { font-size: 24px; }
     }
-    @media (max-width: 680px) {
-      .archive-cta-box {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .archive-cta-btn {
-        width: 100%;
-        text-align: center;
-      }
+    @media (max-width: 640px) {
+      .player-stage { padding: 10px; margin-bottom: 14px; }
+      .player-title { font-size: 15px; }
+      .player-btns { width: 100%; }
+      .player-btns .btn-gold,
+      .player-btns .btn-close { flex: 1; text-align: center; }
+      .v-card:hover { transform: none; }
+      .archive-cta-box { flex-direction: column; align-items: flex-start; }
+      .archive-cta-btn { width: 100%; text-align: center; }
     }
   </style>
 </head>
@@ -423,6 +576,23 @@
         <p class="page-subtitle">Поезія Михайла Дубова надзвичайно мелодійна — його рядки самі просяться на музику. У цьому розділі зібрано пісні на слова поета: від давніх концертних та аматорських записів під гітару до сучасних музичних прочитань, які дарують його віршам нове звучання.</p>
       </div>
 
+      <!-- ЄДИНИЙ ПЛЕЄР (YOUTUBE) -->
+      <div class="player-stage" id="playerStage">
+        <div class="player-ratio">
+          <iframe id="ytFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="player-meta">
+          <div>
+            <div class="player-title" id="activeTitle"></div>
+            <div class="player-note" id="activeNote"></div>
+          </div>
+          <div class="player-btns">
+            <a class="btn-gold" id="ytDirect" href="#" target="_blank" rel="noopener noreferrer">Відкрити на YouTube ↗</a>
+            <button class="btn-close" onclick="closePlayer()">✕ Закрити</button>
+          </div>
+        </div>
+      </div>
+
       <!-- 1. Архівні записи -->
       <section class="music-section">
         <div class="section-banner">
@@ -431,21 +601,7 @@
         <div class="sub-heading">Перші музичні прочитання</div>
         <p class="section-desc">Записи пісень на вірші Михайла Дубова у виконанні земляків та шанувальників його творчості (архівні демо- та концертні виконання під гітару чи баян).</p>
 
-        <div class="videos-grid">
-          <div class="video-card">
-            <div class="video-frame">
-              <iframe src="https://www.youtube.com/embed/KkbSwgJWEdA" title="Перший сніг — пісня на слова Михайла Дубова (Live, 23.11.2008 р.)" loading="lazy" allowfullscreen></iframe>
-            </div>
-            <div class="video-caption">Перший сніг — пісня на слова Михайла Дубова (Live, 23.11.2008 р.)</div>
-          </div>
-
-          <div class="video-card">
-            <div class="video-frame">
-              <iframe src="https://www.youtube.com/embed/lkItguZUay0" title="Пісні на слова Михайла Дубова (LIVE • 23.11.2013) — живий запис із вечора пам'яті" loading="lazy" allowfullscreen></iframe>
-            </div>
-            <div class="video-caption">Пісні на слова Михайла Дубова (LIVE • 23.11.2013) — живий запис із вечора пам'яті</div>
-          </div>
-        </div>
+        <div class="video-grid" id="archiveSongsGrid"></div>
       </section>
 
       <!-- 2. Сучасні прочитання (ШІ-кавери) -->
@@ -465,74 +621,26 @@
               <span class="album-badge">Мініальбом • 6 треків</span>
               <h3 class="album-title">«Передзвони мені з весни…»</h3>
               <p class="album-text">Шість пісень на вірші Михайла Дубова (музика — Василь Мартинюк) у сучасному ШІ-аранжуванні. Усі композиції зберегли автентичні мелодії архівних записів, але отримали нове, глибоке інструментальне прочитання.</p>
-              <p class="album-meta">Загальна тривалість: 17:05 • Натисніть на трек нижче, щоб увімкнути відео</p>
+              <p class="album-meta">Загальна тривалість: 17:05 • Натисніть на трек нижче, щоб відкрити у плеєрі зверху</p>
             </div>
           </div>
 
-          <div class="album-player-wrap">
-            <iframe
-              id="album-yt-player"
-              src="https://www.youtube.com/embed/jF2znQq5bRc"
-              title="Мініальбом «Передзвони мені з весни…»"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          </div>
-
-          <ul class="tracklist" id="album-tracklist">
-            <li class="track-item active" data-yt="jF2znQq5bRc">
-              <span class="track-num">01</span>
-              <span class="track-name">Гірчить печаль</span>
-              <span class="track-dur">2:58</span>
-            </li>
-            <li class="track-item" data-yt="pExwmbJfzwo">
-              <span class="track-num">02</span>
-              <span class="track-name">Сніжинок розсипаний гомін</span>
-              <span class="track-dur">2:59</span>
-            </li>
-            <li class="track-item" data-yt="4b-c_fB3F78">
-              <span class="track-num">03</span>
-              <span class="track-name">Вже відлетіли журавлі</span>
-              <span class="track-dur">3:08</span>
-            </li>
-            <li class="track-item" data-yt="rdOfkV24Rkc">
-              <span class="track-num">04</span>
-              <span class="track-name">Де ви, незабутні друзяки</span>
-              <span class="track-dur">2:35</span>
-            </li>
-            <li class="track-item" data-yt="M-yi7SUdJds">
-              <span class="track-num">05</span>
-              <span class="track-name">Сиві кошлаті тумани</span>
-              <span class="track-dur">2:43</span>
-            </li>
-            <li class="track-item" data-yt="4uspnNIsIeU">
-              <span class="track-num">06</span>
-              <span class="track-name">Світанкове суголосся</span>
-              <span class="track-dur">2:30</span>
-            </li>
-          </ul>
+          <ul class="tracklist" id="album-tracklist"></ul>
 
           <!-- Архівне першоджерело (DEMO 2009) -->
           <div class="demo-box">
             <div class="demo-label">📼 Архівне першоджерело: DEMO • 2009 (акустичні записи під гітару)</div>
             <p class="demo-desc">Збірка домашніх демозаписів Василя Мартинюка під акустичну гітару (2009 р.), з яких народилися сучасні ШІ-аранжування цього мініальбому:</p>
-            <div class="video-frame">
-              <iframe
-                id="demo-yt-player"
-                src="https://www.youtube.com/embed/jNPzux5O98E"
-                title="Пісні на слова Михайла Дубова (DEMO • 2009) — архівні акустичні записи під гітару"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
+            <div class="demo-actions">
+              <button class="btn-gold" type="button" onclick="playMedia('demo-2009', 0)">▶ Слухати все демо (2009)</button>
             </div>
             <div class="demo-timecodes">
-              <button class="timecode-btn" type="button" data-start="0">00:00 — Гірчить печаль прив'ялим полином</button>
-              <button class="timecode-btn" type="button" data-start="140">02:20 — Сніжинок розсипаний гомін</button>
-              <button class="timecode-btn" type="button" data-start="275">04:35 — Вже відлетіли журавлі</button>
-              <button class="timecode-btn" type="button" data-start="426">07:06 — Де ви, незабутні друзяки</button>
-              <button class="timecode-btn" type="button" data-start="542">09:02 — Сиві кошлаті тумани</button>
-              <button class="timecode-btn" type="button" data-start="650">10:50 — Світанкове суголосся</button>
+              <button class="timecode-btn" type="button" onclick="playMedia('demo-2009', 0)">00:00 — Гірчить печаль прив'ялим полином</button>
+              <button class="timecode-btn" type="button" onclick="playMedia('demo-2009', 140)">02:20 — Сніжинок розсипаний гомін</button>
+              <button class="timecode-btn" type="button" onclick="playMedia('demo-2009', 275)">04:35 — Вже відлетіли журавлі</button>
+              <button class="timecode-btn" type="button" onclick="playMedia('demo-2009', 426)">07:06 — Де ви, незабутні друзяки</button>
+              <button class="timecode-btn" type="button" onclick="playMedia('demo-2009', 542)">09:02 — Сиві кошлаті тумани</button>
+              <button class="timecode-btn" type="button" onclick="playMedia('demo-2009', 650)">10:50 — Світанкове суголосся</button>
             </div>
           </div>
         </div>
@@ -565,28 +673,135 @@
 
   <script src="assets/js/layout.js"></script>
   <script>
-    // Перемикання треків мініальбому
-    document.querySelectorAll('#album-tracklist .track-item').forEach(item => {
-      item.addEventListener('click', () => {
-        const videoId = item.getAttribute('data-yt');
-        const player = document.getElementById('album-yt-player');
-        player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    const ARCHIVE_SONGS = [
+      {
+        id: 'KkbSwgJWEdA',
+        tag: 'Архівний запис · 23.11.2008',
+        title: 'Перший сніг — пісня на слова Михайла Дубова (Live, 23.11.2008 р.)',
+        desc: 'Живий запис виконання пісні на вірш Михайла Дубова.'
+      },
+      {
+        id: 'lkItguZUay0',
+        tag: 'Вечір пам’яті · 23.11.2013',
+        title: 'Пісні на слова Михайла Дубова (LIVE • 23.11.2013)',
+        desc: 'Живий запис із вечора пам’яті поета.'
+      }
+    ];
 
-        document.querySelectorAll('#album-tracklist .track-item').forEach(el => {
-          el.classList.remove('active');
-        });
-        item.classList.add('active');
-      });
+    const ALBUM_TRACKS = [
+      { num: '01', id: 'jF2znQq5bRc', title: 'Гірчить печаль', dur: '2:58', desc: 'Мініальбом «Передзвони мені з весни…» • музика — Василь Мартинюк (ШІ-аранжування)' },
+      { num: '02', id: 'pExwmbJfzwo', title: 'Сніжинок розсипаний гомін', dur: '2:59', desc: 'Мініальбом «Передзвони мені з весни…» • музика — Василь Мартинюк (ШІ-аранжування)' },
+      { num: '03', id: '4b-c_fB3F78', title: 'Вже відлетіли журавлі', dur: '3:08', desc: 'Мініальбом «Передзвони мені з весни…» • музика — Василь Мартинюк (ШІ-аранжування)' },
+      { num: '04', id: 'rdOfkV24Rkc', title: 'Де ви, незабутні друзяки', dur: '2:35', desc: 'Мініальбом «Передзвони мені з весни…» • музика — Василь Мартинюк (ШІ-аранжування)' },
+      { num: '05', id: 'M-yi7SUdJds', title: 'Сиві кошлаті тумани', dur: '2:43', desc: 'Мініальбом «Передзвони мені з весни…» • музика — Василь Мартинюк (ШІ-аранжування)' },
+      { num: '06', id: '4uspnNIsIeU', title: 'Світанкове суголосся', dur: '2:30', desc: 'Мініальбом «Передзвони мені з весни…» • музика — Василь Мартинюк (ШІ-аранжування)' }
+    ];
+
+    const DEMO_ITEM = {
+      id: 'demo-2009',
+      ytId: 'jNPzux5O98E',
+      title: 'Пісні на слова Михайла Дубова (DEMO • 2009) — архівні акустичні записи під гітару',
+      desc: 'Збірка домашніх демозаписів Василя Мартинюка під акустичну гітару (2009 р.).'
+    };
+
+    let activeId = null;
+
+    function playMedia(id, startSec = 0) {
+      let ytId = id;
+      let title = '';
+      let desc = '';
+
+      if (id === DEMO_ITEM.id) {
+        ytId = DEMO_ITEM.ytId;
+        title = DEMO_ITEM.title;
+        desc = DEMO_ITEM.desc;
+      } else {
+        const archive = ARCHIVE_SONGS.find(s => s.id === id);
+        const track = ALBUM_TRACKS.find(t => t.id === id);
+        if (archive) {
+          title = archive.title;
+          desc = archive.desc;
+        } else if (track) {
+          title = `${track.num}. ${track.title}`;
+          desc = track.desc;
+        } else {
+          return;
+        }
+      }
+
+      activeId = id;
+      const stage = document.getElementById('playerStage');
+      const frame = document.getElementById('ytFrame');
+      const directBtn = document.getElementById('ytDirect');
+
+      const startParam = startSec > 0 ? `&start=${startSec}` : '';
+      frame.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0${startParam}`;
+      directBtn.href = startSec > 0
+        ? `https://www.youtube.com/watch?v=${ytId}&t=${startSec}s`
+        : `https://www.youtube.com/watch?v=${ytId}`;
+
+      document.getElementById('activeTitle').innerText = title;
+      document.getElementById('activeNote').innerText = desc;
+
+      stage.classList.add('open');
+      stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      renderLists();
+    }
+
+    function closePlayer() {
+      activeId = null;
+      document.getElementById('ytFrame').src = '';
+      document.getElementById('playerStage').classList.remove('open');
+      renderLists();
+    }
+
+    function checkThumb(img, id) {
+      if (img.naturalWidth <= 120) {
+        img.onload = null;
+        img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      }
+    }
+
+    function renderLists() {
+      const archiveGrid = document.getElementById('archiveSongsGrid');
+      archiveGrid.innerHTML = ARCHIVE_SONGS.map(v => `
+        <div class="v-card ${activeId === v.id ? 'playing' : ''}" onclick="playMedia('${v.id}')">
+          <div class="v-thumb">
+            <img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg"
+                 onload="checkThumb(this, '${v.id}')"
+                 onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg';"
+                 alt="${v.title}">
+            <div class="play-badge">
+              <div class="play-circle">▶</div>
+            </div>
+          </div>
+          <div class="v-body">
+            <span class="v-tag">${v.tag}</span>
+            <div class="v-title">${v.title}</div>
+            <div class="v-desc">${v.desc}</div>
+            <div class="v-watch-btn">${activeId === v.id ? 'Зараз відтворюється' : '▶ Дивитися відео'}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const tracklist = document.getElementById('album-tracklist');
+      tracklist.innerHTML = ALBUM_TRACKS.map(t => `
+        <li class="track-item ${activeId === t.id ? 'playing' : ''}" onclick="playMedia('${t.id}')">
+          <span class="track-num">${t.num}</span>
+          <span class="track-name">${t.title}</span>
+          <span class="track-dur">${t.dur}</span>
+        </li>
+      `).join('');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeId) {
+        closePlayer();
+      }
     });
 
-    // Перехід по таймкодах у демозаписі 2009 року
-    document.querySelectorAll('.demo-timecodes .timecode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const startSec = btn.getAttribute('data-start');
-        const demoPlayer = document.getElementById('demo-yt-player');
-        demoPlayer.src = `https://www.youtube.com/embed/jNPzux5O98E?start=${startSec}&autoplay=1`;
-      });
-    });
+    renderLists();
   </script>
 </body>
 </html>
+```[cite: 13, 14]
