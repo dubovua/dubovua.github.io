@@ -148,32 +148,47 @@
       line-height: 1.35;
     }
 
-    /* Блок анонсу мініальбому */
-    .album-feature {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 22px;
-      align-items: center;
+    /* Блок мініальбому */
+    .album-box {
       background: #FAF7F0;
       border: 1px solid #E2D9C8;
       border-radius: 9px;
-      padding: 16px;
+      padding: 18px;
+    }
+    .album-feature {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
     }
     .album-cover {
       width: 100%;
-      border-radius: 7px;
+      border-radius: 8px;
       overflow: hidden;
       border: 1px solid #D5C5A9;
       background: #F0E9DC;
+      box-shadow: 0 3px 10px rgba(60, 48, 28, 0.1);
     }
     .album-cover img {
       width: 100%;
       height: auto;
       display: block;
     }
+    .album-badge {
+      display: inline-block;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      background: #F0E9DC;
+      color: #7D643E;
+      padding: 3px 10px;
+      border-radius: 16px;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
     .album-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
       color: #7D643E;
       margin-bottom: 8px;
@@ -183,18 +198,123 @@
       font-family: 'Georgia', 'Times New Roman', serif;
       font-size: 14.5px;
       color: #2F2E2A;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
-    .album-note {
+    .album-meta {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #7C6D58;
+    }
+
+    /* Спільний YouTube-плеєр */
+    .album-player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1C1A17;
+      margin-bottom: 14px;
+    }
+    .album-player-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Трекліст */
+    .tracklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: #2F2E2A;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .track-item:hover {
+      background: #F0E9DC;
+      border-color: #9E8256;
+    }
+    .track-item.active {
+      background: #9E8256;
+      border-color: #9E8256;
+      color: #FFFFFF;
+    }
+    .track-num {
+      font-weight: 600;
+      font-size: 13px;
+      opacity: 0.8;
+      min-width: 24px;
+    }
+    .track-name {
+      flex: 1;
+      font-weight: 500;
+    }
+    .track-dur {
+      font-size: 13px;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Блок архівного демо (2009) */
+    .demo-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: #F0E9DC;
+      border: 1px dashed #9E8256;
+      border-radius: 9px;
+    }
+    .demo-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #7D643E;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .demo-desc {
       font-family: 'Georgia', 'Times New Roman', serif;
       font-size: 14px;
-      font-style: italic;
-      color: #5C584F;
+      color: #4A473F;
+      margin-bottom: 12px;
     }
-    .album-note a {
-      color: #7D643E;
-      font-weight: bold;
-      text-decoration: underline;
+    .demo-timecodes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .timecode-btn {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #4A473F;
+      background: #FAF7F0;
+      border: 1px solid #D5C5A9;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .timecode-btn:hover {
+      background: #9E8256;
+      border-color: #9E8256;
+      color: #FFFFFF;
     }
 
     /* Пошук записів */
@@ -208,50 +328,82 @@
       margin-bottom: 0;
     }
 
-    /* Фінальний блок Telegram */
-    .tg-cta-box {
+    /* Блок зворотного зв'язку */
+    .archive-cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
       background: #FFFFFF;
       border: 1px solid #E2D9C8;
+      border-left: 4px solid #9E8256;
       border-radius: 10px;
-      padding: 20px;
-      text-align: center;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(60, 48, 28, 0.03);
     }
-    .tg-cta-label {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    .archive-cta-content {
+      flex: 1;
+      min-width: 260px;
+    }
+    .archive-cta-main {
+      font-family: 'Georgia', 'Times New Roman', serif;
       font-size: 14.5px;
-      font-weight: 600;
-      color: #2F2E2A;
-      margin-bottom: 12px;
+      color: #4A473F;
+      margin-bottom: 8px;
+      line-height: 1.55;
     }
-    .btn-telegram {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    .archive-cta-main strong {
+      color: #7D643E;
+    }
+    .archive-cta-sub {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 13.5px;
+      color: #5C584F;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .archive-cta-sub a {
+      color: #7D643E;
+      text-decoration: underline;
+    }
+    .archive-cta-btn {
+      display: inline-block;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
-      background: #9E8256;
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 11px 28px;
+      color: #4A473F;
+      background: #FFFFFF;
+      border: 1px solid #CBBBA0;
       border-radius: 8px;
-      min-width: 280px;
-      transition: background 0.2s;
+      padding: 10px 20px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s;
     }
-    .btn-telegram:hover {
-      background: #7D643E;
-      color: #FFFFFF;
+    .archive-cta-btn:hover {
+      background: #F0E9DC;
+      border-color: #9E8256;
+      color: #7D643E;
     }
 
     @media (max-width: 780px) {
       .audio-wrapper { margin: 16px 12px 30px; padding: 16px 14px; }
       .music-section { padding: 14px; }
       .videos-grid { grid-template-columns: 1fr; }
-      .album-feature { grid-template-columns: 1fr; gap: 14px; }
-      .album-cover { max-width: 340px; margin: 0 auto; }
+      .album-feature { grid-template-columns: 1fr; gap: 14px; text-align: center; }
+      .album-cover { max-width: 220px; margin: 0 auto; }
       .page-title { font-size: 24px; }
-      .btn-telegram { width: 100%; min-width: 0; }
+    }
+    @media (max-width: 680px) {
+      .archive-cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .archive-cta-btn {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -304,14 +456,84 @@
         <div class="sub-heading">Нове життя поезії в музиці</div>
         <p class="section-desc">Сучасні пісні та відеокліпи на вірші Михайла Дубова, створені за допомогою технологій ШІ на основі архівних демозаписів. Нові аранжування покликані передати настрій, ліризм і глибину авторського слова.</p>
 
-        <div class="album-feature">
-          <div class="album-cover">
-            <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/peredzvony.jpg" alt="Мініальбом Передзвони мені з весни">
+        <div class="album-box">
+          <div class="album-feature">
+            <div class="album-cover">
+              <img src="https://raw.githubusercontent.com/fimbulvinter2-bot/dubov-art/main/covers/peredzvony.jpg" alt="Мініальбом Передзвони мені з весни">
+            </div>
+            <div>
+              <span class="album-badge">Мініальбом • 6 треків</span>
+              <h3 class="album-title">«Передзвони мені з весни…»</h3>
+              <p class="album-text">Шість пісень на вірші Михайла Дубова (музика — Василь Мартинюк) у сучасному ШІ-аранжуванні. Усі композиції зберегли автентичні мелодії архівних записів, але отримали нове, глибоке інструментальне прочитання.</p>
+              <p class="album-meta">Загальна тривалість: 17:05 • Натисніть на трек нижче, щоб увімкнути відео</p>
+            </div>
           </div>
-          <div>
-            <h3 class="album-title">Мініальбом «Передзвони мені з весни…» — скоро прем’єра</h3>
-            <p class="album-text">Зараз триває підготовка до релізу шести пісень на вірші Михайла Дубова (музика — Василь Мартинюк) у сучасному ШІ-аранжуванні. Усі композиції зберегли автентичні мелодії архівних записів, але отримали нове, глибоке інструментальне прочитання.</p>
-            <p class="album-note">Слідкуйте за оновленнями на сайті та на нашій сторінці у <a href="https://www.facebook.com/dubovua" target="_blank" rel="noopener noreferrer">Facebook</a> — перші треки з'являться вже цього місяця.</p>
+
+          <div class="album-player-wrap">
+            <iframe
+              id="album-yt-player"
+              src="https://www.youtube.com/embed/jF2znQq5bRc"
+              title="Мініальбом «Передзвони мені з весни…»"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <ul class="tracklist" id="album-tracklist">
+            <li class="track-item active" data-yt="jF2znQq5bRc">
+              <span class="track-num">01</span>
+              <span class="track-name">Гірчить печаль</span>
+              <span class="track-dur">2:58</span>
+            </li>
+            <li class="track-item" data-yt="pExwmbJfzwo">
+              <span class="track-num">02</span>
+              <span class="track-name">Сніжинок розсипаний гомін</span>
+              <span class="track-dur">2:59</span>
+            </li>
+            <li class="track-item" data-yt="4b-c_fB3F78">
+              <span class="track-num">03</span>
+              <span class="track-name">Вже відлетіли журавлі</span>
+              <span class="track-dur">3:08</span>
+            </li>
+            <li class="track-item" data-yt="rdOfkV24Rkc">
+              <span class="track-num">04</span>
+              <span class="track-name">Де ви, незабутні друзяки</span>
+              <span class="track-dur">2:35</span>
+            </li>
+            <li class="track-item" data-yt="M-yi7SUdJds">
+              <span class="track-num">05</span>
+              <span class="track-name">Сиві кошлаті тумани</span>
+              <span class="track-dur">2:43</span>
+            </li>
+            <li class="track-item" data-yt="4uspnNIsIeU">
+              <span class="track-num">06</span>
+              <span class="track-name">Світанкове суголосся</span>
+              <span class="track-dur">2:30</span>
+            </li>
+          </ul>
+
+          <!-- Архівне першоджерело (DEMO 2009) -->
+          <div class="demo-box">
+            <div class="demo-label">📼 Архівне першоджерело: DEMO • 2009 (акустичні записи під гітару)</div>
+            <p class="demo-desc">Збірка домашніх демозаписів Василя Мартинюка під акустичну гітару (2009 р.), з яких народилися сучасні ШІ-аранжування цього мініальбому:</p>
+            <div class="video-frame">
+              <iframe
+                id="demo-yt-player"
+                src="https://www.youtube.com/embed/jNPzux5O98E"
+                title="Пісні на слова Михайла Дубова (DEMO • 2009) — архівні акустичні записи під гітару"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="demo-timecodes">
+              <button class="timecode-btn" type="button" data-start="0">00:00 — Гірчить печаль прив'ялим полином</button>
+              <button class="timecode-btn" type="button" data-start="140">02:20 — Сніжинок розсипаний гомін</button>
+              <button class="timecode-btn" type="button" data-start="275">04:35 — Вже відлетіли журавлі</button>
+              <button class="timecode-btn" type="button" data-start="426">07:06 — Де ви, незабутні друзяки</button>
+              <button class="timecode-btn" type="button" data-start="542">09:02 — Сиві кошлаті тумани</button>
+              <button class="timecode-btn" type="button" data-start="650">10:50 — Світанкове суголосся</button>
+            </div>
           </div>
         </div>
       </section>
@@ -326,10 +548,18 @@
         <p class="search-text">Ми продовжуємо збирати відомості про авторів музики, виконавців та збережені фонограми. Якщо у ваших домашніх або шкільних архівах збереглися аудіо- чи відеозаписи пісень на вірші Михайла Дубова (або інформація про їхніх авторів), будемо вдячні за допомогу у поповненні архіву.</p>
       </section>
 
-      <!-- 4. Заклик у Telegram -->
-      <div class="tg-cta-box">
-        <div class="tg-cta-label">Повна аудіотека, усі музичні композиції та повні тексти віршів — у нашому цифровому архіві:</div>
-        <a class="btn-telegram" href="https://t.me/dubovua" target="_blank" rel="noopener noreferrer">Слухати всі пісні в Telegram →</a>
+      <!-- 4. Заклик поділитися записами -->
+      <div class="archive-cta-box">
+        <div class="archive-cta-content">
+          <p class="archive-cta-main">
+            <strong>Збереглися записи пісень на вірші Михайла Дубова?</strong> Якщо у ваших домашніх чи шкільних архівах є аудіо- або відеозаписи, ноти чи відомості про авторів музики та виконавців — надішліть нам.
+          </p>
+          <p class="archive-cta-sub">
+            Якщо ви автор музики чи виконання і хочете уточнити підпис, додати посилання або прибрати запис — напишіть на
+            <a href="mailto:dubov.archive@ukr.net">dubov.archive@ukr.net</a>.
+          </p>
+        </div>
+        <a class="archive-cta-btn" href="mailto:dubov.archive@ukr.net?subject=Пісні%20на%20слова%20Михайла%20Дубова">Надіслати запис</a>
       </div>
     </div>
   </main>
@@ -337,5 +567,29 @@
   <div id="site-footer"></div>
 
   <script src="assets/js/layout.js"></script>
+  <script>
+    // Перемикання треків мініальбому
+    document.querySelectorAll('#album-tracklist .track-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const videoId = item.getAttribute('data-yt');
+        const player = document.getElementById('album-yt-player');
+        player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+
+        document.querySelectorAll('#album-tracklist .track-item').forEach(el => {
+          el.classList.remove('active');
+        });
+        item.classList.add('active');
+      });
+    });
+
+    // Перехід по таймкодах у демозаписі 2009 року
+    document.querySelectorAll('.demo-timecodes .timecode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const startSec = btn.getAttribute('data-start');
+        const demoPlayer = document.getElementById('demo-yt-player');
+        demoPlayer.src = `https://www.youtube.com/embed/jNPzux5O98E?start=${startSec}&autoplay=1`;
+      });
+    });
+  </script>
 </body>
 </html>
