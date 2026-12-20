@@ -132,7 +132,7 @@
       font-weight: 500;
     }
 
-    /* ВБУДОВАНИЙ ПЛЕЄР (ЯК НА ГОЛОВНІЙ) */
+    /* ВБУДОВАНИЙ ПЛЕЄР (YOUTUBE + ЛОКАЛЬНИЙ MP4) */
     .player-stage {
       display: none;
       background: #FFFFFF;
@@ -153,12 +153,17 @@
       border-radius: 8px;
       overflow: hidden;
     }
-    .player-ratio iframe {
+    .player-ratio iframe,
+    .player-ratio video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+      background: #1C1A17;
+    }
+    .player-ratio video {
+      object-fit: contain;
     }
     .player-meta {
       display: flex;
@@ -199,7 +204,7 @@
       border-color: #9E8256;
     }
 
-    /* СІТКА КАРТОК ВІДЕО (ЯК НА ГОЛОВНІЙ) */
+    /* СІТКА КАРТОК ВІДЕО */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -228,17 +233,26 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #23201B;
+      background: #1C1A17;
       overflow: hidden;
     }
-    .v-thumb img {
+    .v-thumb img,
+    .v-thumb video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
       transition: transform 0.3s;
     }
-    .v-card:hover .v-thumb img {
+    .v-thumb img {
+      object-fit: cover;
+    }
+    .v-thumb video {
+      object-fit: contain;
+      background: #1C1A17;
+      pointer-events: none;
+    }
+    .v-card:hover .v-thumb img,
+    .v-card:hover .v-thumb video {
       transform: scale(1.03);
     }
     .play-badge {
@@ -422,25 +436,26 @@
           <a class="nav-pill" href="index.html">← На головну</a>
           <a class="nav-pill" href="archive.html">Архів</a>
         </div>
-        <span class="section-badge" id="videoCountBadge">Відеоархів • 12 матеріалів</span>
+        <span class="section-badge" id="videoCountBadge">Відеоархів • 25 матеріалів</span>
       </div>
 
       <div class="page-header">
         <h1 class="page-title">🎬 Відеоархів та меморіальні записи</h1>
-        <p class="page-subtitle">Відеонариси, пісні на слова Михайла Дубова, репортажі про вручення премії його імені та записи вечорів пам’яті.</p>
+        <p class="page-subtitle">Відеонариси, пісні на слова Михайла Дубова, репортажі про вручення премії його імені, записи вечорів пам’яті та учнівські декламації.</p>
       </div>
 
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="setVideoFilter('all', this)">Усі відео (12)</button>
-        <button class="filter-btn" onclick="setVideoFilter('memories', this)">Спогади та заходи (5)</button>
-        <button class="filter-btn" onclick="setVideoFilter('poetry', this)">Декламація та пісні (5)</button>
+        <button class="filter-btn active" onclick="setVideoFilter('all', this)">Усі відео (25)</button>
+        <button class="filter-btn" onclick="setVideoFilter('memories', this)">Спогади та заходи (8)</button>
+        <button class="filter-btn" onclick="setVideoFilter('poetry', this)">Декламація та пісні (15)</button>
         <button class="filter-btn" onclick="setVideoFilter('award', this)">Премія ім. М. Дубова (2)</button>
       </div>
 
-      <!-- ЄДИНИЙ ПЛЕЄР (ВІДКРИВАЄТЬСЯ ПРИ КЛІКУ НА КАРТКУ) -->
+      <!-- ЄДИНИЙ ПЛЕЄР (YOUTUBE + ЛОКАЛЬНИЙ MP4) -->
       <div class="player-stage" id="playerStage">
         <div class="player-ratio">
           <iframe id="ytFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <video id="localVideo" controls playsinline style="display:none;"></video>
         </div>
         <div class="player-meta">
           <div>
@@ -469,7 +484,125 @@
   <script src="assets/js/layout.js"></script>
   <script>
     const VIDEOS = [
+      // --- НОВІ YOUTUBE ВІДЕО ---
       {
+        type: 'youtube',
+        id: '022jXOHzKnI',
+        cat: 'memories',
+        tag: 'Вшанування · 2025',
+        title: 'Михайло Дубов — вшанування пам’яті біля хатини поета (2025)',
+        desc: 'Захід Красносільського ліцею біля рідної хатини поета.'
+      },
+      {
+        type: 'youtube',
+        id: 'oCV8QXy1PeY',
+        cat: 'poetry',
+        tag: 'Відеочелендж · Красносільський ліцей',
+        title: 'Відеочелендж «А якщо і згорю, мов зоря, Хай вам буде на пам’ять світло!..»',
+        desc: 'Поетичний челендж учнів до річниці від дня народження Михайла Дубова.'
+      },
+      {
+        type: 'youtube',
+        id: 'lPWsT9RUGeo',
+        cat: 'memories',
+        tag: 'Виставка малюнків · 2023',
+        title: 'Поезія Михайла Дубова очима дітей | Виставка малюнків до 65-річчя (2023)',
+        desc: 'Учнівські ілюстрації за мотивами творчості поета-земляка.'
+      },
+      {
+        type: 'youtube',
+        id: 'bspPXw3UyHQ',
+        cat: 'poetry',
+        tag: 'Відеочелендж · 2022',
+        title: 'Михайло Дубов — 64-та річниця з дня народження | Відеочелендж учнів (2022)',
+        desc: 'Щирі слова й декламації учнів до 64-річчя поета.'
+      },
+      {
+        type: 'youtube',
+        id: 'LgtV2wsaJXQ',
+        cat: 'memories',
+        tag: 'Репортаж · 2022',
+        title: '«Йому було б 64» | Репортаж до 64-річчя Михайла Дубова (2022)',
+        desc: 'Репортаж журналістки з Володимирця в день народження поета.'
+      },
+
+      // --- ЛОКАЛЬНІ MP4 (ДЕКЛАМАЦІЇ З FACEBOOK) ---
+      {
+        type: 'local',
+        id: 'local-chuhai-albina',
+        src: 'videos/chuhai-albina.mp4',
+        cat: 'poetry',
+        tag: 'Декламація · Красносільський ліцей',
+        title: 'Чугай Альбіна — «Причесавши чуб за вуха...»',
+        desc: 'Декламація поезії Михайла Дубова.'
+      },
+      {
+        type: 'local',
+        id: 'local-shepel-yuliia',
+        src: 'videos/shepel-yuliia.mp4',
+        cat: 'poetry',
+        tag: 'Декламація · Красносільський ліцей',
+        title: 'Шепель Юлія — «Міряв берег довго рак...»',
+        desc: 'Декламація поезії Михайла Дубова.'
+      },
+      {
+        type: 'local',
+        id: 'local-syrotiuk-oleh',
+        src: 'videos/syrotiuk-oleh.mp4',
+        cat: 'poetry',
+        tag: 'Декламація · Красносільський ліцей',
+        title: 'Сиротюк Олег — «Кряче качка на горбочку...»',
+        desc: 'Декламація поезії Михайла Дубова.'
+      },
+      {
+        type: 'local',
+        id: 'local-tetiana-liashuk',
+        src: 'videos/tetiana-liashuk.mp4',
+        cat: 'poetry',
+        tag: 'Декламація · Публічно-шкільна бібліотека',
+        title: 'Тетяна Ляшук та Христина Безушко — «Їжачок коротконогий...» та «Горобці — співці веселі...»',
+        desc: 'Декламація поезій Михайла Дубова.'
+      },
+      {
+        type: 'local',
+        id: 'local-bazaka-oksana',
+        src: 'videos/bazaka-oksana.mp4',
+        cat: 'poetry',
+        tag: 'Декламація · Красносільський ліцей',
+        title: 'Базака Оксана — «Засипана криниця»',
+        desc: 'Декламація поезії Михайла Дубова.'
+      },
+      {
+        type: 'local',
+        id: 'local-chaban-nazar',
+        src: 'videos/chaban-nazar.mp4',
+        cat: 'poetry',
+        tag: 'Декламація · Красносільський ліцей',
+        title: 'Чабан Назар — «Вже подалися журавлі...»',
+        desc: 'Декламація поезії Михайла Дубова.'
+      },
+      {
+        type: 'local',
+        id: 'local-liashuk-sergi',
+        src: 'videos/liashuk-sergi.mp4',
+        cat: 'poetry',
+        tag: 'Декламація · Красносільський ліцей',
+        title: 'Ляшук Сергій — «Постоли»',
+        desc: 'Декламація поезії Михайла Дубова.'
+      },
+      {
+        type: 'local',
+        id: 'local-saska-daryna',
+        src: 'videos/saska-daryna.mp4',
+        cat: 'poetry',
+        tag: 'Декламація · Публічно-шкільна бібліотека',
+        title: 'Сяська Дарина — «Уродила горобина...»',
+        desc: 'Декламація поезії Михайла Дубова.'
+      },
+
+      // --- АРХІВНІ YOUTUBE ВІДЕО ---
+      {
+        type: 'youtube',
         id: 'RVJjaY98xjo',
         cat: 'memories',
         tag: 'Відеонарис · Пам’ять',
@@ -477,6 +610,7 @@
         desc: 'Життєвий і творчий шлях Михайла Дубова.'
       },
       {
+        type: 'youtube',
         id: 'lkItguZUay0',
         cat: 'poetry',
         tag: 'Пісня на слова поета',
@@ -484,6 +618,7 @@
         desc: 'Музика та виконання ліричної поезії.'
       },
       {
+        type: 'youtube',
         id: 'IoKA5K9ldW0',
         cat: 'memories',
         tag: 'Пам’ятний ролик · 2020',
@@ -491,6 +626,7 @@
         desc: 'Пам’ятний відеоролик до дня народження поета.'
       },
       {
+        type: 'youtube',
         id: 'GvJqIyZV5OI',
         cat: 'memories',
         tag: 'Спогади · Красносільський ліцей',
@@ -498,6 +634,7 @@
         desc: 'Свідчення та розповідь про поета-земляка.'
       },
       {
+        type: 'youtube',
         id: '58EMKemKirM',
         cat: 'poetry',
         tag: 'Декламація · 22.11.2019',
@@ -505,6 +642,7 @@
         desc: 'Читання поезії на літературному заході (22.11.2019 р.).'
       },
       {
+        type: 'youtube',
         id: 'gFq5UXQS0zs',
         cat: 'poetry',
         tag: 'Декламація · 22.11.2019',
@@ -512,6 +650,7 @@
         desc: 'Шкільні читання віршованих загадок поета (22.11.2019 р.).'
       },
       {
+        type: 'youtube',
         id: 'IqF0vAMlFYI',
         cat: 'award',
         tag: 'Телесюжет · ITV media group',
@@ -519,6 +658,7 @@
         desc: 'Репортаж телеканалу ITV media group про вручення літературної премії.'
       },
       {
+        type: 'youtube',
         id: 'Njrsy_zOxb4',
         cat: 'award',
         tag: 'Телесюжет · Суспільне Рівне',
@@ -526,6 +666,7 @@
         desc: 'Сюжет телеканалу Суспільне Рівне про лауреатів премії імені поета.'
       },
       {
+        type: 'youtube',
         id: 'iJtd2MLxqH8',
         cat: 'poetry',
         tag: 'Пісня на слова поета · 2013',
@@ -533,6 +674,7 @@
         desc: 'Виступ на вечорі пам’яті в Красносіллі.'
       },
       {
+        type: 'youtube',
         id: 'sHuhrDwjP0Q',
         cat: 'poetry',
         tag: 'Пісня на слова поета · 2013',
@@ -540,6 +682,7 @@
         desc: 'Виконання на вечорі пам’яті в Красносіллі.'
       },
       {
+        type: 'youtube',
         id: '0GP-WUCJrNQ',
         cat: 'memories',
         tag: 'Вечір пам’яті · 2013',
@@ -547,6 +690,7 @@
         desc: 'Виступ лауреатки премії на вечорі пам’яті в Красносіллі.'
       },
       {
+        type: 'youtube',
         id: 'AeiZGcqvcWU',
         cat: 'memories',
         tag: 'Вечір пам’яті · 2013',
@@ -572,10 +716,37 @@
 
       const stage = document.getElementById('playerStage');
       const frame = document.getElementById('ytFrame');
-      frame.src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0`;
+      const localVid = document.getElementById('localVideo');
+      const directBtn = document.getElementById('ytDirect');
+
+      if (v.type === 'local') {
+        frame.src = '';
+        frame.style.display = 'none';
+
+        localVid.src = v.src;
+        localVid.style.display = 'block';
+        localVid.play().catch(() => {});
+
+        directBtn.href = v.src;
+        directBtn.setAttribute('download', '');
+        directBtn.removeAttribute('target');
+        directBtn.innerText = 'Завантажити відео ↓';
+      } else {
+        localVid.pause();
+        localVid.src = '';
+        localVid.style.display = 'none';
+
+        frame.style.display = 'block';
+        frame.src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0`;
+
+        directBtn.href = `https://www.youtube.com/watch?v=${v.id}`;
+        directBtn.removeAttribute('download');
+        directBtn.setAttribute('target', '_blank');
+        directBtn.innerText = 'Відкрити на YouTube ↗';
+      }
+
       document.getElementById('activeTitle').innerText = v.title;
       document.getElementById('activeNote').innerText = v.desc;
-      document.getElementById('ytDirect').href = `https://www.youtube.com/watch?v=${v.id}`;
 
       stage.classList.add('open');
       stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -584,7 +755,11 @@
 
     function closePlayer() {
       activeVideoId = null;
-      document.getElementById('ytFrame').src = '';
+      const frame = document.getElementById('ytFrame');
+      const localVid = document.getElementById('localVideo');
+      frame.src = '';
+      localVid.pause();
+      localVid.src = '';
       document.getElementById('playerStage').classList.remove('open');
       renderVideoGrid();
     }
@@ -600,25 +775,31 @@
       const grid = document.getElementById('videoGrid');
       const list = videoFilter === 'all' ? VIDEOS : VIDEOS.filter(v => v.cat === videoFilter);
 
-      grid.innerHTML = list.map(v => `
-        <div class="v-card ${activeVideoId === v.id ? 'playing' : ''}" onclick="playVideo('${v.id}')">
-          <div class="v-thumb">
-            <img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg"
-                 onload="checkThumb(this, '${v.id}')"
-                 onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg';"
-                 alt="${v.title}">
-            <div class="play-badge">
-              <div class="play-circle">▶</div>
+      grid.innerHTML = list.map(v => {
+        const thumbHtml = v.type === 'local'
+          ? `<video src="${v.src}#t=0.5" preload="metadata" muted playsinline></video>`
+          : `<img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg"
+                  onload="checkThumb(this, '${v.id}')"
+                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg';"
+                  alt="${v.title}">`;
+
+        return `
+          <div class="v-card ${activeVideoId === v.id ? 'playing' : ''}" onclick="playVideo('${v.id}')">
+            <div class="v-thumb">
+              ${thumbHtml}
+              <div class="play-badge">
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="v-body">
+              <span class="v-tag">${v.tag}</span>
+              <div class="v-title">${v.title}</div>
+              <div class="v-desc">${v.desc}</div>
+              <div class="v-watch-btn">${activeVideoId === v.id ? 'Зараз відтворюється' : '▶ Дивитися відео'}</div>
             </div>
           </div>
-          <div class="v-body">
-            <span class="v-tag">${v.tag}</span>
-            <div class="v-title">${v.title}</div>
-            <div class="v-desc">${v.desc}</div>
-            <div class="v-watch-btn">${activeVideoId === v.id ? 'Зараз відтворюється' : '▶ Дивитися відео'}</div>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     document.addEventListener('keydown', (e) => {
