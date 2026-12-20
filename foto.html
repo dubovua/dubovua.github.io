@@ -389,7 +389,7 @@
 
       <!-- Навігація по розділах -->
       <nav class="album-nav" aria-label="Розділи фотоархіву">
-        <a class="album-link" href="#compare">Оригінал / Реставрація (5)</a>
+        <a class="album-link" href="#compare">Оригінал / Реставрація (4)</a>
         <a class="album-link" href="#portraits">Книжкові сторінки та графіка (1)</a>
         <a class="album-link" href="#family">Особистий архів (12)</a>
         <a class="album-link" href="#cards">Листівки (2)</a>
@@ -401,11 +401,11 @@
         <a class="album-link external-tab" href="presa.html">Газетні публікації та скани →</a>
       </nav>
 
-      <!-- 0. Відновлення архівних світлин (готові виставкові пари 1–5) -->
+      <!-- 0. Відновлення архівних світлин (готові виставкові пари 2–5) -->
       <section class="gallery-section" id="compare">
         <div class="section-head">
           <h2>Відновлення архівних світлин (Оригінал / Реставрація)</h2>
-          <span class="section-count">5 пар • Натисніть для збільшення</span>
+          <span class="section-count">4 пари • Натисніть для збільшення</span>
         </div>
         <p class="section-desc">Порівняння друкарських та газетних відбитків із цифровими реставраціями, виконаними для збереження чітких рис обличчя й деталей епохи.</p>
         <div class="photo-grid cols-2" id="grid-compare"></div>
@@ -589,13 +589,12 @@
       return card;
     }
 
-    // 0. Оригінал / Реставрація — 5 готових колажів (1–5)
+    // 0. Оригінал / Реставрація — 4 готові колажі (2–5)
     const compareData = [
-      { file: '1', caption: 'Портрет Михайла Дубова — порівняння архівного відбитка та цифрової реставрації' },
       { file: '2', caption: 'Портрет Михайла Дубова (зі збірки поезій 1993 р.) — оригінал та реставрація' },
       { file: '3', caption: 'Михайло Дубов під час навчання в Рівненському педінституті — оригінал та реставрація' },
       { file: '4', caption: 'Дитячий знімок Михайла Дубова з сестричками Вірою та Валею — оригінал та реставрація' },
-      { file: '5', caption: 'Батьківська хата в селі Красносілля — оригінал та реставрація', extraClass: 'featured-full' }
+      { file: '5', caption: 'Батьківська хата в селі Красносілля — оригінал та реставрація' }
     ];
     const gridCompare = document.getElementById('grid-compare');
     compareData.forEach(item => {
@@ -604,7 +603,7 @@
         caption: item.caption,
         aspect: 'wide',
         fit: 'contain',
-        extraClass: `compare-card ${item.extraClass || ''}`.trim()
+        extraClass: 'compare-card'
       }));
     });
 
