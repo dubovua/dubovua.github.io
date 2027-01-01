@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Фотоархів — Михайло Дубов</title>
-  <meta name="description" content="Фотоархів Михайла Дубова: прижиттєві портрети, відреставровані світлини, родинний альбом, обкладинки збірок, музейна експозиція, пам’ятні місця та хроніка вечорів пам’яті.">
+  <meta name="description" content="Фотоархів Михайла Дубова: прижиттєві портрети, особистий і родинний альбом, обкладинки збірок, музейна експозиція, пам’ятні місця та хроніка вечорів пам’яті.">
   <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,21 +169,6 @@
     }
     .photo-grid.cols-1 {
       grid-template-columns: 1fr;
-    }
-
-    /* Для виставкових банерів порівняння */
-    .photo-card.compare-card {
-      background: #FFFFFF;
-    }
-    .photo-thumb.wide {
-      aspect-ratio: 16 / 9;
-      background: #FAF8F4;
-    }
-    .photo-card.featured-full {
-      grid-column: 1 / -1;
-      max-width: 560px;
-      width: 100%;
-      margin: 0 auto;
     }
 
     .photo-card {
@@ -384,14 +369,13 @@
 
       <div class="page-header">
         <h1 class="page-title">Фотоархів</h1>
-        <p class="page-subtitle">Прижиттєві портрети Михайла Дубова, відновлені архівні світлини, родинний альбом, обкладинки збірок, музейна експозиція, пам’ятні місця та хроніка вечорів пам’яті.</p>
+        <p class="page-subtitle">Прижиттєві портрети Михайла Дубова, родинний альбом, обкладинки збірок, музейна експозиція, пам’ятні місця та хроніка вечорів пам’яті.</p>
       </div>
 
       <!-- Навігація по розділах -->
       <nav class="album-nav" aria-label="Розділи фотоархіву">
-        <a class="album-link" href="#compare">Оригінал / Реставрація (4)</a>
-        <a class="album-link" href="#portraits">Книжкові сторінки та графіка (1)</a>
-        <a class="album-link" href="#family">Особистий архів (12)</a>
+        <a class="album-link" href="#portraits">Прижиттєві портрети (3)</a>
+        <a class="album-link" href="#family">Особистий архів (18)</a>
         <a class="album-link" href="#cards">Листівки (2)</a>
         <a class="album-link" href="#covers">Обкладинки збірок (4)</a>
         <a class="album-link" href="#museum">Музей та пам’ятні місця (4)</a>
@@ -401,33 +385,23 @@
         <a class="album-link external-tab" href="presa.html">Газетні публікації та скани →</a>
       </nav>
 
-      <!-- 0. Відновлення архівних світлин (готові виставкові пари 2–5) -->
-      <section class="gallery-section" id="compare">
-        <div class="section-head">
-          <h2>Відновлення архівних світлин (Оригінал / Реставрація)</h2>
-          <span class="section-count">4 пари • Натисніть для збільшення</span>
-        </div>
-        <p class="section-desc">Порівняння друкарських та газетних відбитків із цифровими реставраціями, виконаними для збереження чітких рис обличчя й деталей епохи.</p>
-        <div class="photo-grid cols-2" id="grid-compare"></div>
-      </section>
-
-      <!-- 1. Книжкові сторінки та графіка (банер 6: три в одному) -->
+      <!-- 1. Прижиттєві портрети -->
       <section class="gallery-section" id="portraits">
         <div class="section-head">
-          <h2>Прижиттєві видання та графіка</h2>
-          <span class="section-count">3 артефакти</span>
+          <h2>Прижиттєві портрети Михайла Дубова</h2>
+          <span class="section-count">3 світлини</span>
         </div>
-        <p class="section-desc">Біографічні сторінки зі збірок «Довіра» (1998 р.) та «Сонячний годинник» (1992 р.), а також художній графічний портрет поета.</p>
-        <div class="photo-grid cols-1" id="grid-portraits"></div>
+        <p class="section-desc">Архівні скани прижиттєвих портретів поета, оцифровані без штучної реставрації.</p>
+        <div class="photo-grid cols-3" id="grid-portraits"></div>
       </section>
 
       <!-- 2. Особистий архів -->
       <section class="gallery-section" id="family">
         <div class="section-head">
           <h2>Особистий та родинний архів</h2>
-          <span class="section-count">12 світлин</span>
+          <span class="section-count">18 світлин</span>
         </div>
-        <p class="section-desc">Батьківська хата в селі Красносілля, дитячі та студентські роки, весільні фото, родина, поїздка до Канева та літературні зустрічі.</p>
+        <p class="section-desc">Батьківська хата в селі Красносілля, дитячі та студентські роки, весільні фото, родина, поїздка до Канева, робота на будівництві, відпочинок та літературні зустрічі.</p>
         <div class="photo-grid" id="grid-family"></div>
       </section>
 
@@ -589,56 +563,59 @@
       return card;
     }
 
-    // 0. Оригінал / Реставрація — 4 готові колажі (2–5)
-    const compareData = [
-      { file: '2', caption: 'Портрет Михайла Дубова (зі збірки поезій 1993 р.) — оригінал та реставрація' },
-      { file: '3', caption: 'Михайло Дубов під час навчання в Рівненському педінституті — оригінал та реставрація' },
-      { file: '4', caption: 'Дитячий знімок Михайла Дубова з сестричками Вірою та Валею — оригінал та реставрація' },
-      { file: '5', caption: 'Батьківська хата в селі Красносілля — оригінал та реставрація' }
+    // 1. Прижиттєві портрети Михайла Дубова (3)
+    const portraitsData = [
+      {
+        basePath: `${BASE}photos/portraits/1234.02`,
+        caption: 'Михайло Дубов. Студентські роки (Рівненський педінститут)'
+      },
+      {
+        basePath: `${BASE}photos/portraits/1234.03`,
+        caption: 'Прижиттєвий портрет Михайла Дубова'
+      },
+      {
+        basePath: `${BASE}photos/portraits/1234.01`,
+        caption: 'Михайло Дубов. Портрет (із видань поезій)'
+      }
     ];
-    const gridCompare = document.getElementById('grid-compare');
-    compareData.forEach(item => {
-      gridCompare.appendChild(createCard({
-        basePath: `${BASE}photos/compare/${item.file}`,
+    const gridPortraits = document.getElementById('grid-portraits');
+    portraitsData.forEach(item => {
+      gridPortraits.appendChild(createCard({
+        basePath: item.basePath,
         caption: item.caption,
-        aspect: 'wide',
-        fit: 'contain',
-        extraClass: 'compare-card'
+        aspect: 'tall',
+        fit: 'contain'
       }));
     });
 
-    // 1. Прижиттєві видання та графіка — три в одному (6)
-    const gridPortraits = document.getElementById('grid-portraits');
-    gridPortraits.appendChild(createCard({
-      basePath: `${BASE}photos/compare/6`,
-      caption: 'Біографічна сторінка зі збірки «Довіра» (1998 р.), біографічна картка зі збірки «Сонячний годинник» (1992 р.) та графічний портрет поета',
-      aspect: 'wide',
-      fit: 'contain',
-      extraClass: 'compare-card'
-    }));
-
-    // 2. Особистий та родинний архів (12)
-    const familyCaptions = [
-      'Батьківська хата в селі Красносілля, в якій народився Михайло Дубов',
-      'Весільна світлина Михайла та Галини Дубових',
-      'Мати Михайла Дубова з онуком',
-      'Михайло Дубов у м. Рівне на будівництві',
-      'Михайло Дубов на могилі Т. Г. Шевченка (Канів)',
-      'Михайло Дубов із друзями по перу на літературній зустрічі',
-      'Дружина поета Галина Дубова з синочком Славіком',
-      'Дитячий знімок Михайла Дубова з сестричками Вірою та Валею',
-      'Один з останніх прижиттєвих знімків Михайла Дубова (біля «Сільгосптехніки»)',
-      'Весілля Михайла Дубова — родинна світлина з близькими',
-      'Михайло Дубов з мамою, сестрами Вірою і Валею та племінниками',
-      'Літератори Володимиреччини на засіданні літстудії (середина 1980-х рр.). Зліва направо: Петро Міхеєв, Іван Сидорчик, Іван Катрук, Іван Жидрук, Олександр Городній та Михайло Дубов (фото Д. Коновалова)'
+    // 2. Особистий та родинний архів (18)
+    const familyData = [
+      { path: 'photos/family_v2/1234.06', caption: '«Хата моя, рідна хата!» (батьківська оселя в с. Красносілля)' },
+      { path: 'photos/family_v2/1234.12', caption: 'Весільна світлина Михайла та Галини Дубових' },
+      { path: 'photos/family_v2/1234.05', caption: 'Бабуся з Михайловим первістком' },
+      { path: 'photos/family_v2/1234.15', caption: 'На будівництві (м. Рівне)' },
+      { path: 'photos/family/05', caption: 'Михайло Дубов на могилі Т. Г. Шевченка (Канів)' },
+      { path: 'photos/family_v2/1234.07', caption: 'Михайло Дубов із друзями по перу на літературній зустрічі' },
+      { path: 'photos/family/07', caption: 'Дружина поета Галина Дубова з синочком Славіком' },
+      { path: 'photos/family/08', caption: 'Дитячий знімок Михайла Дубова з сестричками Вірою та Валею' },
+      { path: 'photos/family/09', caption: 'Один з останніх прижиттєвих знімків Михайла Дубова (біля «Сільгосптехніки»)' },
+      { path: 'photos/family/10', caption: 'Весілля Михайла Дубова — родинна світлина з близькими' },
+      { path: 'photos/family_v2/1234.14', caption: 'Михайло Дубов з мамою, сестрами Вірою і Валею та племінниками' },
+      { path: 'photos/family/12', caption: 'Літератори Володимиреччини на засіданні літстудії (середина 1980-х рр.). Зліва направо: Петро Міхеєв, Іван Сидорчик, Іван Катрук, Іван Жидрук, Олександр Городній та Михайло Дубов (фото Д. Коновалова)' },
+      { path: 'photos/family_v2/1234.04', caption: 'Найрідніші' },
+      { path: 'photos/family_v2/1234.13', caption: 'Галина Дубова — дружина поета' },
+      { path: 'photos/family_v2/1234.11', caption: 'Бабуся з онуками (зимовий знімок)' },
+      { path: 'photos/family_v2/1234.09', caption: 'На будівництві (кладка цегляної стіни)' },
+      { path: 'photos/family_v2/1234.08', caption: 'На рибалці' },
+      { path: 'photos/family_v2/1234.10', caption: 'Зустріч з юними талантами (виступ Михайла Дубова)' }
     ];
     const gridFamily = document.getElementById('grid-family');
-    for (let i = 1; i <= 12; i++) {
+    familyData.forEach(item => {
       gridFamily.appendChild(createCard({
-        basePath: `${BASE}photos/family/${pad(i)}`,
-        caption: familyCaptions[i - 1]
+        basePath: `${BASE}${item.path}`,
+        caption: item.caption
       }));
-    }
+    });
 
     // 3. Пам'ятні листівки (2)
     const cardsCaptions = [
@@ -664,7 +641,7 @@
       {
         basePath: `${BASE}covers/sonyachnyy-orig`,
         fallbackPaths: [`${BASE}covers/sonyachnyy`],
-        caption: '«Сонячний годинник» (1992 р.)'
+        caption: '«Сонячний годинник» (1991 р.)'
       },
       {
         basePath: `${BASE}covers/dovira-orig`,
