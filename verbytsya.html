@@ -475,18 +475,19 @@
     .lightbox.open {
       display: flex;
     }
-    .lb-box {
+      .lb-box {
       background: var(--bg-main);
       border: 1px solid var(--border);
       border-radius: 12px;
       max-width: 760px;
-      width: 100%;
+      width: fit-content;
+      min-width: 320px;
       padding: 16px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
       text-align: center;
     }
     .lb-img-wrap {
-      background: #1E1C19;
+      background: var(--bg-main);
       border-radius: 8px;
       overflow: hidden;
       display: flex;
